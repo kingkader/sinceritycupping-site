@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import {pageFiles, read, root} from "./helpers.mjs";
+import {everyPage, mainOf, page, pageFiles, read, root} from "./helpers.mjs";
 
 const made = [...pageFiles, "sitemap.xml", "sunnah-days.ics", "llms.txt", "llms-full.txt"].sort();
 
@@ -31,4 +31,17 @@ test("the renderer only writes files: it never publishes, downloads or runs anyt
     assert.doesNotMatch(read(file), /child_process|\bfetch\(|node:https?|wrangler|pages deploy/i, `${file} reaches outside the project`);
   }
   assert.doesNotMatch(read("package.json"), /"(?:post|pre)(?:install|test|build)"/, "nothing runs by itself");
+});
+
+test("a number and its word, a name in two parts and a phone number stay on one line, and machines still read plain spaces", () => {
+  const never = "\u00a0";
+  for (const {file, source} of everyPage()) {
+    const main = mainOf(source), words = main.replace(/<[^>]*>/g, "\n"), tags = main.match(/<[^>]*>/g).join("\n");
+    assert.doesNotMatch(words, /\b\d+ (?:minutes|hours|days|cups|reviews)\b|\bAb[ui] [A-Z]/, `${file}: these words can still split over two lines`);
+    assert.ok(!tags.includes(never), `${file}: a tag or a link holds a space that never breaks`);
+    assert.ok(!source.replace(main, "").includes(never), `${file}: the title, the description or the facts for machines hold a space that never breaks`);
+  }
+  assert.ok(mainOf(page("/mens-hijama/")).includes(`40${never}minutes`) && mainOf(page("/about/")).includes(`Abu${never}Layla`));
+  for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml", "sunnah-days.ics"]) assert.ok(!read(file).includes(never), file);
+  assert.match(read("assets/css/style.css"), /a\[href\^="tel:"\]\{white-space:nowrap\}/);
 });

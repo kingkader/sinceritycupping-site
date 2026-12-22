@@ -191,7 +191,7 @@ test("breadcrumbs name real pages and end on the page itself", () => {
 test("Getting here shows one clinic, and exactly the journeys Transport for London gave us", () => {
   const travel = data("journeys");
   const html = readFrom(builtRoot, "areas/index.html");
-  const main = mainOf(html);
+  const main = mainOf(html).replaceAll("\u00a0", " "); // "20 minutes" holds a space that never breaks; read it as a plain one
   const text = visibleText(main);
   assert.match(text, /We are one hijama \(wet cupping\) clinic, by Streatham station\./);
   assert.match(text, /Every appointment is at the clinic\./);

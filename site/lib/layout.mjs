@@ -69,11 +69,14 @@ const footer = (page) => `<footer class="foot night" data-sky="night">
 </footer>
 <div class="mobile-bar${page.film ? " away" : ""}" role="navigation" aria-label="Quick contact"><a href="tel:${biz.telephone}">${icon("phone")}Call</a><a href="${wa("Hello, I would like to book cupping.")}" rel="noopener">${icon("chat")}WhatsApp</a><a class="btn" href="${page.book || "/#book"}">Book</a></div>`;
 
+/** "40 minutes" and "Abu Layla" stay on one line: their space becomes one that never breaks. Only the words of a page change, never a tag, a link or the facts for machines. */
+export const together = (html) => html.replace(/>[^<]+/g, (words) => words.replace(/\b(\d+) (?=(?:minutes|hours|days|cups|reviews)\b)/g, "$1\u00a0").replace(/\b(Ab[ui]) (?=[A-Z])/g, "$1\u00a0"));
+
 export const render = (page) => `${head(page)}
 <body class="${page.body || "inner"}">
 ${header(page)}
 <main id="main" tabindex="-1">
-${page.main.trim()}
+${together(page.main.trim())}
 </main>
 ${footer(page)}
 </body>
