@@ -38,7 +38,7 @@
     if (bar && hero && !playing) bar.classList.toggle("away", hero.getBoundingClientRect().bottom > 76);
   };
   var soon = function () { if (!waiting) { waiting = true; requestAnimationFrame(look); } };
-  if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); look(); }
+  if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); soon(); }
 
   // Dates: show a first free day only while it is true, and move the sunnah days forward by themselves.
   var now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -47,7 +47,9 @@
     var age = (new Date(today) - new Date(el.dataset.checked)) / 864e5;
     if (el.dataset.free >= today && age >= 0 && age < 3) el.hidden = false;
   });
-  var say = function (iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"}).replace(",", ""); };
+  // Written by hand, so a date looks the same here as in the printed page. (Browsers disagree about "Sep" and "Sept".)
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var say = function (iso) { var day = new Date(iso + "T12:00:00Z"); return DAYS[day.getUTCDay()] + " " + day.getUTCDate() + " " + MONTHS[day.getUTCMonth()]; };
   all("[data-sunnah]").forEach(function (box) {
     var next = JSON.parse(box.dataset.sunnah).filter(function (row) { return row[3] >= today; })[0];
     if (!next) { box.hidden = true; return; }

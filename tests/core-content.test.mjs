@@ -31,45 +31,49 @@ test("review numbers live in one dated file, and the business data only points t
 
 test("every review number on the site equals that file, and its page links to the source", () => {
   const sources = Object.fromEntries(Object.entries(reviews).filter(([key]) => key !== "checked").map(([key, value]) => [value.count, {key, ...value}]));
+  const owner = {Aisha: "aisha-mejri", Fatuma: "fatuma", "Our clinic": "google"};
   const found = new Set();
   for (const {file, source} of everyPage()) {
     const text = visibleText(source);
     const claims = [
       ...[...text.matchAll(/\b(\d+) reviews\b/g)].map((match) => [match[1]]),
       ...[...text.matchAll(/\b(\d\.\d) from (\d+) reviews\b/g)].map((match) => [match[2], match[1]]),
-      ...[...text.matchAll(/\breviews on Fresha ?\. The average is (\d\.\d) out of 5/g)].map((match) => [String(reviews["aisha-mejri"].count), match[1]]),
-      ...[...text.matchAll(/\bFatuma has (\d+) ?, at (\d\.\d)/g)].map((match) => [match[1], match[2]]),
-      ...[...text.matchAll(/\bOn Google we have (\d+) ?, at (\d\.\d)/g)].map((match) => [match[1], match[2]]),
-      ...[...text.matchAll(/\b(\d+) reviews on Fresha ?, with an average of (\d\.\d)/g)].map((match) => [match[1], match[2]]),
+      ...[...text.matchAll(/\b(\d+) reviews for her on Fresha ?\. The average is (\d\.\d) out of 5/g)].map((match) => [match[1], match[2]]),
+      ...[...text.matchAll(/\b(\d+) reviews on Fresha ?, with an average of (\d\.\d) out of 5/g)].map((match) => [match[1], match[2]]),
+      ...[...text.matchAll(/\b(\d+) reviews for Aisha and (\d+) for Fatuma\b/g)].flatMap((match) => [[match[1], null, "aisha-mejri"], [match[2], null, "fatuma"]]),
+      ...[...text.matchAll(/\b(Aisha|Fatuma|Our clinic)(?:, for women)?: (\d\.\d) from (\d+) reviews\b/g)].map((match) => [match[3], match[2], owner[match[1]]]),
     ];
-    for (const [count, score] of claims) {
+    for (const [count, score, key] of claims) {
       const record = sources[count];
       assert.ok(record, `${file}: ${count} reviews is not in data/reviews.json`);
       if (score) assert.equal(score, record.score, `${file}: wrong score for ${record.key}`);
+      if (key) assert.equal(record.key, key, `${file}: ${count} reviews belong to ${record.key}, not to ${key}`);
       assert.ok(anchors(source).some(({href}) => href === record.url), `${file}: shows ${record.key} reviews without a link to them`);
       found.add(record.key);
     }
-    if (claims.length) assert.match(text, new RegExp(`(?:read on|read these numbers on|read the review numbers on) ${plainDate(reviews.checked)}`, "i"), `${file}: review numbers need the date they were read`);
+    // A score may never stand on a page without the number of reviews behind it.
+    for (const [score] of text.matchAll(/\b[0-5]\.\d\b/g)) assert.ok(claims.some((claim) => claim[1] === score), `${file}: ${score} stands without its number of reviews`);
+    if (claims.length) assert.ok(text.includes(`Review numbers checked on ${plainDate(reviews.checked)}.`), `${file}: review numbers need the date they were read`);
   }
   assert.deepEqual([...found].sort(), ["aisha-mejri", "fatuma", "google"]);
 });
 
-test("only the two real, checked quotes are used, each with its name and source", () => {
-  const allowed = new Map([
-    ["The room was clean with a lock on the door. I found it to be a relaxing experience.", "NudratB, on Fresha"],
-    ["Sister Aisha is amazing cupping therapist, she is the best I had a cupping session with.", "Sumaya Ahmed Sayid, on Google"],
-  ]);
+// The owner approved two quotes. On 22 December 2026 only this one could still be read where it was written: her review on Google. Her sentence goes on after
+// "experience", so ours must end with "…". The other one was no longer on Google, so it may not be used.
+test("only the one quote people can still read for themselves is used, word for word, with its name and a link to its source", () => {
   let quotes = 0;
   for (const {file, source} of everyPage()) {
     for (const [figure, words] of source.matchAll(/<figure><blockquote>([\s\S]*?)<\/blockquote>[\s\S]*?<\/figure>/g)) {
-      const quote = visibleText(words).replace(/[“”]/g, "");
-      assert.ok(allowed.has(quote), `${file}: unknown quote: ${quote}`);
-      assert.equal(visibleText(figure.match(/<figcaption>[\s\S]*?<\/figcaption>/)[0]), allowed.get(quote), `${file}: wrong name on a quote`);
+      assert.equal(visibleText(words), "“The room was clean with a lock on the door. I found it to be a relaxing experience…”", `${file}: unknown quote`);
+      const credit = figure.match(/<figcaption>[\s\S]*?<\/figcaption>/)[0];
+      assert.equal(visibleText(credit), "NudratB, on Google", `${file}: wrong name on a quote`);
+      assert.deepEqual(anchors(credit).map(({href}) => href), [reviews.google.url], `${file}: a quote without a link to its source`);
       quotes += 1;
     }
     assert.equal((source.match(/<blockquote/g) ?? []).length, (source.match(/<figure><blockquote>/g) ?? []).length, `${file}: a quote without a name`);
+    assert.doesNotMatch(visibleText(source), /the best I had|painless|unedited/i, `${file}: a quote that may not be used`);
   }
-  assert.equal(quotes, 4);
+  assert.equal(quotes, 2);
 });
 
 test("every page carries the same six menu links, and marks only the current one", () => {
@@ -220,8 +224,17 @@ test("generic booking actions route to a selector", () => {
     const generic = shell.filter(({text}) => /^Book(?: now| an appointment)?$/i.test(text));
     assert.ok(generic.length >= 2, `missing generic booking action in ${file}`);
     for (const {href} of shell) assert.doesNotMatch(href, /oiid=sv%3A\d+/i, `service-specific shell route in ${file}`);
-    for (const {href} of generic) assert.equal(href, "/#book", `unsafe generic booking route in ${file}`);
+    // The full body page has its own choice between women and men, with its own price. Every other page uses the one on the home page.
+    const selector = file === "full-body-cupping/index.html" ? "/full-body-cupping/#book" : "/#book";
+    for (const {href} of generic) assert.equal(href, selector, `unsafe generic booking route in ${file}`);
   }
+  const own = page("/full-body-cupping/").match(/<section class="night last" id="book"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(own, "the full body page has no booking section of its own");
+  const service = (id) => business.services.find((item) => item.id === id);
+  assert.deepEqual(anchors(own).filter(({href}) => /fresha\.com/.test(href)).map(({text, href}) => [text, href]), [
+    ["Book for women £80 · 90 minutes", service("women-full").bookingUrl],
+    ["Book for men £80 · 80 minutes", service("men-full").bookingUrl],
+  ]);
 });
 
 test("guides use the clinic as author, with no unproven review credit", () => {

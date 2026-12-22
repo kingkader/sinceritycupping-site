@@ -521,7 +521,7 @@ test("the clinic's own advice stands word for word", () => {
   const aftercare = ownWords("/aftercare/");
   const days = ownWords("/sunnah-days/");
   assert.match(prepare, /Nothing to eat for six hours before\. Keep drinking water\. Wear loose clothes\./);
-  assert.match(aftercare, /Keep the cupped places dry for 6 to 12 hours\. Leave hard exercise for two to three days\. The marks usually fade in 3 to 10 days, and some take longer\./);
+  assert.match(aftercare, /Keep the cupped areas dry for 6 to 12 hours\. Leave hard exercise for two to three days\. The marks usually fade in 3 to 10 days, and some take longer\./);
   assert.match(aftercare, /No smoking, no alcohol, and no sexual intercourse for 24 hours\./);
   assert.match(days, /A hadith in Sunan Abi Dawud names the 17th, 19th and 21st for cupping \( ?3861 ?, graded hasan by al-Albani\)\./);
   assert.match(page("/sunnah-days/"), /<a href="https:\/\/sunnah\.com\/abudawud:3861"[^>]*>3861<\/a>/);
@@ -657,7 +657,10 @@ test("privacy notice identifies the UK controller and required processing detail
   const privacy = read("privacy/index.html");
   const text = visibleText(privacy);
 
-  assert.match(text, /AXONIS LTD trading as Sincerity Cupping Clinic/);
+  const {company, centre} = data("business");
+  assert.ok(text.includes(`The controller is ${company.legalName} trading as Sincerity Cupping Clinic`), "who is responsible");
+  assert.ok(text.includes(`${centre.legalName}, company number ${centre.number}, runs the centre.`), "who runs the booking account");
+  assert.ok(visibleText(privacy).includes(`${company.legalName}, registered in ${company.registeredIn}, company number ${company.number}`), "the company line");
   assert.match(text, /22 December 2026/);
   assert.match(text, /contact and booking information/i);
   assert.match(text, /safety and consultation information/i);
@@ -702,6 +705,13 @@ test("privacy notice documents the clinic's actual data flows and retention end 
   assert.match(row("Phone enquiries"), /Article 6\(1\)\(b\)/i);
   assert.match(row("Fresha bookings"), /appointment administration/i);
   assert.match(row("Fresha bookings"), /Article 6\(1\)\(b\)/i);
+  // Bookings are copied into the centre's own system and used for planning. The notice must say so.
+  assert.match(row("Fresha bookings"), /Fresha account of Sincerity Ruqyah Centre\. We also keep a copy in the centre's own booking system and office records/);
+  assert.match(row("Fresha bookings"), /planning and reports, Article 6\(1\)\(f\)/);
+  // Emails and texts go to past clients who said yes on Fresha.
+  assert.match(row("Offers and news"), /If you have said yes to marketing on Fresha, Sincerity Ruqyah Centre may email or text you/);
+  assert.match(row("Offers and news"), /Brevo sends these messages for us\. To stop them, press unsubscribe in any email, or call or message us\./);
+  assert.match(row("Offers and news"), /Article 6\(1\)\(a\): consent\. You can withdraw it at any time\./);
   assert.match(row("Financial records"), /Article 6\(1\)\(c\)/i);
   assert.doesNotMatch(row("Financial records"), /complaint|claim|Article 6\(1\)\(f\)/i);
   const complaintRow = row("Complaints");
@@ -720,6 +730,7 @@ test("privacy notice documents the clinic's actual data flows and retention end 
   assert.match(text, /Article 6\(1\)\(f\).*Article 9\(2\)\(f\).*(?:legal claim|legal advice|legal rights)/i);
 
   assert.match(text, /contact details, chosen service and appointment time are needed to arrange/i);
+  assert.match(text, /Offers and news are optional\. Saying no to them does not change your booking\./);
   assert.match(text, /do not send detailed health information (?:by|through) (?:email,? WhatsApp (?:or|and) Fresha|Fresha,? email (?:or|and) WhatsApp)/i);
   assert.match(text, /provide necessary health information privately during the consultation|approved private channel/i);
   assert.match(text, /declining necessary in-person safety questions may mean the clinic cannot proceed/i);
@@ -727,7 +738,9 @@ test("privacy notice documents the clinic's actual data flows and retention end 
 
   for (const criterion of [
     /enquiry is answered and any requested follow-up is complete/i,
-    /appointment is completed or cancelled and (?:the )?booking, refund and payment administration is closed/i,
+    /booking stays in the Fresha account and in our own copy after your visit, so that we can see your past appointments/i,
+    /We keep it until you ask us to delete it, or until we no longer need it for that/i,
+    /until you unsubscribe or tell us to stop\. We then keep your email address or number on a stop list/i,
     /appointment and any directly related safety follow-up are complete/i,
     /statutory financial-record period has ended/i,
     /complaint response and any agreed follow-up are complete/i,
@@ -738,6 +751,7 @@ test("privacy notice documents the clinic's actual data flows and retention end 
 
   for (const href of [
     "https://terms.fresha.com/privacy-policy",
+    "https://www.brevo.com/legal/privacypolicy/",
     "https://policies.google.com/privacy?hl=en-GB",
     "https://policies.google.com/privacy/frameworks?hl=en-GB",
     "https://www.whatsapp.com/legal/privacy-policy-uk",

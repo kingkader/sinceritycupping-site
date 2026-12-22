@@ -193,14 +193,20 @@ test("Getting here shows one clinic, and exactly the journeys Transport for Lond
   const html = readFrom(builtRoot, "areas/index.html");
   const main = mainOf(html);
   const text = visibleText(main);
-  assert.match(text, /We have one clinic, by Streatham station\./);
+  assert.match(text, /We are one hijama \(wet cupping\) clinic, by Streatham station\./);
   assert.match(text, /Every appointment is at the clinic\./);
-  const table = main.match(/<table class="trips">[\s\S]*?<\/table>/)[0];
-  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].slice(1).map(([, row]) => [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(([, cell]) => visibleText(cell)));
-  assert.deepEqual(rows, travel.places.map(({from, how, which, minutes}) => [from, how, which, `${minutes} min`]));
-  assert.equal(rows.length, 20);
-  assert.match(table, /<caption>[^<]+<\/caption>/);
-  assert.match(text, /These times come from the Transport for London journey planner, for a Tuesday in January at about 11:00\./);
+  // Three tables, shortest journeys first. Together they hold every place once.
+  const tables = [...main.matchAll(/<table class="trips">[\s\S]*?<\/table>/g)].map(([table]) => table);
+  const groups = tables.map((table) => [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].slice(1).map(([, row]) => [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(([, cell]) => visibleText(cell))));
+  assert.deepEqual(groups.flat(), travel.places.map(({from, how, which, minutes}) => [from, how, which, `${minutes} min`]));
+  assert.equal(groups.flat().length, 20);
+  assert.equal(groups.length, 3);
+  [["Under 20 minutes", 0, 20], ["20 to 29 minutes", 20, 30], ["30 minutes or more", 30, Infinity]].forEach(([title, from, to], i) => {
+    assert.ok(main.includes(`<h2>${title}</h2><div><div class="scroll">${tables[i]}`), `${title}: heading and table do not belong together`);
+    for (const [place, , , time] of groups[i]) assert.ok(Number.parseInt(time, 10) >= from && Number.parseInt(time, 10) < to, `${place} takes ${time}: wrong table`);
+    assert.match(tables[i], new RegExp(`<caption>${groups[i].length} places, door to door</caption>`));
+  });
+  assert.match(text, /The Transport for London journey planner, for a Tuesday in January at about 11:00\./);
   const maps = anchors(html).map(({href}) => href).filter((href) => href.startsWith("https://www.google.com/maps"));
   assert.deepEqual(new Set(maps), new Set([data("business").googleMapsUrl]), "directions must lead to the one clinic");
   assert.ok(anchors(main).some(({href}) => /^https:\/\/tfl\.gov\.uk\/plan-a-journey/.test(href)), "a live planner link is needed");

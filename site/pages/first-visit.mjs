@@ -6,7 +6,7 @@ const ask = (text, message) => ext(wa(message), text);
 const step = (n, frame, title, text) => `<li><img src="/assets/img/step-${frame}.webp" alt="" width="640" height="720" loading="lazy" decoding="async"><div><h2>${title}</h2>${text.map((t) => `<p>${t}</p>`).join("")}</div></li>`;
 export default {
   route: "/first-visit/", file: "first-visit/index.html", crumb: "First visit", sky: "day", theme: "#8d86c4",
-  title: "First Hijama or Cupping Session? What happens, step by step",
+  title: "First Hijama (Wet Cupping) Session | What happens, step by step",
   description: "What happens at your first hijama session: a private chat, the cups, small cuts and a small amount of blood. Does it hurt, what to wear, and can you drive home?",
   guide: {headline: "Your first hijama, step by step", published: "2026-12-22", sources: [["The Highway Code, rules 89 to 102", "https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102"]]},
   main: `

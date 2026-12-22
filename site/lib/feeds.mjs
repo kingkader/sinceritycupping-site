@@ -37,7 +37,7 @@ const facts = () => {
 - Address: ${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}, United Kingdom, inside Sincerity Ruqyah Centre
 - Phone: ${biz.phone}
 - WhatsApp: ${biz.whatsappUrl}
-- Opening hours: Monday to Friday ${hours.week}, Saturday and Sunday ${hours.weekend}
+- Opening hours: ${hours.map((g) => `${g.label} ${g.time}`).join(", ")}
 - Nearest station: ${travel.station}, about two minutes' walk. Buses at the stop: ${buses()}
 - Women see women: ${see("Women")}
 - Men see men: ${see("Men")}
@@ -83,6 +83,7 @@ export const plainText = (html) => {
     .replace(/<\/b><span class="bits"><span>/g, ": ").replace(/<\/b><span>/g, ": ").replace(/<\/(?:span|strong)>(?=<(?:span|em)>)/g, ", ")
     .replace(/<div class="(?:cost|wrap reach)">([\s\S]*?)<\/div>/g, (_, block) => `\n\n${block.replace(/<a\b[^>]*>/g, "\n- ").replace(/<\/a>/g, "")}\n\n`)
     .replace(/<a\b[^>]*href="(https?:[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, words) => (/fresha\.com\/book-now|wa\.me|google\.com\/maps/.test(href) ? words : `${words} (${href})`))
+    .replace(/<a\b[^>]*href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, words) => `${words} (${ORIGIN}${href})`)
     .replace(/<br\s*\/?>/g, ", ")
     .replace(/<thead>([\s\S]*?)<\/thead>\s*/g, (_, row) => `\n| ${cells(row).join(" | ")} |\n|${cells(row).map(() => "---").join("|")}|\n`)
     .replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>\s*/g, (_, row) => `| ${cells(row).join(" | ")} |\n`)

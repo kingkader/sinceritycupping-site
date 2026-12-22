@@ -11,7 +11,9 @@ const {render} = await load("site/lib/layout.mjs");
 const {default: pages} = await load("site/pages/index.mjs");
 const {sitemap, calendar, llms, llmsFull} = await load("site/lib/feeds.mjs");
 
-const write = (file, text) => { const target = path.join(out, file); fs.mkdirSync(path.dirname(target), {recursive: true}); fs.writeFileSync(target, text); };
+/** A fact that is missing from data/ would print as "undefined". Stop before it reaches a page. */
+const whole = (file, text) => { const gap = /.{0,50}(?:\bundefined\b|\bNaN\b|\[object Object\]).{0,30}/.exec(text)?.[0]; if (gap) throw new Error(`${file} has a missing fact: "${gap}"`); return text; };
+const write = (file, text) => { const target = path.join(out, file); fs.mkdirSync(path.dirname(target), {recursive: true}); fs.writeFileSync(target, whole(file, text)); };
 for (const page of pages) write(page.file, render(page).replace(/\n{2,}/g, "\n"));
 write("sitemap.xml", sitemap(pages));
 write("sunnah-days.ics", calendar());

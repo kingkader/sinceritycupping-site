@@ -1,6 +1,6 @@
-import {biz, wet, full, reviews, buses, hoursLines, plainDate, ext, link} from "../lib/kit.mjs";
+import {biz, wet, full, reviews, buses, hoursLines, ext, link} from "../lib/kit.mjs";
 import {UNTIL} from "./sunnah-days.mjs";
-import {picture, pick, opensFresha, soonest, side, bothPrices, freshaNote, moons, qa, closing} from "../lib/parts.mjs";
+import {picture, pick, opensFresha, soonest, side, bothPrices, freshaNote, quote, reviewsRead, moons, qa, closing} from "../lib/parts.mjs";
 
 const steps = [
   ["First, we talk.", "In private. Ask anything you like. Together you agree where the cups will go, and nothing starts until you are ready.", "00"],
@@ -17,7 +17,6 @@ export default {
   description: `Hijama (wet cupping) clinic at 330 Streatham High Road, by Streatham station. Women see women, men see men. Up to ${wet.cups} cups for ${wet.price}. Book online.`,
   body: "home",
   film: true,
- 
   main: `
 <section class="film" data-film data-clear data-sky="night" data-end="#e4e7ec" aria-label="What a session is like">
 <div class="stage">
@@ -57,11 +56,8 @@ ${freshaNote()}
 <h2 class="big">Aisha: ${reviews["aisha-mejri"].score} from ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews on Fresha`)}.</h2>
 <p class="big">Fatuma: ${reviews.fatuma.score} from ${ext(reviews.fatuma.url, `${reviews.fatuma.count} reviews on Fresha`)}.</p>
 <p class="big">Our clinic: ${reviews.google.score} from ${ext(reviews.google.url, `${reviews.google.count} reviews on Google`)}.</p>
-<div class="quotes">
-<figure><blockquote>“The room was clean with a lock on the door. I found it to be a relaxing experience.”</blockquote><figcaption>NudratB, on Fresha</figcaption></figure>
-<figure><blockquote>“Sister Aisha is amazing cupping therapist, she is the best I had a cupping session with.”</blockquote><figcaption>Sumaya Ahmed Sayid, on Google</figcaption></figure>
-</div>
-<p class="note">Checked on ${plainDate(reviews.checked)}. ${link("/about/", "Meet the team")}.</p>
+<div class="quotes">${quote()}</div>
+<p class="note">${reviewsRead} ${link("/about/", "Meet the team")}.</p>
 </div>
 </section>
 

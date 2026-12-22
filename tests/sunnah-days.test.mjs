@@ -42,7 +42,9 @@ test("the page shows every date once in its table, with the right weekday", () =
   assert.deepEqual([...table.matchAll(/<tr data-last="([^"]+)"/g)].map(([, iso]) => iso), months.map((row) => row[3]), "a month is hidden only after its 21st");
   const text = visibleText(mainOf(page("/sunnah-days/")));
   assert.match(text, /If your mosque follows a local sighting of the moon, your dates may be one day different\./);
-  assert.match(text, /An Islamic day begins at sunset the evening before\./);
+  // In winter the clinic closes hours after sunset, so the page may never let someone book the wrong Islamic day.
+  assert.match(text, /Each date in the table ends at sunset\. In winter that is before we close, so choose an earlier time\./);
+  assert.match(text, /Each day starts at sunset the evening before, and ends at sunset on the date shown\./);
 });
 
 test("home and the dates page open on the first month in the list, with the whole list for later", () => {

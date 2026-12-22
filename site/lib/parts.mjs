@@ -35,6 +35,11 @@ ${people(audience)}
 ${more}</div>`;
 export const freshaNote = (men = true) => `<div class="note"><p><strong>Next you see live times on Fresha.</strong> The page says Sincerity Ruqyah Centre. That is us, at the same address.${men ? " It calls our men “Imam” because they also serve the centre. You are booking cupping." : ""}</p></div>`;
 
+/** The one client quote we use, word for word from Google (read on 22 December 2026). Her sentence goes on, so ours ends with "…". */
+export const quote = () => `<figure><blockquote>“The room was clean with a lock on the door. I found it to be a relaxing experience…”</blockquote><figcaption>NudratB, on ${ext(reviews.google.url, "Google")}</figcaption></figure>`;
+/** The date behind every review number on a page. */
+export const reviewsRead = `Review numbers checked on ${plainDate(reviews.checked)}.`;
+
 const DAYNAMES = ["17th", "19th", "21st"];
 export const moons = ({lazy = true} = {}) => {
   const [name, ...days] = sunnah.months[0];

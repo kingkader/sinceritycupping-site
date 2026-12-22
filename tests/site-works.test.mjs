@@ -1,0 +1,178 @@
+// Runs the two scripts of the site in a small stand-in for a browser, and checks what a visitor needs before paying.
+// The other tests read words and files. These ones notice when a menu no longer opens or an old date stays on the page.
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import vm from "node:vm";
+import {anchors, data, mainOf, page, read, root, visibleText} from "./helpers.mjs";
+
+/** One element: attributes, classes, listeners and a place on the screen. */
+const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
+  const classes = new Set(), heard = {};
+  const el = {
+    dataset, hidden: false, inert: false, textContent: "", dateTime: "", focused: 0, measured: 0, box: {top: 0, bottom: 0},
+    style: {setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; }},
+    setAttribute: (name, value) => { attributes[name] = String(value); },
+    getAttribute: (name) => attributes[name] ?? null,
+    hasAttribute: (name) => name in attributes,
+    addEventListener: (type, run) => { (heard[type] ??= []).push(run); },
+    fire: (type, event = {}) => { for (const run of heard[type] ?? []) run(event); },
+    focus: () => { el.focused += 1; },
+    getBoundingClientRect: () => { el.measured += 1; return el.box; },
+    classList: {
+      add: (name) => classes.add(name), remove: (...names) => names.forEach((name) => classes.delete(name)), contains: (name) => classes.has(name),
+      toggle: (name, on = !classes.has(name)) => { if (on) classes.add(name); else classes.delete(name); return on; },
+    },
+    ...more,
+  };
+  return el;
+};
+
+/** Opens a page with site.js on a chosen day. `one` and `all` answer querySelector and querySelectorAll. */
+const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
+  const html = element(), keys = element(), view = element(), frames = [];
+  class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T12:00:00`])); } }
+  vm.runInNewContext(read("assets/js/site.js"), {
+    document: {
+      documentElement: html, addEventListener: keys.addEventListener,
+      querySelector: (selector) => one[selector] ?? null,
+      querySelectorAll: (selector) => (selector.startsWith("main >") ? skies : all[selector] ?? []),
+    },
+    window: {addEventListener: view.addEventListener}, getComputedStyle: () => ({display: "flex"}), requestAnimationFrame: (run) => frames.push(run), Date: Clock,
+  });
+  return {html, keys, view, frames, draw: () => frames.splice(0).forEach((run) => run())};
+};
+
+test("both scripts are free of spelling mistakes that would stop them", () => {
+  for (const file of ["assets/js/site.js", "assets/js/film.js"]) {
+    const result = spawnSync(process.execPath, ["--check", path.join(root, file)], {encoding: "utf8"});
+    assert.equal(result.status, 0, `${file}: ${result.stderr}`);
+  }
+});
+
+test("the phone menu opens, holds the page still behind it, and closes three ways", () => {
+  const button = element({attributes: {"aria-expanded": "false"}}), menu = element(), behind = [element(), element(), element()];
+  const {html, keys} = visit({one: {".menu-btn": button, "#menu": menu}, all: {"main, footer, .mobile-bar": behind}});
+  const state = () => [button.getAttribute("aria-expanded"), menu.classList.contains("open"), html.classList.contains("menu-open"), ...behind.map(({inert}) => inert)];
+  const open = ["true", true, true, true, true, true], closed = ["false", false, false, false, false, false];
+  button.fire("click");
+  assert.deepEqual(state(), open, "a press opens it");
+  menu.fire("click", {target: {closest: () => null}});
+  assert.deepEqual(state(), open, "a press beside the links leaves it open");
+  keys.fire("keydown", {key: "Escape"});
+  assert.deepEqual(state(), closed, "Escape closes it");
+  assert.equal(button.focused, 1, "and the keyboard goes back to the button");
+  button.fire("click");
+  menu.fire("click", {target: {closest: () => ({})}});
+  assert.deepEqual(state(), closed, "following a link closes it");
+  button.fire("click");
+  button.fire("click");
+  assert.deepEqual(state(), closed, "a second press closes it");
+});
+
+test("the header follows the sky behind it, and only measures the page inside a browser frame", () => {
+  const top = element({dataset: {sky: "night", tint: "#060817"}});
+  const opening = element({attributes: {"data-clear": ""}, dataset: {sky: "night"}, box: {top: 0, bottom: 700}});
+  const words = element({dataset: {sky: "day"}, box: {top: 700, bottom: 2000}});
+  const {view, frames, draw} = visit({one: {".top": top}, skies: [opening, words]});
+  assert.equal(opening.measured + words.measured, 0, "the page was measured while it was still opening");
+  assert.equal(frames.length, 1);
+  draw();
+  assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["night", false], "at the top it is clear");
+  opening.box = {top: -200, bottom: 500}; words.box = {top: 500, bottom: 1800};
+  for (let i = 0; i < 5; i += 1) view.fire("scroll");
+  assert.equal(frames.length, 1, "many scroll events share one frame");
+  draw();
+  assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["night", true], "once the opening slides under it, it needs a plain band");
+  assert.equal(top.style["--tint"], "#060817");
+  opening.box = {top: -800, bottom: -100}; words.box = {top: -100, bottom: 1200};
+  view.fire("scroll"); draw();
+  assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["day", true]);
+  assert.equal(top.style["--tint"], undefined, "the night colour may not stay behind on a white page");
+});
+
+test("a first free day shows for three days after it was read, never earlier, later or once it has passed", () => {
+  const shown = (free, checked, day) => { const el = element({dataset: {free, checked}, hidden: true}); visit({all: {"[data-free]": [el]}, day}); return !el.hidden; };
+  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-22"), true, "the day it was read");
+  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-24"), true, "two days later");
+  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-25"), false, "three days later");
+  assert.equal(shown("2026-12-24", "2026-12-22", "2026-12-24"), true, "on the free day itself");
+  assert.equal(shown("2026-12-23", "2026-12-22", "2026-12-24"), false, "the day has passed");
+  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-21"), false, "a clock that runs behind");
+});
+
+test("the sunnah days move on by themselves: passed days fade, the next month takes over, and old lists disappear", () => {
+  const {months} = data("sunnah-days");
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const written = (iso) => { const date = new Date(`${iso}T12:00:00Z`); return `${days[date.getUTCDay()]} ${date.getUTCDate()} ${names[date.getUTCMonth()]}`; };
+  const after = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  const on = (day) => {
+    const notes = [0, 1, 2].map(() => element({hidden: true})), moons = notes.map((note) => element({querySelector: () => note}));
+    const times = moons.map((moon) => element({closest: () => moon})), month = element();
+    const box = element({dataset: {sunnah: JSON.stringify(months)}, querySelectorAll: (selector) => (selector === "time" ? times : [month])});
+    const row = element({dataset: {last: months[0][3]}}), until = element({dataset: {until: months[0][3]}});
+    visit({all: {"[data-sunnah]": [box], "tr[data-last]": [row], "[data-until]": [until]}, day});
+    return {hidden: box.hidden, month: month.textContent, dates: times.map(({dateTime}) => dateTime), words: times.map(({textContent}) => textContent), gone: moons.map(({classList}) => classList.contains("gone")), notes: notes.map(({hidden}) => !hidden), old: [row.hidden, until.hidden]};
+  };
+  for (const [name, a, b, c] of months) {
+    assert.deepEqual(on(a), {hidden: false, month: name, dates: [a, b, c], words: [a, b, c].map(written), gone: [false, false, false], notes: [false, false, false], old: on(a).old}, name);
+    assert.deepEqual([on(after(a)).gone, on(after(a)).notes], [[true, false, false], [true, false, false]], `${name}: the day after the 17th`);
+    assert.deepEqual([on(c).month, on(c).gone], [name, [true, true, false]], `${name}: the 21st itself still counts`);
+  }
+  assert.equal(on(after(months[0][3])).month, months[1][0], "the next month takes over the day after the 21st");
+  assert.deepEqual([on(months[0][3]).old, on(after(months[0][3])).old], [[false, false], [true, true]], "a row leaves the table the day after its 21st");
+  assert.equal(on(after(months.at(-1)[3])).hidden, true, "when the list runs out, nothing old is shown");
+});
+
+test("the film never starts, and loads nothing, for people who asked for less motion or data, or who came to book", () => {
+  const open = ({reduced = false, connection = {}, hash = "", state = null}) => {
+    const film = element({querySelector: () => { throw new Error("the film went on"); }}), asked = [];
+    vm.runInNewContext(read("assets/js/film.js"), {
+      document: {documentElement: element(), querySelector: () => film},
+      window: {matchMedia: true, addEventListener() {}}, matchMedia: () => ({matches: reduced}), navigator: {connection}, location: {hash},
+      history: {state, replaceState(next) { this.state = next; }}, Image: class { constructor() { asked.push(this); } },
+    });
+    return [film.classList.contains("run"), asked.length];
+  };
+  assert.deepEqual(open({reduced: true}), [false, 0], "less motion");
+  assert.deepEqual(open({connection: {saveData: true}}), [false, 0], "data saver");
+  assert.deepEqual(open({connection: {effectiveType: "2g"}}), [false, 0], "a slow line");
+  assert.deepEqual(open({hash: "#book"}), [false, 0], "straight to the booking section");
+  assert.deepEqual(open({state: {film: "still"}}), [false, 0], "coming back to a page that was still");
+  assert.throws(() => open({}), {message: "the film went on"}, "for everyone else it does start");
+});
+
+test("every date in data/ is a real day", () => {
+  let checked = 0;
+  const walk = (value, where) => {
+    if (typeof value === "string" && /^\d{4}\D\d{1,2}\D\d{1,2}$/.test(value)) {
+      const [year, month, day] = value.split("-").map(Number), date = new Date(Date.UTC(year, month - 1, day));
+      assert.match(value, /^\d{4}-\d{2}-\d{2}$/, `${where}: ${value}`);
+      assert.deepEqual([date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()], [year, month, day], `${where}: there is no ${value}`);
+      checked += 1;
+    } else if (value && typeof value === "object") for (const [key, item] of Object.entries(value)) walk(item, `${where} ${key}`);
+  };
+  for (const name of fs.readdirSync(path.join(root, "data")).filter((file) => file.endsWith(".json"))) walk(JSON.parse(read(`data/${name}`)), name);
+  assert.ok(checked >= 60, `only ${checked} dates were found`);
+});
+
+test("nobody can pay without reading that skin is cut, that blood is drawn and that they may not eat", () => {
+  for (const route of ["/womens-hijama/", "/mens-hijama/", "/services/", "/full-body-cupping/"]) {
+    const text = visibleText(mainOf(page(route)));
+    assert.match(text, /Then we make small, shallow cuts with a new blade, and a small amount of blood is drawn\./, `${route}: what happens`);
+    assert.match(text, /Nothing to eat for six hours before\./, `${route}: food`);
+    assert.match(text, /ask a doctor first/i, `${route}: who should ask a doctor`);
+  }
+});
+
+test("the first Book buttons say where they lead before anyone presses them", () => {
+  const line = "Opens Fresha, our booking page. It says Sincerity Ruqyah Centre. That is us.";
+  for (const route of ["/", "/womens-hijama/", "/mens-hijama/", "/full-body-cupping/"]) {
+    const main = mainOf(page(route)), before = main.slice(0, main.indexOf(line));
+    assert.ok(main.includes(line), `${route}: nothing said about Fresha`);
+    const buttons = anchors(before).filter(({tag}) => /class="btn/.test(tag));
+    assert.ok(buttons.length >= 1 && buttons.every(({href}) => /^https:\/\/www\.fresha\.com\//.test(href)), `${route}: the line must stand right under the first booking buttons`);
+  }
+});

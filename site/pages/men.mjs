@@ -5,7 +5,7 @@ import {opening, row, list, people, soonest, opensFresha, whatHappens, beforeYou
 const ask = (text, message) => ext(wa(message), text);
 export default {
   route: "/mens-hijama/", file: "mens-hijama/index.html", crumb: "Men", sky: "night", theme: "#0c1334",
-  title: `Hijama & Cupping for Men in South London | ${wet.price}, Streatham`,
+  title: `Hijama (Wet Cupping) for Men, South London | ${wet.price}, Streatham`,
   description: `Hijama (wet cupping) for men, by men, in private in Streatham, South London. Up to ${wet.cups} cups, ${wet.men} minutes, ${wet.price}. ${lateWeekdays}Book online.`,
   nodes: () => offers("men-10", "men-full"),
   main: `

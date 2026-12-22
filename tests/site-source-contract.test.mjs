@@ -49,8 +49,16 @@ test("brand home links derive their accessible names from their visible text", (
   }
 });
 
+// The header has to know what lies behind it, so look() measures that. It may only do so from a browser frame, never straight away while the page opens
+// (tests/site-works.test.mjs runs the script and counts). The menu may ask for one style, and only while it is open and the window changes size.
 test("the script every page runs never forces the browser to measure the page while it opens", () => {
-  assert.doesNotMatch(read("assets/js/site.js"), /\b(?:getBoundingClientRect|offsetTop|offsetHeight|clientHeight|scrollHeight|getComputedStyle)\b/);
+  const script = read("assets/js/site.js").replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(script, /\b(?:offsetTop|offsetHeight|clientHeight|scrollHeight|innerHeight)\b/);
+  const look = script.match(/var look = function \(\) \{[\s\S]*?\n {2}\};/)?.[0] ?? "";
+  assert.ok(look.includes("getBoundingClientRect"));
+  assert.doesNotMatch(script.replace(look, ""), /getBoundingClientRect/, "measuring outside look()");
+  assert.deepEqual(script.replace(look, "").match(/[^;{]*\blook\b[^;}]*/g).map((use) => use.trim()), ["requestAnimationFrame(look)"], "look() may only run from a browser frame");
+  assert.deepEqual(script.match(/.*getComputedStyle.*/g).map((use) => use.trim()), ['window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });']);
 });
 
 test("each page keeps one inline script, and it only tells the styles that JavaScript works", () => {

@@ -40,13 +40,19 @@ test("the home page says what it is, where it is and what it costs before anythi
 
 test("the booking section sends women and men to their own services and their own people", () => {
   assert.match(home, /<section class="day first" id="book"/);
-  assert.match(visibleText(section("book", "section")), /^Women see women\. Men see men\./);
+  const book = section("book", "section");
+  assert.match(visibleText(book), /^Women see women\. Men see men\. See times for women £45 · up to 10 cups See times for men £45 · up to 10 cups Or choose who you see /);
+  assert.deepEqual(anchors(book.match(/<div class="quick">[\s\S]*?<\/div>/)[0]).map(({href}) => href), [business.femaleBookingUrl, business.maleBookingUrl], "the two quick buttons");
+  assert.deepEqual(anchors(book.match(/<div class="cost both">[\s\S]*?<\/div>/)[0]).map(({text, href}) => [text, href]), [
+    ["£45 Up to 10 cups 45 minutes for women, 40 for men", "/services/"],
+    ["£80 Full body cupping 90 minutes for women, 80 for men", "/full-body-cupping/"],
+  ]);
   const people = (audience) => new Set(business.practitioners.filter((person) => person.servesAudience === audience).map(({freshaId}) => freshaId));
-  for (const [id, services, audience] of [["book-women", ["15058937", "15623186"], "Women"], ["book-men", ["14524918", "15623194"], "Men"]]) {
+  for (const [id, services, audience] of [["book-women", ["15058937"], "Women"], ["book-men", ["14524918"], "Men"]]) {
     const side = section(id);
     assert.deepEqual(serviceIds(side), new Set(services), `${id}: wrong service`);
     assert.deepEqual(staffIds(side), people(audience), `${id}: wrong person`);
-    assert.match(visibleText(side), new RegExp(`^${audience} Soonest time for ${audience.toLowerCase()} £45 · up to 10 cups`));
+    assert.match(visibleText(side), new RegExp(`^${audience} See times with `));
   }
 });
 
@@ -151,7 +157,7 @@ test("the film respects people who want less motion or less data, and everyone e
   assert.match(film, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches \|\| net\.saveData \|\| \/2g\/\.test/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
   const steps = home.match(/<ol class="acts"[\s\S]*?<\/ol>/)?.[0];
-  assert.deepEqual([...steps.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), ["First, we talk.", "Then the cups go on.", "Then a small amount of blood.", "Cleaned, dressed, done."]);
+  assert.deepEqual([...steps.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), ["First, we talk.", "Then the cups go on.", "Then a small amount of blood.", "Cleaned, covered, done."]);
   for (const frame of ["00", "11", "14", "27"]) assert.ok(steps.includes(`/assets/img/step-${frame}.webp`), `no still picture for step ${frame}`);
 });
 

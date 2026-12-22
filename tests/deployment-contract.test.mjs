@@ -190,8 +190,9 @@ test("CSP allows each intentional inline executable script by exact hash", () =>
 
 // Every address the old site had, so that no saved link or Google result ends on an error page.
 const oldAddresses = {
-  "/": ["/home-2/"],
-  "/services/": ["/service/", "/articles/hijama-cost-london/", "/articles/wet-cupping-men-women-south-london/"],
+  "/": ["/home-2/", "/areas/streatham/"],
+  "/services/": ["/service/", "/articles/hijama-cost-london/"],
+  "/about/": ["/articles/wet-cupping-men-women-south-london/"],
   "/first-visit/": ["what-happens-during-wet-cupping", "first-hijama-appointment-streatham", "what-to-wear-hijama", "can-i-drive-after-hijama"].map((slug) => `/articles/${slug}/`),
   "/aftercare/": ["/articles/what-to-do-after-hijama/", "/articles/hijama-aftercare-london/"],
   "/sunnah-days/": ["/articles/sunnah-days-for-hijama/"],
@@ -201,7 +202,7 @@ const oldAddresses = {
   "/mens-hijama/": ["/articles/male-hijama-therapist-south-london/", "/articles/mens-hijama-south-london/"],
   "/areas/": [
     ...["cupping-dulwich", "cupping-therapy-clapham", "hijama-brixton", "hijama-crystal-palace", "hijama-norbury", "hijama-west-norwood", "wet-cupping-balham", "wet-cupping-herne-hill", "wet-cupping-tooting", "wet-cupping-tulse-hill"].map((slug) => `/articles/${slug}/`),
-    ...["balham", "brixton", "clapham", "colliers-wood", "crystal-palace", "dulwich", "herne-hill", "mitcham", "norbury", "streatham", "streatham-common", "streatham-hill", "tooting", "tulse-hill", "west-norwood"].map((slug) => `/areas/${slug}/`),
+    ...["balham", "brixton", "clapham", "colliers-wood", "crystal-palace", "dulwich", "herne-hill", "mitcham", "norbury", "streatham-common", "streatham-hill", "tooting", "tulse-hill", "west-norwood"].map((slug) => `/areas/${slug}/`),
   ],
   "/blog/": ["/articles/"],
 };
@@ -221,6 +222,16 @@ test("every old address arrives at its new page in one step, with or without the
     }
   }
   for (const route of routes) assert.equal(rules.some(([source]) => matches(source, route)), false, `a redirect hides the live page ${route}`);
+});
+
+// Cloudflare counts every line after the first line with a * as a pattern, and drops everything past 100 of those without a word.
+test("fixed redirects come before patterns, so Cloudflare reads every one of them", () => {
+  const rules = redirectRules(read("_redirects"));
+  const first = rules.findIndex(([source]) => /[*:]/.test(source.replace(/^https:\/\//, "")));
+  assert.ok(first > 90, "a pattern stands above the fixed addresses");
+  assert.ok(rules.length - first <= 100, `${rules.length - first} lines from the first pattern on; Cloudflare reads 100`);
+  for (const [source] of rules.slice(first)) assert.match(source, /\*$/, `${source} stands below the patterns`);
+  assert.equal(new Set(rules.map(([source]) => source)).size, rules.length, "an address is redirected twice");
 });
 
 test("every page is checked for changes on each visit, and the calendar is served as a calendar", () => {

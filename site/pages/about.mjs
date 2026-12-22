@@ -1,6 +1,6 @@
 import {companyLine} from "../lib/layout.mjs";
-import {biz, reviews, book, ext, link, freeFrom, plainDate} from "../lib/kit.mjs";
-import {opening, row, list, closing, next} from "../lib/parts.mjs";
+import {biz, reviews, book, ext, link, freeFrom} from "../lib/kit.mjs";
+import {opening, row, list, reviewsRead, closing, next} from "../lib/parts.mjs";
 
 const words = {
   "aisha-mejri": ["Aisha explains each stage before it begins, and follows our hygiene steps throughout.", `Women have left ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews for her on Fresha`)}. The average is ${reviews["aisha-mejri"].score} out of 5.`],
@@ -20,7 +20,7 @@ export default {
 ${opening({hour: 36, h1: "You choose who does your hijama", lead: "Aisha, Leah and Fatuma see women. Abu Layla sees men."})}
 <div class="wrap team">
 ${biz.practitioners.map(one).join("\n")}
-<p class="checked">Review numbers checked on ${plainDate(reviews.checked)}. Follow each link to read every review yourself.</p>
+<p class="checked">${reviewsRead} Follow each link to read every review yourself.</p>
 </div>
 <div class="wrap rows">
 ${row("What you can expect from us", list([

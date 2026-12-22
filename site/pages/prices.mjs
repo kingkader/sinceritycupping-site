@@ -19,7 +19,7 @@ ${whatHappens()}
 ${row("What is included", list([
     "A private chat before anything starts",
     "New cups and a new blade, used once, on you",
-    "Cleaning and dressing at the end",
+    "Every cut cleaned and covered at the end",
     "Written aftercare advice to take home",
   ]))}
 ${beforeYouBook()}
