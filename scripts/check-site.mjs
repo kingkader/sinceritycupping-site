@@ -99,10 +99,15 @@ function typesOf(node) {
   return [node["@type"]].flat().filter(Boolean);
 }
 
+const THE_CENTRE = JSON.stringify({"@type": "Organization", name: "Sincerity Ruqyah Centre", url: "https://sincerityruqyah.co.uk/"});
+
 /** One clinic, one address, and no reference to something the page does not describe. */
 function inspectSchemaEntities(nodes, file) {
   const objects = schemaObjects(nodes);
-  const businesses = objects.filter((item) => typesOf(item).some((type) => businessTypes.has(type)));
+  // The clinic belongs to the centre (the owner, 22 December 2026). Its parent is the only other organisation a page may name: this name and this web address, nothing else.
+  const parent = objects.find((item) => item["@id"] === clinicId && item.parentOrganization)?.parentOrganization;
+  const isTheCentre = (item) => item === parent && JSON.stringify(item) === THE_CENTRE;
+  const businesses = objects.filter((item) => typesOf(item).some((type) => businessTypes.has(type)) && !isTheCentre(item));
   if (businesses.length !== 1 || businesses[0]["@id"] !== clinicId) {
     report(file, `must describe exactly one business entity, ${clinicId}, and never a second LocalBusiness or HealthAndBeautyBusiness; found ${businesses.map((item) => item["@id"] || item.name).join(", ") || "none"}`);
   }

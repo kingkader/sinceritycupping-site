@@ -2,7 +2,7 @@ import {biz} from "../lib/kit.mjs";
 import {plainOpening} from "../lib/parts.mjs";
 
 // The wording of this notice is legal text. tests/publishing-quality.test.mjs checks every data flow and end date in it.
-const us = `${biz.company.legalName} trading as ${biz.name}`, centre = biz.centre;
+const {company, centre} = biz;
 export default {
   route: "/privacy/", file: "privacy/index.html", crumb: "Privacy", sky: "day", theme: "#f1f5ff",
   title: "Privacy Notice | Sincerity Cupping Clinic",
@@ -10,7 +10,7 @@ export default {
   main: `
 ${plainOpening({h1: "Privacy notice", lead: "What happens to your information when you contact us or follow a link to book, message or find us."})}
 <div class="wrap prose">
-<p><strong>Last updated: 22 December 2026.</strong> The controller is <strong>${us}</strong>, 330 Streatham High Rd, London SW16 6HH. Bookings run through ${centre.name}, at the same address. ${centre.legalName}, company number ${centre.number}, runs the centre.</p>
+<p><strong>Last updated: 22 December 2026.</strong> The controller is <strong>${company.legalName}, company number ${company.number}</strong>, 330 Streatham High Rd, London SW16 6HH. It runs ${centre.name}. ${biz.name} is a trading name of the centre. In this notice, “we” and “the clinic” mean all of these.</p>
 <h2>Personal data we may handle</h2>
 <p><strong>Contact and booking information</strong> can include your name, telephone number, email address, chosen service, appointment time, booking details, messages and any clinic note made from a call. <strong>Safety and consultation information</strong> is health information you expressly supply privately for appointment safety. <strong>Financial records</strong> can include payment and invoice information. <strong>Complaint records</strong> contain ordinary correspondence and records needed to investigate and answer a complaint. <strong>Legal-claim records</strong> contain information needed for legal advice or to establish, exercise or defend legal rights. <strong>Technical logs</strong> can include an IP address, browser information, requested page, date and time.</p>
 <p>This website has no forms and no database. The email link opens your own email application. If you send a message, your email provider and the clinic's Google/Gmail account handle it.</p>
@@ -34,12 +34,12 @@ ${plainOpening({h1: "Privacy notice", lead: "What happens to your information wh
 </tr>
 <tr>
 <th scope="row">Fresha bookings</th>
-<td>Fresha receives your contact details, chosen service, appointment time and booking details for booking and appointment administration. They go into the Fresha account of ${centre.name}. We also keep a copy in the centre's own booking system and office records, to run each day, plan ahead and see how the clinic is doing.</td>
+<td>Fresha receives your contact details, chosen service, appointment time and booking details for booking and appointment administration. They go into our Fresha account, under the name ${centre.name}. We also keep a copy in our own booking system and office records, to run each day, plan ahead and see how the clinic is doing.</td>
 <td>Article 6(1)(b): contract steps or contract performance. For planning and reports, Article 6(1)(f): our legitimate interests in running the clinic well, balanced against your rights.</td>
 </tr>
 <tr>
 <th scope="row">Offers and news</th>
-<td>If you have said yes to marketing on Fresha, ${centre.name} may email or text you about the clinic. Brevo sends these messages for us. To stop them, press unsubscribe in any email, or call or message us.</td>
+<td>If you have said yes to marketing on Fresha, we may email or text you about the clinic, as ${biz.name} or ${centre.name}. Brevo sends these messages for us. To stop them, press unsubscribe in any email, or call or message us.</td>
 <td>Article 6(1)(a): consent. You can withdraw it at any time.</td>
 </tr>
 <tr>
@@ -83,7 +83,6 @@ ${plainOpening({h1: "Privacy notice", lead: "What happens to your information wh
 <h2>Providers and external links</h2>
 <ul>
 <li><strong>Fresha</strong> provides booking and appointment administration. Do not enter health information there. Read <a href="https://terms.fresha.com/privacy-policy">Fresha's global privacy policy</a>.</li>
-<li><strong>${centre.name}</strong> runs the Fresha account and the booking system we use, and sends our emails and texts.</li>
 <li><strong>Brevo</strong> sends emails and texts. Read <a href="https://www.brevo.com/legal/privacypolicy/">Brevo's privacy policy</a>.</li>
 <li><strong>Hosting and backup providers</strong> store our office records and their backups.</li>
 <li><strong>Google/Gmail</strong> provides the clinic email account. Google Maps is an external directions service; Google Maps receives technical information only when you choose a directions link. Read <a href="https://policies.google.com/privacy?hl=en-GB">Google's UK privacy policy</a> and <a href="https://policies.google.com/privacy/frameworks?hl=en-GB">international data-transfer frameworks</a>.</li>
@@ -113,7 +112,7 @@ ${plainOpening({h1: "Privacy notice", lead: "What happens to your information wh
 <h2>Your data protection rights</h2>
 <p>Depending on the circumstances, you may have rights of <strong>access</strong>, <strong>rectification</strong>, <strong>erasure</strong>, <strong>restriction</strong>, <strong>portability</strong>, and the right to <strong>object</strong>. Where processing relies on consent, you can <strong>withdraw consent</strong>. A right may be limited by an exemption or by the lawful basis being used. We may need enough information to confirm your identity and understand the request.</p>
 <h2>Questions and complaints</h2>
-<p>Contact ${us} at <a href="mailto:sincerityruqyah@gmail.com">sincerityruqyah@gmail.com</a>, call <a href="tel:+447552540000">07552 540000</a>, write to 330 Streatham High Rd, London SW16 6HH, or see <a href="/contact/">Find us</a>.</p>
+<p>Contact ${biz.name} at <a href="mailto:sincerityruqyah@gmail.com">sincerityruqyah@gmail.com</a>, call <a href="tel:+447552540000">07552 540000</a>, write to 330 Streatham High Rd, London SW16 6HH, or see <a href="/contact/">Find us</a>.</p>
 <p>You can also complain to the Information Commissioner's Office. See the ICO's guide to <a href="https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/">making a data protection complaint</a>.</p>
 </div>`,
 };

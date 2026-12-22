@@ -35,7 +35,8 @@ const facts = () => {
   return `- Name: ${biz.name}
 - What it is: a hijama (wet cupping) clinic in Streatham, South London
 - Address: ${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}, United Kingdom, inside Sincerity Ruqyah Centre
-- Phone: ${biz.phone}
+- Part of: ${biz.centre.name} (${biz.centre.url}). ${biz.name} is a trading name of the centre, run by ${biz.company.legalName}, company number ${biz.company.number}
+- Phone, for cupping: ${biz.phone}
 - WhatsApp: ${biz.whatsappUrl}
 - Opening hours: ${hours.map((g) => `${g.label} ${g.time}`).join(", ")}. Closed only on ${closedDay}: bank holidays and New Year are normal days
 - Nearest station: ${travel.station}, about two minutes' walk. Buses at the stop: ${buses()}

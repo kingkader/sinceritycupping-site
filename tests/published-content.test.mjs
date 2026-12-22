@@ -265,6 +265,11 @@ test("the site checker rejects a canonical that points to another page", (t) => 
 test("the site checker rejects a second clinic, a second address and loose references", (t) => {
   const second = '"@graph":[{"@type":"HealthAndBeautyBusiness","@id":"https://sinceritycupping.co.uk/areas/#balham","name":"Balham clinic","address":{"@type":"PostalAddress","name":"Balham"}},';
   assertRefused(t, ({edit}) => edit("areas/index.html", '"@graph":[', second), /areas\/index\.html: must describe exactly one business entity[\s\S]*must carry the clinic address once/);
+  // The centre may stand as the clinic's parent, by name and web address only. Any other parent is a second business.
+  const parent = '"parentOrganization":{"@type":"Organization","name":"Sincerity Ruqyah Centre","url":"https://sincerityruqyah.co.uk/"}';
+  assertRefused(t, ({edit}) => edit("index.html", parent, parent.replace("Sincerity Ruqyah Centre", "Another Clinic")), /index\.html: must describe exactly one business entity/);
+  assertRefused(t, ({edit}) => edit("index.html", parent, parent.replace('"url"', '"telephone":"07399 880009","url"')), /index\.html: must describe exactly one business entity/);
+  assertRefused(t, ({edit}) => edit("areas/index.html", '"@type":"WebPage"', `"@type":"WebPage",${parent}`), /areas\/index\.html: must describe exactly one business entity/);
   assertRefused(t, ({edit}) => edit("areas/index.html", '"@type":"WebPage"', '"@type":"WebPage","subjectOf":{"@type":"LocalBusiness","name":"Nested Balham clinic"}'), /must describe exactly one business entity/, "nested business");
   assertRefused(t, ({edit}) => edit("areas/index.html", '"about":{"@id":"https://sinceritycupping.co.uk/#clinic"}', '"about":{"@id":"https://sinceritycupping.co.uk/#other"}'), /refers to https:\/\/sinceritycupping\.co\.uk\/#other, which this page does not describe/);
 });

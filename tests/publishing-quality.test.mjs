@@ -6,7 +6,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import {anchors, clinicId, data, decode, escapeRegExp, fileFor, guides, headingOf, mainOf, metaDescription, nccih, nodesOfType, origin, page, read, root, routes, shellOf, visibleText} from "./helpers.mjs";
+import {anchors, clinicId, data, decode, escapeRegExp, everyPage, fileFor, guides, headingOf, mainOf, metaDescription, nccih, nodesOfType, origin, page, read, root, routes, shellOf, visibleText} from "./helpers.mjs";
 
 const generatorPath = path.join(root, "scripts", "generate-articles.mjs");
 const business = data("business");
@@ -665,14 +665,31 @@ test("LLM files publish exact service facts and the complete safe catalogue", ()
 
 // ---------- Privacy, the map link and the error page ----------
 
+// The owner, 22 December 2026: "Sincerity cupping clinic is trading name of sincerity ruqyah centre".
+test("every page says who runs the clinic, and always the same", () => {
+  const {company, centre, name} = data("business");
+  assert.deepEqual([company.legalName, company.number, centre.name], ["Sincerity Ruqyah Ltd", "14557083", "Sincerity Ruqyah Centre"]);
+  const line = `${name} is a trading name of ${centre.name}, run by ${company.legalName}, registered in ${company.registeredIn}, company number ${company.number}. Registered office: ${company.registeredOffice}`;
+  for (const {file, source} of everyPage()) {
+    assert.ok(visibleText(source).includes(line), `${file}: the company line`);
+    assert.doesNotMatch(source, /axonis|16436487/i, `${file}: a company that does not run the clinic`);
+  }
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    assert.match(read(file), /Part of: Sincerity Ruqyah Centre/, file);
+    assert.doesNotMatch(read(file), /axonis|16436487/i, file);
+  }
+  const clinic = JSON.parse(read("index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"].find((node) => node["@id"] === clinicId);
+  assert.equal(clinic.legalName, company.legalName);
+  assert.deepEqual([clinic.parentOrganization.name, clinic.parentOrganization.url], [centre.name, centre.url]);
+});
+
 test("privacy notice identifies the UK controller and required processing details", () => {
   const privacy = read("privacy/index.html");
   const text = visibleText(privacy);
 
-  const {company, centre} = data("business");
-  assert.ok(text.includes(`The controller is ${company.legalName} trading as Sincerity Cupping Clinic`), "who is responsible");
-  assert.ok(text.includes(`${centre.legalName}, company number ${centre.number}, runs the centre.`), "who runs the booking account");
-  assert.ok(visibleText(privacy).includes(`${company.legalName}, registered in ${company.registeredIn}, company number ${company.number}`), "the company line");
+  const {company, centre, name} = data("business");
+  assert.ok(text.includes(`The controller is ${company.legalName}, company number ${company.number}`), "who is responsible");
+  assert.ok(text.includes(`It runs ${centre.name}. ${name} is a trading name of the centre.`), "how the clinic, the centre and the company belong together");
   assert.match(text, /22 December 2026/);
   assert.match(text, /contact and booking information/i);
   assert.match(text, /safety and consultation information/i);
@@ -717,11 +734,11 @@ test("privacy notice documents the clinic's actual data flows and retention end 
   assert.match(row("Phone enquiries"), /Article 6\(1\)\(b\)/i);
   assert.match(row("Fresha bookings"), /appointment administration/i);
   assert.match(row("Fresha bookings"), /Article 6\(1\)\(b\)/i);
-  // Bookings are copied into the centre's own system and used for planning. The notice must say so.
-  assert.match(row("Fresha bookings"), /Fresha account of Sincerity Ruqyah Centre\. We also keep a copy in the centre's own booking system and office records/);
+  // Bookings are copied into our own system and used for planning. The notice must say so.
+  assert.match(row("Fresha bookings"), /our Fresha account, under the name Sincerity Ruqyah Centre\. We also keep a copy in our own booking system and office records/);
   assert.match(row("Fresha bookings"), /planning and reports, Article 6\(1\)\(f\)/);
   // Emails and texts go to past clients who said yes on Fresha.
-  assert.match(row("Offers and news"), /If you have said yes to marketing on Fresha, Sincerity Ruqyah Centre may email or text you/);
+  assert.match(row("Offers and news"), /If you have said yes to marketing on Fresha, we may email or text you about the clinic, as Sincerity Cupping Clinic or Sincerity Ruqyah Centre\./);
   assert.match(row("Offers and news"), /Brevo sends these messages for us\. To stop them, press unsubscribe in any email, or call or message us\./);
   assert.match(row("Offers and news"), /Article 6\(1\)\(a\): consent\. You can withdraw it at any time\./);
   assert.match(row("Financial records"), /Article 6\(1\)\(c\)/i);

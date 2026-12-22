@@ -1,15 +1,14 @@
 {
   "name": "Sincerity Cupping Clinic",
   "company": {
-    "legalName": "AXONIS LTD",
-    "number": "16436487",
+    "legalName": "Sincerity Ruqyah Ltd",
+    "number": "14557083",
     "registeredIn": "England and Wales",
-    "registeredOffice": "330 Streatham High Road, London SW16 6HH"
+    "registeredOffice": "330–332 Streatham High Road, London SW16 6HH"
   },
   "centre": {
     "name": "Sincerity Ruqyah Centre",
-    "legalName": "Sincerity Ruqyah Ltd",
-    "number": "14557083"
+    "url": "https://sincerityruqyah.co.uk/"
   },
   "domain": "https://sinceritycupping.co.uk",
   "bookingUrl": "/#book",

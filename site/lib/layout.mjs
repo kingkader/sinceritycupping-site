@@ -51,9 +51,9 @@ const header = (page) => `<a class="skip" href="#main">Skip to the page</a>
 <a class="btn small" href="${page.book || "/#book"}">Book</a>
 </header>`;
 
-/** UK law asks a company's website for its number, where it is registered and its registered office (read at Companies House, 22 December 2026). */
+/** The owner, 22 December 2026: the clinic is a trading name of the centre. UK law asks a company's website for its number, where it is registered and its registered office (read at Companies House the same day). */
 const {legalName, number, registeredIn, registeredOffice} = biz.company;
-export const companyLine = `${biz.name} is a trading name of ${legalName}, registered in ${registeredIn}, company number ${number}. Registered office: ${registeredOffice}.`;
+export const companyLine = `${biz.name} is a trading name of ${biz.centre.name}, run by ${legalName}, registered in ${registeredIn}, company number ${number}. Registered office: ${registeredOffice}.`;
 
 const footer = (page) => `<footer class="foot" data-sky="day" data-tint="#e3e9ff">
 <div class="wrap foot-in">

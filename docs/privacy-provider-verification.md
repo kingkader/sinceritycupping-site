@@ -13,7 +13,7 @@ The notice reports those providers' published arrangements and does not claim th
 - Ask the owner before the controller or a retention time changes.
 - The notice gives no number of years. Do not add one without the owner.
 - Change these together:
-  - `data/business.json`. `company` also feeds the footer, the team page and the schema. `centre` feeds only the privacy notice.
+  - `data/business.json`. `company` and `centre` also feed the footer, the team page, the schema and `llms.txt`.
   - the words and the "Last updated" date in `site/pages/privacy.mjs`
   - the privacy tests in `tests/publishing-quality.test.mjs`
   - this note
@@ -23,10 +23,10 @@ The notice reports those providers' published arrangements and does not claim th
 
 | Question | What the notice says |
 |---|---|
-| Who is the controller? | AXONIS LTD trading as Sincerity Cupping Clinic, 330 Streatham High Rd, London SW16 6HH |
-| Who runs the centre? | Sincerity Ruqyah Ltd, company number 14557083 |
-| Where do bookings go? | Into the Fresha account of Sincerity Ruqyah Centre. A copy is kept in the centre's own booking system and office records |
-| Who sends offers and news? | Sincerity Ruqyah Centre, by email or text, to people who said yes to marketing on Fresha. Brevo sends the messages |
+| Who is the controller? | Sincerity Ruqyah Ltd, company number 14557083, 330 Streatham High Rd, London SW16 6HH. It runs Sincerity Ruqyah Centre |
+| What is Sincerity Cupping Clinic? | A trading name of Sincerity Ruqyah Centre (the owner, 22 December 2026) |
+| Where do bookings go? | Into our Fresha account, under the name Sincerity Ruqyah Centre. A copy is kept in our own booking system and office records |
+| Who sends offers and news? | We do, by email or text, as the clinic or the centre, to people who said yes to marketing on Fresha. Brevo sends the messages |
 
 | What | Kept until |
 |---|---|

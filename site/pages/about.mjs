@@ -31,7 +31,7 @@ ${row("What you can expect from us", list([
     "Women see women. Men see men.",
     "No medical promises. Cupping does not replace your doctor.",
   ]))}
-${row("Part of Sincerity Ruqyah Centre", `<p>Sincerity Cupping Clinic is inside Sincerity Ruqyah Centre, at ${biz.address.street}, ${biz.address.postcode}. It has its own phone line, ${ext(`tel:${biz.telephone}`, biz.phone)}.</p><p>When you book, Fresha shows the centre’s name, because both take bookings through one page. It is the right place.</p><p>People of every faith and background are welcome. You do not need a religious reason to come.</p>`)}
+${row("Part of Sincerity Ruqyah Centre", `<p>Sincerity Cupping Clinic is the cupping clinic of Sincerity Ruqyah Centre, at ${biz.address.street}, ${biz.address.postcode}. It has its own phone line, ${ext(`tel:${biz.telephone}`, biz.phone)}.</p><p>When you book, Fresha shows the centre’s name. It is the right place.</p><p>People of every faith and background are welcome. You do not need a religious reason to come.</p>`)}
 ${row("Who runs it", `<p>${companyLine}</p><p>${link("/privacy/", "How we look after your information")}.</p>`)}
 </div>
 ${next([["/womens-hijama/", "Women", "What to know before you book"], ["/mens-hijama/", "Men", "What to know before you book"], ["/is-hijama-safe/", "Is hijama safe?", "Risks, and who should ask first"]])}

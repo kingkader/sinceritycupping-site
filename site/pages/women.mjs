@@ -25,7 +25,7 @@ ${kitThenCost("Women")}
 ${row("What clients have said", `${quote()}<p>Read every review yourself, on Fresha: ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews for Aisha`)} and ${ext(reviews.fatuma.url, `${reviews.fatuma.count} for Fatuma`)}.</p><p>${reviewsRead}</p>`)}
 ${row("Women often ask", qa([
     ["Can I see the same person again?", ["Yes. Use the name above each time and you go straight to that person’s times."]],
-    ["Why does the booking page say Sincerity Ruqyah Centre?", ["That is us, at the same address. The cupping clinic takes its bookings through the centre’s Fresha page."]],
+    ["Why does the booking page say Sincerity Ruqyah Centre?", ["That is us, at the same address. Sincerity Cupping Clinic is a trading name of Sincerity Ruqyah Centre."]],
     ["Can I come on a sunnah day?", [`Yes, when someone is free that day. ${link("/sunnah-days/", "See the dates")}, then look at the live times. Not everyone works on every date.`]],
     ["Can I bring someone with me?", [`${ask("Ask us first", "Hello, may I bring someone with me to my hijama appointment?")}, so we can tell you what is possible.`]],
   ]))}

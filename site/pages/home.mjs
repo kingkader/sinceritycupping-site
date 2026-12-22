@@ -25,7 +25,7 @@ ${picture({name: "night-wide", tall: "night-tall", w: 1920, h: 1080, tw: 960, th
 <canvas aria-hidden="true"></canvas>
 <div class="scrim"></div>
 <div class="hero">
-<h1><span class="big">You carry a lot. <span class="nb">Put it down</span> for forty minutes.</span> <span class="sub">Hijama (wet cupping) in Streatham, South London</span></h1>
+<h1><span class="big">Hijama, <span class="nb">done with care.</span></span> <span class="sub">Hijama (wet cupping) in Streatham, South London</span></h1>
 <p class="proof">Aisha, for women: ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].score} from ${reviews["aisha-mejri"].count} reviews`)}</p>
 ${pick()}
 ${opensFresha}
@@ -112,5 +112,5 @@ ${moons()}
 </div>
 </section>
 
-${closing({title: "Put it down for forty minutes."})}`,
+${closing({title: "Come when you are ready."})}`,
 };

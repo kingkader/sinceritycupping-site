@@ -26,7 +26,7 @@ ${kitThenCost("Men")}
 <div class="wrap rows">
 ${row("Men often ask", qa([
     ["Why does the booking page call him “Imam”?", ["Our men also serve Sincerity Ruqyah Centre, and Fresha uses that title. You are booking cupping."]],
-    ["Why does the booking page say Sincerity Ruqyah Centre?", ["That is us, at the same address. The cupping clinic takes its bookings through the centre’s Fresha page."]],
+    ["Why does the booking page say Sincerity Ruqyah Centre?", ["That is us, at the same address. Sincerity Cupping Clinic is a trading name of Sincerity Ruqyah Centre."]],
     ["Can I have the sunnah points?", ["Yes, if you want them. Say so when you talk at the start."]],
     ["Can I come on a sunnah day?", [`Yes, when there is a time free. ${link("/sunnah-days/", "See the dates")}, then look at the live times.`]],
   ]))}

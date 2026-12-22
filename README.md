@@ -50,7 +50,6 @@ If two review counts are ever the same, the test "every review number on the sit
 | Price | £45, £80 and "up to 10 cups", at the top of `llms.txt` | `site/lib/feeds.mjs` |
 | Price | what four other London clinics charge, and the day we read it | `prices.mjs` |
 | Price | "same price for women and men", "four sessions, two prices" | `prices.mjs`, `full-body.mjs` |
-| Minutes | "forty minutes", in the first and the last heading | `home.mjs` |
 | Minutes | "twice the time", for full body | `full-body.mjs`, `women.mjs`, `men.mjs`, `prices.mjs`, `guides.mjs` |
 | Minutes | two minutes' walk from the station | `home.mjs`, `site/lib/feeds.mjs` |
 | Hours | "Booked for 6pm? Finish eating by 12 noon." | `site/lib/parts.mjs` |
