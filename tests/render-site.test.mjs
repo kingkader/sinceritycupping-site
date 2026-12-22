@@ -33,15 +33,17 @@ test("the renderer only writes files: it never publishes, downloads or runs anyt
   assert.doesNotMatch(read("package.json"), /"(?:post|pre)(?:install|test|build)"/, "nothing runs by itself");
 });
 
-test("a number and its word, a name in two parts and a phone number stay on one line, and machines still read plain spaces", () => {
+test("a number and its word, a name in two parts, a postcode, the hours and a phone number stay on one line, and machines still read plain spaces", () => {
   const never = "\u00a0";
   for (const {file, source} of everyPage()) {
     const main = mainOf(source), words = main.replace(/<[^>]*>/g, "\n"), tags = main.match(/<[^>]*>/g).join("\n");
     assert.doesNotMatch(words, /\b\d+ (?:minutes|hours|days|cups|reviews)\b|\bAb[ui] [A-Z]/, `${file}: these words can still split over two lines`);
     assert.ok(!tags.includes(never), `${file}: a tag or a link holds a space that never breaks`);
     assert.ok(!source.replace(main, "").includes(never), `${file}: the title, the description or the facts for machines hold a space that never breaks`);
+    const loose = source.slice(source.indexOf("<body")).replace(/<span class="nb">[^<]*<\/span>/g, "").replace(/<[^>]*>/g, "\n");
+    assert.doesNotMatch(loose, /\b[A-Z]{1,2}\d{1,2} \d[A-Z]{2}\b|\w \d\d:\d\d–\d\d:\d\d/, `${file}: a postcode or the opening hours can split over two lines`);
   }
   assert.ok(mainOf(page("/mens-hijama/")).includes(`40${never}minutes`) && mainOf(page("/about/")).includes(`Abu${never}Layla`));
   for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml", "sunnah-days.ics"]) assert.ok(!read(file).includes(never), file);
-  assert.match(read("assets/css/style.css"), /a\[href\^="tel:"\]\{white-space:nowrap\}/);
+  assert.match(read("assets/css/style.css"), /\.nb,a\[href\^="tel:"\]\{white-space:nowrap\}/);
 });

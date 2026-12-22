@@ -18,7 +18,7 @@ ${opensFresha}</div>
 <div class="scene" data-sky="day" data-clear>${picture({name: "five-wide", tall: "five-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one", lazy: false})}</div>
 <div class="wrap rows">
 ${whatHappens()}
-${row(`${wet.price} or ${full.price}?`, `${table({caption: "The two sessions side by side", head: [`<span class="sr">Details</span>`, "Wet cupping", "Full body"], rows: [
+${row(`${wet.price} or ${full.price}?`, `${table({caption: "The two sessions side by side", cls: "duo", head: [`<span class="sr">Details</span>`, "Wet cupping", "Full body"], rows: [
     ["Price", wet.price, full.price],
     ["Women", `${wet.women} minutes`, `${full.women} minutes`],
     ["Men", `${wet.men} minutes`, `${full.men} minutes`],

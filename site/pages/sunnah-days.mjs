@@ -20,9 +20,9 @@ export default {
 ${moons({lazy: false})}
 </section>
 <div class="wrap rows">
-${row(`Every date to ${until}`, `${table({caption: "Sunnah days for hijama, as UK dates", cls: "dates", head: ["Islamic month", "17th", "19th", "21st"], rows: sunnah.months.map(([name, x, y, z]) => ({attrs: `data-last="${z}"`, cells: [name, cell(x), cell(y), cell(z)]}))})}
+${row(`Every date to ${until}`, `${table({caption: "Sunnah days for hijama, as UK dates", cls: "dates", head: ["Islamic month", "17th", "19th", "21st"], rows: sunnah.months.map(([name, x, y, z]) => ({attrs: `data-last="${z}"`, cells: [name.replace(/^(.+) (?=\d)/, `<span class="nb">$1</span> `), cell(x), cell(y), cell(z)]}))})}
 <p><a class="btn line" href="/sunnah-days.ics" download>Add them all to your calendar</a></p>
-<p>We work these out with the Umm al-Qura calendar. If your mosque follows a local sighting of the moon, your dates may be one day different.</p>`)}
+<p>We work these out with the <span class="nb">Umm al-Qura</span> calendar. If your mosque follows a local sighting of the moon, your dates may be one day different.</p>`)}
 ${row("Booking one of these days", `<p>Look at the live times on Fresha for the date you want. Not everyone works on every date, so book early if the day matters to you.</p><p>Each date in the table ends at sunset. In winter that is before we close, so choose an earlier time.</p><p>${link("/womens-hijama/", "Book for women")}</p><p>${link("/mens-hijama/", "Book for men")}</p>`)}
 ${row("Where the days come from", `<p>A hadith in Sunan Abi Dawud names the 17th, 19th and 21st for cupping (${ext("https://sunnah.com/abudawud:3861", "3861")}, graded hasan by al-Albani).</p><p>The Prophet ﷺ also named cupping among the best of treatments (Sahih <span class="nb">al-Bukhari</span> ${ext("https://sunnah.com/bukhari:5696", "5696")}).</p>`)}
 ${row("People also ask", qa([
