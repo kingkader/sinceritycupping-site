@@ -65,7 +65,8 @@ Hijama for women: what to know (https://sinceritycupping.co.uk/womens-hijama/)
 
 Hijama for men: what to know (https://sinceritycupping.co.uk/mens-hijama/)
 
-£45: Up to 10 cups, 45 minutes for women, 40 for men (https://sinceritycupping.co.uk/services/)£80: Full body cupping, 90 minutes for women, 80 for men (https://sinceritycupping.co.uk/full-body-cupping/)
+- £45: Up to 10 cups, 45 minutes for women, 40 for men (https://sinceritycupping.co.uk/services/)
+- £80: Full body cupping, 90 minutes for women, 80 for men (https://sinceritycupping.co.uk/full-body-cupping/)
 
 Next you see live times on Fresha. The page says Sincerity Ruqyah Centre. That is us, at the same address. It calls our men “Imam” because they also serve the centre. You are booking cupping.
 
@@ -136,11 +137,11 @@ Your first visit, step by step (https://sinceritycupping.co.uk/first-visit/)
 
 Many Muslims choose these three days of the Islamic month for hijama. This is how the moon looks on each. Any other day is allowed too.
 
-Sat 26 Dec: 17th of Rajab 1448 This one has passed
+Sat 26 Dec: 17th of Rajab 1448
 
-Mon 28 Dec: 19th of Rajab 1448 This one has passed
+Mon 28 Dec: 19th of Rajab 1448
 
-Wed 30 Dec: 21st of Rajab 1448 This one has passed
+Wed 30 Dec: 21st of Rajab 1448
 
 See every date to December 2027 (https://sinceritycupping.co.uk/sunnah-days/)
 
@@ -498,11 +499,11 @@ Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
 
 They are the 17th, 19th and 21st of the Islamic month. Every UK date to December 2027 is in the table below.
 
-Sat 26 Dec: 17th of Rajab 1448 This one has passed
+Sat 26 Dec: 17th of Rajab 1448
 
-Mon 28 Dec: 19th of Rajab 1448 This one has passed
+Mon 28 Dec: 19th of Rajab 1448
 
-Wed 30 Dec: 21st of Rajab 1448 This one has passed
+Wed 30 Dec: 21st of Rajab 1448
 
 ### Every date to December 2027
 
@@ -983,47 +984,33 @@ Written by Sincerity Cupping Clinic. Last checked 22 December 2026. If the writt
 
 Written by the clinic, in plain words.
 
-### Your first hijama, step by step
+### Your first hijama, step by step (https://sinceritycupping.co.uk/first-visit/)
 
 You talk, the cups go on, a small amount of blood is drawn, and the cuts are cleaned and covered. 40 to 45 minutes.
 
-(https://sinceritycupping.co.uk/first-visit/)
-
-### How to prepare for hijama
+### How to prepare for hijama (https://sinceritycupping.co.uk/articles/how-to-prepare-for-hijama/)
 
 Nothing to eat for six hours before. Keep drinking water. Wear loose clothes.
 
-(https://sinceritycupping.co.uk/articles/how-to-prepare-for-hijama/)
-
-### Hijama aftercare
+### Hijama aftercare (https://sinceritycupping.co.uk/aftercare/)
 
 Rest, drink water, and keep the cupped areas dry for 6 to 12 hours.
 
-(https://sinceritycupping.co.uk/aftercare/)
-
-### Sunnah days for hijama
+### Sunnah days for hijama (https://sinceritycupping.co.uk/sunnah-days/)
 
 The 17th, 19th and 21st of the Islamic month. Every date to December 2027.
 
-(https://sinceritycupping.co.uk/sunnah-days/)
-
-### Is hijama safe?
+### Is hijama safe? (https://sinceritycupping.co.uk/is-hijama-safe/)
 
 It is not free of risk. What can go wrong, and who should ask a doctor first.
 
-(https://sinceritycupping.co.uk/is-hijama-safe/)
-
-### What is hijama?
+### What is hijama? (https://sinceritycupping.co.uk/what-is-hijama/)
 
 The Arabic name for wet cupping, and how it differs from dry cupping.
 
-(https://sinceritycupping.co.uk/what-is-hijama/)
-
-### Full body hijama
+### Full body hijama (https://sinceritycupping.co.uk/full-body-cupping/)
 
 Twice the time, £80. How it differs from the £45 session.
-
-(https://sinceritycupping.co.uk/full-body-cupping/)
 
 ## [Privacy](https://sinceritycupping.co.uk/privacy/)
 
@@ -1043,7 +1030,6 @@ This website has no forms and no database. The email link opens your own email a
 
 | Data flow | What happens and why | Lawful basis |
 |---|---|---|
-
 | Email enquiries | A mailto link opens your email app. A message you choose to send reaches the clinic's Gmail account so we can answer and take the next steps you request. | Article 6(1)(b): steps at your request before a contract or contract performance. |
 | Phone enquiries | Your telephone or telecom provider connects the call and handles the number and call metadata. The clinic uses the call, and any necessary clinic note, to answer an enquiry or for appointment administration. | Article 6(1)(b): steps at your request before a contract or contract performance. |
 | Fresha bookings | Fresha receives your contact details, chosen service, appointment time and booking details for booking and appointment administration. They go into the Fresha account of Sincerity Ruqyah Centre. We also keep a copy in the centre's own booking system and office records, to run each day, plan ahead and see how the clinic is doing. | Article 6(1)(b): contract steps or contract performance. For planning and reports, Article 6(1)(f): our legitimate interests in running the clinic well, balanced against your rights. |

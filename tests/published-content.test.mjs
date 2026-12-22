@@ -128,6 +128,23 @@ test("the text for AI assistants carries every page's own words, in full", () =>
   assert.ok(checked > 150, `only ${checked} paragraphs were compared`);
 });
 
+test("the text for AI assistants never says what a page keeps hidden, and its tables and lists stay whole", () => {
+  const full = readFrom(builtRoot, "llms-full.txt");
+  let hidden = 0;
+  for (const route of routes) for (const [, , words] of mainOf(page(route)).matchAll(/<(em|p|div|li|a|span)\b[^>]*\shidden(?=[\s>])[^>]*>([\s\S]*?)<\/\1>/g)) {
+    hidden += 1;
+    assert.ok(!full.includes(visibleText(words)), `${route}: hidden on the page but said in llms-full.txt: ${visibleText(words)}`);
+  }
+  assert.ok(hidden >= 9, "the moons and the first free days keep hidden words, so there is something to compare");
+  const lines = full.split("\n");
+  // A table is one block: name row, divider, rows. A blank line inside cuts it in half for the reader.
+  const tables = lines.flatMap((line, i) => (/^\|(?:---\|)+$/.test(line) ? [i] : []));
+  assert.equal(tables.length, routes.reduce((sum, route) => sum + (mainOf(page(route)).match(/<thead>/g) ?? []).length, 0), "every table is there");
+  for (const i of tables) assert.ok(/^\|/.test(lines[i - 1]) && /^\|/.test(lines[i + 1]), `a table is cut in half: ${lines[i - 1]}`);
+  for (const line of lines) assert.ok(!/£\d+: .*£\d+: /.test(line), `two prices on one line: ${line}`);
+  for (const line of lines) assert.doesNotMatch(line, /^\(https?:/, "an address on a line of its own, away from its words");
+});
+
 test("all published shells use clean global routes and safe generic booking controls", () => {
   for (const {relative, html} of builtPages()) {
     const {header, footer, mobile} = shellOf(html);
