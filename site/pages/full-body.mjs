@@ -3,6 +3,7 @@ import {offers} from "../lib/schema.mjs";
 import {row, list, table, pick, opensFresha, whatHappens, picture, closing, next, qa} from "../lib/parts.mjs";
 
 const ask = (text, message) => ext(wa(message), text);
+const mins = n => `<span class="nb">${n} minutes</span>`;
 export default {
   route: "/full-body-cupping/", file: "full-body-cupping/index.html", crumb: "Full body cupping", sky: "night", theme: "#141b52", book: "/full-body-cupping/#book",
   title: `Full Body Hijama in South London | ${full.price}, ${full.range} minutes`,
@@ -15,13 +16,13 @@ export default {
 ${pick("women-full", "men-full")}
 ${opensFresha}</div>
 </section>
-<div class="scene" data-sky="day" data-clear>${picture({name: "five-wide", tall: "five-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one", lazy: false})}</div>
+<div class="scene" data-sky="day" data-clear>${picture({name: "sunset-wide", tall: "sunset-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one", lazy: false})}</div>
 <div class="wrap rows">
 ${whatHappens()}
 ${row(`${wet.price} or ${full.price}?`, `${table({caption: "The two sessions side by side", cls: "duo", head: [`<span class="sr">Details</span>`, "Wet cupping", "Full body"], rows: [
     ["Price", wet.price, full.price],
-    ["Women", `${wet.women} minutes`, `${full.women} minutes`],
-    ["Men", `${wet.men} minutes`, `${full.men} minutes`],
+    ["Women", mins(wet.women), mins(full.women)],
+    ["Men", mins(wet.men), mins(full.men)],
     ["Cups", `Up to ${wet.cupsWord}`, "Agreed with you before you start"],
   ]})}<p>Never had hijama before? You can book either. If you are not sure, start with the ${wet.price} session. You can always book full body next time.</p>`)}
 ${row("You agree the number of cups first", `<p>You and your practitioner decide it together, in the private chat at the start. Nothing begins until you have agreed how many cups, and where.</p><p>Would you like to know more first? ${ask("Ask us on WhatsApp", "Hello, I would like to know more about full body cupping.")} and tell us which session you are thinking about.</p>`)}

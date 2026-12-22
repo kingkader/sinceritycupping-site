@@ -6,7 +6,7 @@
 :root{
   --display:"Newsreader Display","Display Backup",Georgia,serif;
   --text:"Atkinson Next","Text Backup",system-ui,sans-serif;
-  --ink:#0e1538;--ink-2:#465078;--line:#cfd7f0;--day:#ffffff;--haze:#f1f5ff;--floor:#9bb2ea;--kit-top:#d0ddef;--kit-end:#92adee;--dusk-top:#a184b1;--dusk-end:#86708f;--rise-top:#87aeef;--rise-end:#9face8;--foot:#e3e9ff;--ink-3:#3c4570;--link:#2338a6;
+  --ink:#0e1538;--ink-2:#465078;--line:#cfd7f0;--day:#ffffff;--haze:#f1f5ff;--floor:#99b1ea;--kit-top:#d0ddef;--kit-end:#91acee;--dusk-top:#a184b1;--dusk-end:#7f6c91;--rise-top:#87aeef;--rise-end:#9dabe8;--foot:#e3e9ff;--ink-3:#3c4570;--link:#2338a6;
   --night:#060817;--night-line:#323f80;--moon:#fbeccd;--moon-2:#c6cef3;--evening:#2b3b98;--sun:#ffb454;--sun-2:#ffc87f;
   --gut:clamp(1.15rem,5vw,5rem);--top:4.75rem;--gap:clamp(5rem,11vw,10rem);
   --cup:1.65em 1.65em .42em .42em;--ease:cubic-bezier(.16,1,.3,1);
@@ -64,7 +64,7 @@ main:focus{outline:0}
 .hero .sub{display:block;margin-top:1.4rem;font:400 clamp(1.1rem,1rem + .5vw,1.4rem)/1.4 var(--text);letter-spacing:0;color:#e9ecff}
 .pick{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
 .pick .btn{flex-direction:column;gap:.2rem;min-width:12.5rem;padding-block:1.15em .8em;font-size:1.15rem}
-.proof{margin-top:.9rem;color:#e9ecff}.opens{margin-top:1rem;max-width:34ch;font-size:1rem;line-height:1.4;color:#e9ecff}.hero a:not(.btn){color:var(--moon)}
+.proof{margin-top:.9rem;color:#e9ecff}.opens{margin-top:1rem;max-width:34ch;font-size:1rem;line-height:1.4;color:#e9ecff}.hero a:not(.btn){color:var(--moon)}.proof a{white-space:nowrap}
 .acts{position:relative;z-index:2;display:grid;gap:2.5rem;padding:4rem max(var(--gut),(100% - 82rem)/2) 6rem;background:var(--night)}
 .act h2{color:var(--moon);font-size:clamp(2.2rem,1.2rem + 3.4vw,4.4rem)}.act p{margin-top:1rem;max-width:34ch;font-size:clamp(1.1rem,1rem + .35vw,1.3rem)}
 .film:not(.run) .act h2{font-size:clamp(1.75rem,1.1rem + 1vw,2rem)}.act img{width:100%;height:auto;margin-bottom:1.25rem;border-radius:7rem 7rem .6rem .6rem}
@@ -84,19 +84,18 @@ main:focus{outline:0}
 /* Each part lies one pixel over the one before. On screens at 125% or 150% a hair of white page showed between two dark parts. */
 main>*+*,.band+.scene,.foot{margin-top:-1px}
 .day.first{background:linear-gradient(var(--floor),var(--haze) 26rem,#fff 60rem);padding-block:var(--gap)}
-.quick,.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.1rem,6vw,6rem)}.quick{margin-top:clamp(1.75rem,4vw,3rem)}.pair{margin-top:1rem}.side>p{margin-top:1.1rem}.side>p+p{margin-top:.6rem}
+.quick,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.1rem,6vw,6rem)}.quick{margin-top:clamp(1.75rem,4vw,3rem)}.pair{margin-top:1rem}.side>p{margin-top:1.1rem}.side>p+p{margin-top:.6rem}
 .side>h3{font:340 clamp(1.5rem,1rem + 1.6vw,2.4rem)/1.1 var(--display);padding-bottom:.9rem;border-bottom:1.5px solid var(--ink)}
 .who{border-top:1px solid var(--line)}.who a{display:grid;grid-template-columns:1fr auto;align-items:center;align-content:start;height:100%;gap:.45rem 1rem;padding:1.1rem 0 1rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .who b{font:340 clamp(1.75rem,.9rem + 3.6vw,4.25rem)/1 var(--display);letter-spacing:-.022em;transition:transform .6s var(--ease)}
 .who a:hover b{transform:translateX(.35rem)}.who .ico{grid-area:1/2;width:1.7rem;height:1.7rem;color:var(--link)}
-.bits{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1.4rem;color:var(--ink-2);font-size:1.02rem;line-height:1.45}.free{font-weight:650;color:var(--link)}.nb,a[href^="tel:"]{white-space:nowrap}
+.bits{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1.4rem;color:var(--ink-2);font-size:1.02rem;line-height:1.45}.free{font-weight:650;color:var(--link)}.nb,a[href^="tel:"]{white-space:nowrap}.nb-up{display:inline-block}
 .soon{flex-direction:column;gap:.2rem;width:100%;padding-block:1.15em .85em;font-size:1.15rem}.or{margin-top:clamp(2rem,4vw,3.25rem);color:var(--ink-2)}
 .cost.both{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.1rem,6vw,6rem);margin-top:clamp(2.5rem,5vw,4rem)}.cost a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;align-content:start;gap:.15rem 1.4rem;padding:1.1rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .cost b{white-space:nowrap;font:340 clamp(2.4rem,1.3rem + 4.2vw,5rem)/.95 var(--display);letter-spacing:-.03em;font-feature-settings:"lnum","tnum"}.cost a:hover b{color:var(--link)}
 .cost strong{display:block;font-weight:650;line-height:1.3}.cost em{display:block;font-style:normal;color:var(--ink-2);text-wrap:balance}.cost .ico{color:var(--link)}
 .note{margin-top:2.5rem;padding-top:1.25rem;border-top:1.5px solid var(--ink);color:var(--ink-2)}.note strong{color:var(--ink)}.prices+.note,.cost+.note,details+.note{margin-top:1.75rem;padding-top:0;border-top:0}
 .say{padding-bottom:var(--gap)}.say .big{font:340 clamp(1.9rem,1.1rem + 3vw,3.6rem)/1.14 var(--display);letter-spacing:-.018em;max-width:24ch}.say .big+.big{margin-top:1.4rem}
-@media (min-width:22.5rem){.nb-up,.say .big a{white-space:nowrap}}
 @media (min-width:40rem){.say .big{max-width:none;font-size:min(3.6rem,(100vw - 2*var(--gut))/18.9)}.say .big+.big{margin-top:.9rem}}
 .quotes{margin-top:3.5rem}.quotes blockquote{max-width:32ch;font-size:clamp(1.3rem,1.1rem + .9vw,1.8rem);line-height:1.4}.quotes figcaption{margin-top:.8rem;color:var(--ink-2)}
 @media (min-width:64rem){.say .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.1rem,6vw,6rem)}.say .big{grid-column:1/-1}.say .quotes,.say .note{margin-top:3.25rem;padding-top:1.5rem;border-top:1px solid var(--line)}}
@@ -136,10 +135,11 @@ summary:hover{color:var(--link)}details>div{padding:0 2.5rem 1.6rem 0}details p+
 /* Inner pages: each one opens on the same clear cup, at another hour of the day. */
 .head{position:relative;isolation:isolate;display:grid;align-content:center;min-height:min(44rem,92vh);min-height:min(44rem,92svh);margin-top:calc(-1*var(--top));padding:calc(var(--top) + 2.5rem) max(var(--gut),(100% - 82rem)/2) 4rem;background:var(--night);color:#e9ecff}
 /* On a big monitor the opening grows with its picture, and the picture stops where the moon would slide behind the menu (the moon starts 27.6% down a 16:9 picture: 15.5vw). */
-.head:has(>picture){min-height:min(max(44rem,7.75rem + 33.4vw),92vh);min-height:min(max(44rem,7.75rem + 33.4vw),92svh)}
+.head:has(>picture){min-height:min(max(44rem,7.75rem + 33.4vw),92vh);min-height:min(max(44rem,7.75rem + 33.4vw),92svh);background-color:var(--sky)}
 .head>picture{position:absolute;inset:0;z-index:-2;overflow:hidden}.head>picture img{width:100%;height:100%;object-fit:cover;object-position:50% max(64%,5.75rem - 15.5vw)}
-.head:has(picture)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,8,36,.76),rgba(12,8,36,.58) 38%,rgba(12,8,36,.4) 47%,transparent 62%)}
-.head[data-sky=day]{color:var(--ink)}.head[data-sky=day]:has(picture)::before{background:linear-gradient(90deg,rgba(255,255,255,.34),transparent 62%),linear-gradient(rgba(255,255,255,.3),transparent 40%)}
+/* The veil behind the words is violet glass, not grey: it multiplies the sky, so a pink evening turns to deep violet and never to brown. */
+.head:has(picture)::before{content:"";position:absolute;inset:0;z-index:-1;mix-blend-mode:multiply;background:linear-gradient(90deg,#4b4092,#574a9c 34%,#7d72bd 45%,#fff 66%)}
+.head[data-sky=day]{color:var(--ink)}.head[data-sky=day]:has(picture)::before{mix-blend-mode:normal;background:linear-gradient(90deg,rgba(255,255,255,.34),transparent 62%),linear-gradient(rgba(255,255,255,.3),transparent 40%)}
 /* The last strip of the picture melts into one colour, and that colour carries on into the page. */
 .flow-on::after{content:"";position:absolute;inset:calc(100% - 6rem) 0 auto;height:26rem;background:linear-gradient(transparent,var(--floor) 6rem,transparent);pointer-events:none}.head.flow-on::after{z-index:-1}.head+*,.flow-on+*{position:relative;z-index:1}
 .head-in{width:min(100%,46rem)}.head h1{font-size:clamp(2.7rem,1.2rem + 4.6vw,5.5rem);line-height:.99}.head[data-sky=night] h1{color:var(--moon)}
@@ -157,7 +157,7 @@ summary:hover{color:var(--link)}details>div{padding:0 2.5rem 1.6rem 0}details p+
 .list.risk li::before{top:1.8rem;width:.8rem;height:0;border:0;border-top:2px solid var(--ink-2);border-radius:0}.call{font:340 clamp(1.75rem,1.2rem + 1.9vw,2.7rem)/1.08 var(--display);letter-spacing:-.02em}.call{text-wrap:balance}.call+*{margin-top:.6rem}.calls{display:grid;gap:2.25rem clamp(1.5rem,3vw,3rem)}
 .list.two{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.5rem,3vw,3rem)}.list.two li:nth-child(2){border-top:1px solid var(--line)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;line-height:1.4}caption{padding-bottom:.9rem;text-align:left;color:var(--ink-2)}
 th,td{padding:.95rem 1.25rem .95rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400}th{font-weight:650}thead th{border-bottom:1.5px solid var(--ink)}th:last-child,td:last-child{padding-right:0}.saw{font-size:1.5em;line-height:0}
-.dates time{white-space:nowrap}.dates time span{color:var(--ink-2)}.trips b{font:340 1.75rem/1 var(--display);font-feature-settings:"lnum","tnum"}.trips td:last-child,.hours td,.duo thead th{white-space:nowrap}.trips{table-layout:fixed}.trips th:first-child{width:29%}.trips th:nth-child(2){width:23%}.trips th:last-child{width:15%}
+.dates time{white-space:nowrap}.dates time span{color:var(--ink-2)}.trips b{font:340 1.75rem/1 var(--display);font-feature-settings:"lnum","tnum"}.trips td:last-child,.hours td,.duo thead th{white-space:nowrap}.trips{table-layout:fixed}.trips th:first-child{width:33%}.trips th:nth-child(2){width:21%}.trips th:last-child{width:15%}
 .checked{padding-top:1rem;color:var(--ink-2);font-size:1rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Time passing, as bands of sky. */
@@ -170,7 +170,7 @@ th,td{padding:.95rem 1.25rem .95rem 0;text-align:left;vertical-align:top;border-
 .costband{background:linear-gradient(var(--kit-end),#dfe7fb 9rem,var(--haze) 20rem);padding-block:clamp(3.5rem,7vw,6rem)}.costband .prices{margin-top:clamp(1.5rem,3vw,2.5rem)}.rows:has(+.kit){padding-bottom:clamp(2rem,5vw,4rem)}.costband+.rows{padding-top:clamp(3.5rem,8vw,7rem)}
 .after{padding-top:clamp(2rem,5vw,4rem)}.prices li{border-bottom:1px solid rgba(14,21,56,.2)}
 .prices a{display:grid;grid-template-columns:minmax(clamp(6.5rem,17vw,14rem),max-content) 1fr auto;align-items:center;gap:.5rem clamp(1rem,3vw,3rem);padding:1.5rem 0 1.2rem;color:var(--ink);text-decoration:none}
-.prices b{position:relative;top:.1em;white-space:nowrap;font:340 clamp(3.2rem,1.4rem + 6vw,7rem)/.85 var(--display);letter-spacing:-.04em;font-feature-settings:"lnum","tnum"}.prices strong{display:block;font-size:clamp(1.15rem,1rem + .7vw,1.6rem);line-height:1.25}.prices em,.prices i{font-style:normal}.prices em{color:var(--ink-2)}.prices a:hover b{color:var(--link)}
+.prices b{position:relative;top:.1em;white-space:nowrap;font:340 clamp(3.2rem,1.4rem + 6vw,7rem)/.85 var(--display);letter-spacing:-.04em;font-feature-settings:"lnum","tnum"}.prices strong{display:block;font-size:clamp(1.15rem,1rem + .7vw,1.6rem);line-height:1.25}.prices em,.prices i{font-style:normal}.prices em{color:var(--ink-3)}.prices a:hover b{color:var(--link)}
 
 .one{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:1.75rem clamp(2rem,5vw,5rem);padding-block:clamp(3rem,7vw,6rem);border-bottom:1.5px solid var(--ink)}
 .one h2{font-size:clamp(4.5rem,2rem + 10vw,11.5rem);line-height:.84;letter-spacing:-.05em}.one p+p{margin-top:1rem}.one .btn{margin-right:1.25rem}.one .free{display:inline-block;margin-top:.75rem}.years{font-size:1.2rem}.years b{margin-right:.4rem;font:340 3.4rem/.8 var(--display);letter-spacing:-.03em}
@@ -206,47 +206,55 @@ th,td{padding:.95rem 1.25rem .95rem 0;text-align:left;vertical-align:top;border-
   .place-in,.qa,.row,.one,.skyline .wrap,.reach,.next ul{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.guides a{grid-template-columns:1fr auto}.guides p{grid-row:2;grid-column:1/-1}.next a{height:auto}.next li:not(:first-child) a{border-top:1px solid #ccd6f0}.reach a{border-block:1px solid var(--line);margin-top:-1px}.foot-in{grid-template-columns:1fr 1fr}.foot-in>div{grid-column:1/-1}
 }
 @media (max-aspect-ratio:1/1){
-  :root{--floor:#96afea;--dusk-top:#7576bc;--dusk-end:#806f8e;--rise-top:#7fa9ee;--rise-end:#96a8e9}.overcups.five{background:linear-gradient(#141b52,#333b8b 55%,#4b529d calc(100% - 5.5rem),#7576bc)}.dusk picture img,.overcups.five+.scene picture img{height:auto;aspect-ratio:4/5}.last{--melt:14%}.last picture img{aspect-ratio:9/10}
+  :root{--floor:#93ace9;--dusk-top:#7576bc;--dusk-end:#7b6c90;--rise-top:#7fa9ee;--rise-end:#93a6e9}.overcups.five{background:linear-gradient(#141b52,#333b8b 55%,#4b529d calc(100% - 5.5rem),#7576bc calc(100% - 3.4rem),#9c82b3 calc(100% - 1.7rem),#bf91a7)}.dusk picture img{height:auto;aspect-ratio:4/5}.overcups.five+.scene picture img{height:auto;aspect-ratio:1;object-position:50% 100%}.last{--melt:14%}.last picture img{aspect-ratio:9/10}
   /* 47rem is for phones. The other sum takes over on a folding phone held open, where a wide screen makes a big moon. */
-  .still,.still img,.film canvas{height:max(100%,47rem,31.5rem + 58vw)}
+  .film canvas{height:max(100%,47rem,31.5rem + 58vw)}
   .view{align-items:start;padding-top:calc(var(--top) + .4rem)}.scrim{background:linear-gradient(rgba(6,8,23,.5),rgba(6,8,23,.22) 40%,transparent 52%)}
   .hero .sub{margin-top:.8rem}.hero .proof{margin-top:.35rem}.hero .pick{margin-top:1.1rem}
-  /* On a phone this line lands on the moon or the cup, so it stands on its own dark base under the buttons. */
-  .hero .opens,.head:has(picture) .opens{width:fit-content;max-width:none;margin-top:.45rem;padding:.6rem .95rem .7rem;border-radius:.4rem .4rem 1.1rem 1.1rem;background:rgba(6,8,23,.86)}
+  .hero .opens,.head:has(picture) .opens{margin-top:.75rem;max-width:36ch}
+  /* The moon and the cup stand just under the words, however many words there are. Row two of the grid begins where the words end, and 42% of the picture is empty sky above the moon.
+     The picture is as tall as the space left allows, never narrower than the screen, and always reaches the bottom of it. Scrolling lifts it into place (film.js). */
+  .view{--h:100vh;--pic:max(150vw,min(var(--h),(var(--h) - 31rem)*2.155),(var(--h) - 27rem)/.58);grid-template-rows:auto minmax(calc(1rem + .58*var(--pic)),1fr);padding-bottom:0}
+  .still{grid-row:2/3;inset:calc(1rem - .42*var(--pic)) 0 auto;height:var(--pic);-webkit-mask-image:linear-gradient(transparent,#000 4rem);mask-image:linear-gradient(transparent,#000 4rem)}.still img{height:100%}
   .run .act{top:calc(var(--top) + .6rem);width:auto;right:var(--gut);transform:translateY(1.6rem)}.run .act.on{transform:none}.run .act.off{transform:translateY(-1.2rem)}.act p{max-width:44ch;margin-top:.8rem}
-  .head:has(picture) .go>a:not(.btn){display:none}.head:has(picture){align-content:start;min-height:max(19.6rem + 75vw,min(46rem,max(100vh,42rem)));min-height:max(19.6rem + 75vw,min(46rem,max(100svh,42rem)));padding-top:calc(var(--top) + 1.25rem)}.head>picture img{object-position:50% 100%}.head:has(picture)::before{background:linear-gradient(rgba(6,8,23,.42),transparent 58%)}.head[data-sky=day]:has(picture)::before{background:linear-gradient(rgba(255,255,255,.4),transparent 55%)}.flow-on::after{background:linear-gradient(transparent,var(--floor-tall,var(--floor)) 6rem,transparent)}
+  .head:has(picture) .go>a:not(.btn){display:none}
+  /* Inner pages the same way: 50.5% of the picture is sky above the knob of the cup. Higher up the sky goes on in the picture's own top colour. */
+  .head:has(>picture){--pic:165vw;align-content:start;min-height:0;padding-block:calc(var(--top) + 1.25rem) calc(1.75rem + .4955*var(--pic));background-color:var(--sky-tall)}
+  .head>picture{inset:auto 0 0;height:var(--pic);-webkit-mask-image:linear-gradient(transparent,#000 4rem);mask-image:linear-gradient(transparent,#000 4rem)}.head>picture img{object-position:50% 100%}
+  .head:has(picture)::before{mix-blend-mode:normal;background:linear-gradient(rgba(6,8,23,.42),transparent 58%)}.head[data-sky=day]:has(picture)::before{background:linear-gradient(rgba(255,255,255,.4),transparent 55%)}.flow-on::after{background:linear-gradient(transparent,var(--floor-tall,var(--floor)) 6rem,transparent)}
   .maphead{--x:28%;--y:72%;align-content:start;min-height:47rem}.map .big,.map .west{display:none}.map .tag.here{font-size:42px}.maphead .map{width:66rem}.maphead::before{background:linear-gradient(rgba(6,8,23,.97) 44%,transparent 60%)}.lost{align-content:start}.lostmoon{top:auto;bottom:-3rem;right:-2rem;width:75vw;transform:none}.lost{padding-bottom:78vw}
 }
+@supports (height:100svh){@media (max-aspect-ratio:1/1){.view{--h:100svh}}}
 /* Tablets and open folding phones, held upright: a taller opening, so the words end before the cup begins. */
 @media (max-aspect-ratio:1/1) and (min-width:27.5rem){.film:not(.run) .view{min-height:max(100vh,31.5rem + 58vw);min-height:max(100svh,31.5rem + 58vw)}}
-@media (max-aspect-ratio:1/1) and (min-width:40rem){.last picture img{aspect-ratio:1;object-position:50% 70%}.head:has(picture){min-height:max(64rem,120vw,26.5rem + 77vw)}.view{padding-top:calc(var(--top) + 1.75rem)}.head:has(picture) .opens{max-width:34ch;padding-inline:0;background:none}}
+@media (max-aspect-ratio:1/1) and (min-width:40rem){.last picture img{aspect-ratio:1;object-position:50% 70%}.head:has(>picture){--pic:150vw}.view{padding-top:calc(var(--top) + 1.75rem)}}
 /* Screens wider than tall, up to a small laptop: the words keep to their own half, away from the moon. */
-@media (min-aspect-ratio:1/1) and (max-width:80rem){.hero,.head:has(picture) .head-in,.lost .head-in{width:min(100%,49vw)}.maphead{--x:64%;--y:47%}.map .west{display:none}.maphead .head-in{width:min(100%,54vw)}.maphead .map{width:147vw}.maphead::before{background:linear-gradient(rgba(6,8,23,.94) 3.5rem,transparent 8rem),linear-gradient(90deg,rgba(6,8,23,.95),rgba(6,8,23,.88) 50%,transparent 63%)}.head:has(picture) h1{font-size:clamp(2rem,6.4vw - .45rem,5.5rem)}.hero .big{font-size:clamp(2rem,7.4vw - .75rem,6rem)}.head[data-sky=night]:has(picture)::before{background:linear-gradient(90deg,rgba(12,8,36,.8),rgba(12,8,36,.66) 46%,transparent 66%)}}
-/* A phone on its side: smaller words, so the Book buttons are on the first screen. */
-@media (min-aspect-ratio:1/1) and (max-height:30rem){.view{padding-top:calc(var(--top) + .25rem)}.hero .big{font-size:clamp(1.9rem,4.5vw,2.5rem)}.hero .sub{margin-top:.5rem;font-size:1.05rem}.hero .proof{margin-top:.2rem}.hero .pick{margin-top:.8rem}.pick .btn{min-width:10.5rem;padding-inline:.8em;font-size:1.05rem}.hero .opens{margin-top:.6rem}.maphead{--y:39%}.map text:not(.tag){display:none}.map .tag:not(.here){font-size:33px}
+@media (min-aspect-ratio:1/1) and (max-width:80rem){.hero,.head:has(picture) .head-in,.lost .head-in{width:min(100%,49vw)}.maphead{--x:64%;--y:47%}.map .west{display:none}.maphead .head-in{width:min(100%,54vw)}.maphead .map{width:147vw}.maphead::before{background:linear-gradient(rgba(6,8,23,.94) 3.5rem,transparent 8rem),linear-gradient(90deg,rgba(6,8,23,.95),rgba(6,8,23,.88) 50%,transparent 63%)}.head:has(picture) h1{font-size:clamp(2rem,6.4vw - .45rem,5.5rem)}.hero .big{font-size:clamp(2rem,7.4vw - .75rem,6rem)}.head[data-sky=night]:has(picture)::before{background:linear-gradient(90deg,#463b8b,#4f4294 40%,#6d61b0 50%,#fff 70%)}}
+/* A phone on its side: smaller words, so the Book buttons are on the first screen. The bar at the foot waits until they have gone: on a screen this low it lay on top of them. */
+@media (min-aspect-ratio:1/1) and (max-height:30rem){.view{padding-top:calc(var(--top) + .25rem)}.hero .big{font-size:clamp(1.9rem,4.5vw,2.5rem)}.hero .sub{margin-top:.5rem;font-size:1.05rem}.hero .proof{margin-top:.2rem}.hero .pick{margin-top:.8rem}.pick{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:.7rem}.hero .pick .btn,.head .pick .btn{min-width:0;padding-inline:clamp(.3em,1.5vw,1em);font-size:clamp(1rem,2.4vw,1.05rem)}.hero .opens{margin-top:.6rem}.js:has(.head .btn):not(.far) .mobile-bar{transform:translateY(110%)}.maphead{--y:39%}.map text:not(.tag){display:none}.map .tag:not(.here){font-size:33px}
   .head,.head:has(>picture){min-height:0;align-content:start;padding-top:calc(var(--top) + .5rem)}.head:has(>picture){min-height:47vw}.head h1,.head:has(picture) h1{font-size:clamp(1.9rem,4.6vw,2.6rem)}.lead{margin-top:.7rem;font-size:1.1rem;line-height:1.4}.go{margin-top:1rem}.go .soon{padding-block:.95em .7em}.head .opens{margin-top:.6rem}}
 /* A very wide, low window: the picture is cut top and bottom, so the menu gets its own ground. */
 @media (min-aspect-ratio:3/1) and (min-height:30rem){.top[data-sky=night]{background:rgba(6,8,23,.88)}.top[data-sky=day]{background:rgba(255,255,255,.88)}}
 /* The dates are why people open that page: its table gets the whole width until there is room for it beside the heading. */
 @media (max-width:92rem){.row:has(.dates){grid-template-columns:minmax(0,1fr)}}@media (max-width:50rem){.dates time span{display:none}}
 /* Everyone who sees women, two by two, so the women's side is as tall as the men's. */
-@media (min-width:40.01rem){.who{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.1rem,3vw,3rem)}.who li:only-child{grid-column:1/-1}.bits .free{flex-basis:100%}.calls{grid-template-columns:1fr 1fr}.trips th:first-child{white-space:nowrap}}
+@media (min-width:40.01rem){.who{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.1rem,3vw,3rem)}.who li:only-child{grid-column:1/-1}.bits .free{flex-basis:100%}.calls{grid-template-columns:1fr 1fr}}
 @media (min-width:40.01rem) and (max-width:63.99rem){.pair{grid-template-columns:minmax(0,1fr)}.side+.side{margin-top:2.75rem}}
 /* A long part of a page keeps its heading in view. */
 @media (min-width:64rem){.row h2{position:sticky;top:calc(var(--top) + 1.75rem)}}
 @media (max-width:40rem){
   .list.two{grid-template-columns:1fr}.list.two li:nth-child(2){border-top:0}.head:has(picture) .go .soon{width:100%}.overcups.clean{background:linear-gradient(#bccdf2,#d0ddef)}.overcups.clean+.scene picture img{aspect-ratio:1.15}
-  .moons{display:flex;flex-wrap:wrap;gap:1.75rem .75rem}.moons>div{flex:1 1 5.3rem;max-width:calc(50% - .375rem)}.moons b{font-size:1.15rem;white-space:nowrap}.bits{flex-direction:column}.free{font-size:.98rem}.soon{font-size:1.05rem;padding-inline:.7em}.steps li{grid-template-columns:minmax(0,1fr);gap:1.5rem}.steps img{width:11rem}
+  .moons{display:flex;flex-wrap:wrap;gap:1.75rem .75rem}.moons>div{flex:1 1 5.3rem;max-width:calc(50% - .375rem)}.moons b{font-size:1.15rem;white-space:nowrap}.bits{flex-direction:column}.free{font-size:.98rem}.soon{font-size:1.05rem;padding-inline:.7em}.steps li{grid-template-columns:min(9.5rem,42%) minmax(0,1fr);align-items:end;gap:0 1.25rem}.steps div{display:contents}.steps h2{padding-bottom:.35rem;font-size:min(2.35rem,9vw)}.steps p{grid-column:1/-1}
   .prices a{grid-template-columns:minmax(5.75rem,max-content) 1fr;gap:.2rem 1rem}.prices i{grid-column:2;justify-self:start;margin-top:.6rem}
   .trips thead,.dates thead,.flow thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.trips tr,.dates tr{display:grid;padding:.95rem 0;border-bottom:1px solid var(--line)}.trips th,.trips td,.dates th,.dates td{padding:0;border:0}
   .trips tr{grid-template-columns:1fr auto;gap:0 1rem}.trips th:first-child,.trips th:nth-child(2),.trips th:last-child{width:auto}.trips th,.trips td:last-child{grid-row:1}.trips th{font-size:1.25rem}.trips td:nth-child(2){color:var(--ink-2)}.trips td:nth-child(2),.trips td:nth-child(3){grid-column:1/-1}
   .dates tr{grid-template-columns:repeat(3,1fr);gap:.4rem .5rem}.dates th{grid-column:1/-1}.dates td::before{content:attr(data-label);display:block;color:var(--ink-2);font-size:.95rem}
   .flow,.flow caption,.flow tbody,.flow tr,.flow th,.flow td{display:block}.flow tr{padding:1.1rem 0;border-bottom:1px solid var(--line)}.flow th,.flow td{padding:0;border:0}.flow td{margin-top:.6rem}
-  .pick{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.pick .btn{min-width:0;padding-inline:.6em}.quick{gap:.7rem}.pair{grid-template-columns:1fr}.side+.side{margin-top:2.75rem}.cost a{grid-template-columns:1fr auto}.cost a>span{grid-row:2;grid-column:1/-1}.who b{font-size:1.9rem}.who a{gap:.35rem .4rem}.who .ico{width:1.35rem;height:1.35rem}.foot-in{gap:2rem 1rem}}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.pick .btn{min-width:0;padding-inline:.6em}.quick{gap:.7rem}.quick .whom{display:block}.pair{grid-template-columns:minmax(0,1fr)}.side+.side{margin-top:2.75rem}.cost a{grid-template-columns:1fr auto}.cost a>span{grid-row:2;grid-column:1/-1}.who b{font-size:1.9rem}.who a{gap:.35rem .4rem}.who .ico{width:1.35rem;height:1.35rem}.foot-in{gap:2rem 1rem}}
 @media (max-width:24rem){.head:has(picture) h1{font-size:min(2.7rem,11vw)}.top{gap:.6rem}.brand{gap:.5rem;font-size:1.2rem}.disc{width:2.4rem;height:2.4rem}.moons b{font-size:1rem}.pick .btn,.soon{font-size:1.02rem;padding-inline:.3em}.dates tr{gap:.4rem .3rem}.dates td,.dates caption{font-size:1rem}.duo th,.duo td{padding-right:.6rem}.links{display:grid;grid-template-columns:repeat(2,max-content)}}
 /* Bigger letters on a small phone: big headings stop growing and the sky grows instead, so words do not land on the moon. */
-@media (max-width:22.4rem){h2{font-size:min(2.35rem,12vw)}.hero .big{font-size:min(2.8rem,12.4vw)}.head h1{font-size:min(2.7rem,13vw)}.head:has(picture){min-height:46rem}.map .tag.here{font-size:36px}.map .east{display:none}.pick .btn{font-size:.95rem}}
-@media (max-width:19.9rem){.mobile-bar .ico{display:none}.mobile-bar a{font-size:min(1.02rem,6.4vw)}.prices a,.cost a,.who a{grid-template-columns:minmax(0,1fr)}.prices i{grid-column:1}.prices b{font-size:3rem}.who .ico,.cost .ico{display:none}}
+@media (max-width:22.4rem){.duo thead th{white-space:normal}h2{font-size:min(2.35rem,12vw)}.hero .big{font-size:min(2.8rem,12.4vw)}.head h1{font-size:min(2.7rem,13vw)}.map .tag.here{font-size:36px}.map .east{display:none}.pick .btn{font-size:.95rem}.quick .dot{display:none}.quick .nb{display:block}}
+@media (max-width:19.9rem){.mobile-bar .ico{display:none}.mobile-bar a{font-size:min(1.02rem,6.4vw)}.prices a,.cost a,.who a,.pick,.quick{grid-template-columns:minmax(0,1fr)}.prices i{grid-column:1}.prices b{font-size:3rem}.who .ico,.cost .ico{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media (forced-colors:active){.btn{border:1px solid}summary::after{forced-color-adjust:none;color:CanvasText}.menu a[aria-current]{text-decoration:underline}}
 @media print{

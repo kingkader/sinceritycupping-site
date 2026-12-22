@@ -28,7 +28,7 @@ export const cost = (id, label) => { const s = service_(id); return ext(book(id)
 /** Both prices once, for women and men together. */
 export const bothPrices = () => `<div class="cost both">${link("/services/", `<b>${wet.price}</b><span><strong>Up to ${wet.cups} cups</strong><em>${wet.women} minutes for women, ${wet.men} for men</em></span>${icon("arrow")}`)}${link("/full-body-cupping/", `<b>${full.price}</b><span><strong>Full body cupping</strong><em>${full.women} minutes for women, ${full.men} for men</em></span>${icon("arrow")}`)}</div>`;
 export const costs = (audience) => { const key = audience === "Women" ? "women" : "men"; return `<div class="cost">${cost(`${key}-10`, "Up to 10 cups")}${cost(`${key}-full`, "Full body cupping")}</div>`; };
-export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `See times for ${key}${note ? `<small>${s.price} · <span class="nb">${s.cups.toLowerCase()}</span></small>` : ""}`, "btn soon"); };
+export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `<span>See times <span class="whom">for ${key}</span></span>${note ? `<small>${s.price} <span class="dot">·</span> <span class="nb">${s.cups.toLowerCase()}</span></small>` : ""}`, "btn soon"); };
 
 export const side = (audience, more) => `<div class="side" id="book-${audience.toLowerCase()}"><h3>${audience}</h3>
 ${people(audience)}
@@ -55,9 +55,9 @@ const two = (n) => String(n).padStart(2, "0");
 /** Page opening: the same clear cup at another hour of the day. hour 0 is night, 54 is morning. */
 export const opening = ({hour, h1, lead, extra = "", sky = "night", cls = ""}) => {
   const tall = Math.round((hour / 54) * 46);
-  const e = edges[`hour-${two(hour)}`];
-  return `<section class="head${hour === 54 ? " flow-on" : ""}${cls ? ` ${cls}` : ""}" data-sky="${sky}" data-clear style="${hour === 54 ? `--floor:${e.wide};--floor-tall:${e.tall};` : ""}background-color:${e.sky}">
-<picture><source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/film/tall-${two(tall)}.avif" width="960" height="1440"><source type="image/avif" srcset="/assets/img/film/wide-${two(hour)}.avif"><img src="/assets/img/hour-${two(hour)}.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+  const e = edges[`sky-${two(hour)}`];
+  return `<section class="head${hour === 54 ? " flow-on" : ""}${cls ? ` ${cls}` : ""}" data-sky="${sky}" data-clear style="${hour === 54 ? `--floor:${e.wide};--floor-tall:${e.tall};` : ""}--sky:${e.sky};--sky-tall:${e.top}">
+<picture><source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/reel/tall-${two(tall)}.avif" width="960" height="1440"><source type="image/avif" srcset="/assets/img/reel/wide-${two(hour)}.avif"><img src="/assets/img/sky-${two(hour)}.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
 <div class="head-in"><h1>${h1}</h1>
 <p class="lead">${lead}</p>
 ${extra}</div>
@@ -95,7 +95,7 @@ export const closing = ({title = "Book when you are ready.", buttons = pick(), i
 ${buttons}
 <p>${line}</p>
 </div></div>
-<div class="scene" data-sky="day" data-clear>${picture({name: "sunrise-wide", tall: "sunrise-tall", w: 2400, h: 1000, tw: 1080, th: 1200})}</div></section>`;
+<div class="scene" data-sky="day" data-clear>${picture({name: "dawn-wide", tall: "dawn-tall", w: 2400, h: 1000, tw: 1080, th: 1200})}</div></section>`;
 /** What to do when something goes wrong: two lists side by side, so both are on the screen at once. */
 export const calls = (...lists) => `<div class="calls">${lists.map(([title, items]) => `<div><p class="call">${title}</p>${list(items, "list risk")}</div>`).join("")}</div>`;
 /** What a session is, in four short sentences. On every page where someone can book. */
@@ -112,7 +112,7 @@ const priceLine = (s) => `<li id="${s.id}">${ext(book(s.id), `<b>${s.price}</b><
 export const prices = (audience) => `<ul class="prices">${biz.services.filter((s) => !audience || s.audience === audience).map(priceLine).join("\n")}</ul>`;
 /** The clean equipment, then the price, across the whole page. */
 export const kitThenCost = (audience) => `<section class="kit" data-sky="day"><div class="band"><div class="wrap"><h2><span class="nb">New cups.</span> <span class="nb">New blade.</span> <span class="nb">Every time.</span></h2></div></div>
-<div class="scene" data-sky="day" data-clear>${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div></section>
+<div class="scene" data-sky="day" data-clear>${picture({name: "cups-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div></section>
 <section class="costband" data-sky="day"><div class="wrap"><h2>What it costs</h2>${prices(audience)}</div></section>`;
 export const checkedLine = (iso, extra = "") => `<p class="checked">Written by Sincerity Cupping Clinic. Last checked <time datetime="${iso}">${plainDate(iso)}</time>.${extra ? ` ${extra}` : ""}</p>`;
 export const next = (items) => `<nav class="next" aria-label="Read next"><ul>${items.map(([href, title, text]) => `<li>${link(href, `<b>${title}</b><span>${text}</span>${icon("arrow")}`)}</li>`).join("")}</ul></nav>`;

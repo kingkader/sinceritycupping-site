@@ -164,9 +164,49 @@ test("an opened folding phone gets the still page, where the whole cup can be se
   };
   for (const [name, width, height] of [["a phone", 390, 844], ["a small phone", 360, 640], ["a folding phone, shut", 390, 745], ["a small tablet", 600, 800], ["a tablet", 768, 1024], ["a big tablet", 1024, 1366], ["a computer", 1440, 900]]) {
     const {plays, asked} = start(width, height);
-    assert.deepEqual([plays, asked], [true, [`/assets/img/film/${width > height ? "wide" : "tall"}-00.avif`]], `${name}, ${width} by ${height}: the film plays, and the first picture is asked for alone`);
+    assert.deepEqual([plays, asked], [true, [`/assets/img/reel/${width > height ? "wide" : "tall"}-00.avif`]], `${name}, ${width} by ${height}: the film plays, and the first picture is asked for alone`);
   }
   for (const [width, height] of [[680, 720], [653, 745], [725, 790]]) assert.deepEqual(start(width, height), {plays: false, asked: []}, `${width} by ${height}: the foot of the cup would be under the edge of the screen`);
+});
+
+test("on a phone the first picture starts under the words and rises once they have gone, with sky all the way up; on a computer it stays where it is", () => {
+  /** Plays the film on one screen. `stands` is where the style sheet puts the first picture. Returns what is on the canvas when the scroll rests at p. */
+  const play = (width, height, stands) => {
+    const upright = width <= height, box = {top: 0, width, height}, sized = (more) => element({offsetTop: 90, offsetHeight: 300, clientHeight: height, ...more});
+    let drawn = [], waiting = [], now = 0;
+    const context = {drawImage: (image, ...numbers) => drawn.push(numbers)};
+    const canvas = sized({getContext: () => context, box, offsetHeight: height}), hero = sized(), heard = {};
+    const parts = {canvas, ".still": element({box: {top: stands.top, width, height: stands.height}}), ".stage": sized({offsetHeight: height}), ".acts": sized(), ".hero": hero, ".scrim": sized()};
+    const film = sized({offsetHeight: 5 * height, querySelector: (name) => parts[name], querySelectorAll: () => [1, 2, 3, 4].map(() => sized())});
+    const win = {matchMedia: true, innerWidth: width, innerHeight: height, scrollY: 0, addEventListener(type, run) { heard[type] = run; }, dispatchEvent() {}};
+    film.getBoundingClientRect = () => ({top: -win.scrollY});
+    vm.runInNewContext(read("assets/js/film.js"), {
+      document: {documentElement: element(), querySelector: (name) => (name === "[data-film]" ? film : null)}, window: win,
+      matchMedia: (query) => ({matches: query.includes("aspect-ratio") && upright, addEventListener() {}}), navigator: {}, location: {hash: ""}, history: {state: null, replaceState() {}},
+      performance: {now: () => now}, requestAnimationFrame(run) { waiting.push(run); }, Event: class {}, Image: class { set src(address) { this.onload(); } },
+    });
+    return (p) => {
+      win.scrollY = p * 4 * height; heard.scroll();
+      for (let i = 0; i < 400 && waiting.length; i += 1) { now += 16; drawn = []; waiting.splice(0).forEach((run) => run(now)); if (drawn.length) canvas.last = drawn; }
+      assert.equal(waiting.length, 0, "the picture comes to rest");
+      const [, y, , h] = canvas.last[0], sky = canvas.last.find((numbers) => numbers.length === 8);
+      assert.ok(y <= 0 || (sky && sky[5] === 0 && sky[7] >= y), `${width} by ${height} at ${p}: an empty strip above the picture`);
+      assert.ok(y + h >= height - 1, `${width} by ${height} at ${p}: an empty strip under the picture`);
+      return {y: Math.round(y), h: Math.round(h), words: !hero.classList.contains("off")};
+    };
+  };
+  const phone = play(390, 844, {top: 165, height: 750});
+  assert.deepEqual(phone(0), {y: 165, h: 750, words: true}, "exactly where the still picture was, so nothing jumps");
+  let before = 165;
+  for (let p = 0; p <= .2; p += .01) {
+    const {y, words} = phone(p);
+    assert.ok(!words || y === 165, `${p.toFixed(2)}: the moon may not slide under words that are still there`);
+    assert.ok(y <= before, `${p.toFixed(2)}: the picture only goes up`); before = y;
+  }
+  assert.deepEqual(phone(.2), {y: 0, h: 844, words: false}, "then it fills the screen");
+  assert.deepEqual(phone(0), {y: 165, h: 750, words: true}, "and scrolling back brings the words and the first picture back");
+  const computer = play(1440, 900, {top: 0, height: 900});
+  for (const p of [0, .05, .1, .2]) assert.deepEqual(computer(p), {y: 0, h: 900, words: p <= .115}, `a computer at ${p}`);
 });
 
 test("every date in data/ is a real day", () => {

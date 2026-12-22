@@ -32,7 +32,7 @@ ${opensFresha}
 </div>
 </div>
 <ol class="acts" data-sky="night">
-${steps.map(([title, text, frame], i) => `<li class="act${i === 3 ? " light" : ""}"><img src="/assets/img/step-${frame}.webp" alt="" width="640" height="720" loading="lazy" decoding="async"><h2>${title}</h2><p>${text}</p></li>`).join("\n")}
+${steps.map(([title, text, frame], i) => `<li class="act${i === 3 ? " light" : ""}"><img src="/assets/img/act-${frame}.webp" alt="" width="640" height="720" loading="lazy" decoding="async"><h2>${title}</h2><p>${text}</p></li>`).join("\n")}
 </ol>
 </div>
 </section>
@@ -53,9 +53,9 @@ ${freshaNote()}
 
 <section class="day say" data-sky="day">
 <div class="wrap">
-<h2 class="big">Aisha: ${reviews["aisha-mejri"].score} from ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews on Fresha`)}.</h2>
-<p class="big">Fatuma: ${reviews.fatuma.score} from ${ext(reviews.fatuma.url, `${reviews.fatuma.count} reviews on Fresha`)}.</p>
-<p class="big">Our clinic: ${reviews.google.score} from ${ext(reviews.google.url, `${reviews.google.count} reviews on Google`)}.</p>
+<h2 class="big">Aisha: ${reviews["aisha-mejri"].score} from <span class="nb-up">${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews on Fresha`)}.</span></h2>
+<p class="big">Fatuma: ${reviews.fatuma.score} from <span class="nb-up">${ext(reviews.fatuma.url, `${reviews.fatuma.count} reviews on Fresha`)}.</span></p>
+<p class="big">Our clinic: ${reviews.google.score} from <span class="nb-up">${ext(reviews.google.url, `${reviews.google.count} reviews on Google`)}.</span></p>
 <div class="quotes">${quote()}</div>
 <p class="note">${reviewsRead} ${link("/about/", "Meet the team")}.</p>
 </div>
@@ -63,7 +63,7 @@ ${freshaNote()}
 
 <section class="kit" data-sky="day">
 <div class="band"><div class="wrap"><h2>Your cups are <span class="nb">used once.</span> <span class="nb">On you.</span></h2><p>You get new cups and a new blade. We throw them away safely afterwards.</p></div></div>
-<div class="scene" data-sky="day" data-clear>${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div>
+<div class="scene" data-sky="day" data-clear>${picture({name: "cups-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div>
 </section>
 <section class="day under" data-sky="day">
 <div class="wrap"><ul class="checks"><li>New cups, used once</li><li>New blade, used once</li><li>New bed cover every time</li><li>Gloves on, every time</li></ul></div>
@@ -87,7 +87,7 @@ ${qa([
 
 <section class="dusk" data-sky="day">
 <div class="band"><div class="wrap"><h2>Want longer? Full body is ${full.price}.</h2><p>${full.women} minutes for women, ${full.men} for men. ${link("/full-body-cupping/", "See full body cupping")}</p></div></div>
-<div class="scene" data-sky="day" data-clear>${picture({name: "five-wide", tall: "five-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one"})}</div>
+<div class="scene" data-sky="day" data-clear>${picture({name: "sunset-wide", tall: "sunset-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one"})}</div>
 </section>
 
 <section class="evening" data-sky="night" data-tint="#2b3b98">

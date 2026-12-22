@@ -1,5 +1,5 @@
 // Files for machines, made from the same pages and data as the website: sitemap, calendar and the two text files for AI assistants.
-import {biz, reviews, sunnah, travel, buses, hours, ORIGIN, plainDate} from "./kit.mjs";
+import {biz, reviews, sunnah, travel, buses, hours, closedDay, ORIGIN, plainDate} from "./kit.mjs";
 
 const listed = (pages) => pages.filter((page) => !page.noindex);
 const raw = (text) => text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -37,7 +37,7 @@ const facts = () => {
 - Address: ${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}, United Kingdom, inside Sincerity Ruqyah Centre
 - Phone: ${biz.phone}
 - WhatsApp: ${biz.whatsappUrl}
-- Opening hours: ${hours.map((g) => `${g.label} ${g.time}`).join(", ")}
+- Opening hours: ${hours.map((g) => `${g.label} ${g.time}`).join(", ")}. Closed only on ${closedDay}: bank holidays and New Year are normal days
 - Nearest station: ${travel.station}, about two minutes' walk. Buses at the stop: ${buses()}
 - Women see women: ${see("Women")}
 - Men see men: ${see("Men")}

@@ -36,6 +36,10 @@
     "women"
   ],
   "googleMapsUrl": "https://www.google.com/maps?q=place_id:ChIJ6-vLLJQHdkgRPrnWnRsH6_Q&place_id=ChIJ6-vLLJQHdkgRPrnWnRsH6_Q",
+  "closedDates": [
+    "2026-12-25",
+    "2027-12-25"
+  ],
   "openingHours": [
     {
       "day": "Monday",

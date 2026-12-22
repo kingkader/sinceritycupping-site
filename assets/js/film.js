@@ -16,6 +16,8 @@
   var sets = {wide: {n: 55, w: 1600, h: 900, dawn: .8}, tall: {n: 47, w: 960, h: 1440, dawn: .85}}, FIRST = 7;
   var set, frames = [], release = null, begun = false, playing = false, broken = false, seen = [0, 0];
   var start = 0, length = 1, drawn = -1, shown = -1, target = 0, moved = 0, before = 0, running = false;
+  // On an upright screen the first picture starts lower, just under the words (the style sheet puts it there). It rises to its own place once they have gone.
+  var first = film.querySelector(".still") || canvas, from = null, low = false, lift = 1, rise = 1, risen = -1;
   // Scroll position to film position. The moon is pulled into the cup as the cups go on, and the sun rises with no words over it.
   var CUE = [[0, 0], [.13, .07], [.30, .20], [.37, .40], [.52, .46], [.58, .52], [.73, .56], [.85, 1], [1, 1]];
   // When each step's words show. On a computer, Space and Page Down stop on every step (pressed and checked in Chrome from 1280 to 2560 wide).
@@ -23,17 +25,22 @@
 
   function at(p) { for (var i = 1; i < CUE.length; i++) if (p <= CUE[i][0]) { var a = CUE[i - 1], b = CUE[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 1; }
   function nearest(i) { for (var d = 0; d < set.n; d++) { if (frames[i - d] && frames[i - d].ok) return frames[i - d]; if (frames[i + d] && frames[i + d].ok) return frames[i + d]; } return null; }
+  /** Height and top of the picture when it covers a box. */
+  function cover(top, width, height) { var h = set.h * Math.max(width / set.w, height / set.h); return {h: h, y: top + (height - h) / 2}; }
   function paint(image, alpha) {
-    var W = canvas.width, H = canvas.height, k = Math.max(W / set.w, H / set.h), w = set.w * k, h = set.h * k;
-    ctx.globalAlpha = alpha; ctx.drawImage(image, (W - w) / 2, (H - h) / 2, w, h);
+    var W = canvas.width, to = cover(0, W, canvas.height), h = from.h + (to.h - from.h) * rise, y = from.y + (to.y - from.y) * rise, w = h * set.w / set.h;
+    ctx.globalAlpha = alpha; ctx.drawImage(image, (W - w) / 2, y, w, h);
+    // The sky above the picture is its own top line, stretched.
+    if (y > 0) ctx.drawImage(image, 0, 0, set.w, 1, 0, 0, W, Math.ceil(y));
   }
   // Words follow the scroll at once. The picture glides after it, and when the scroll stops it comes to rest on one whole frame.
   function words(p) {
-    hero.classList.toggle("off", p > .115);
+    var gone = p > (low ? .05 : .115);
+    hero.classList.toggle("off", gone);
     acts.forEach(function (act, n) { act.classList.toggle("on", p >= SHOW[n][0] && p < SHOW[n][1]); act.classList.toggle("off", p >= SHOW[n][1]); });
     scrim.classList.toggle("off", p > SHOW[2][1]);
-    root.classList.toggle("moved", p > .115);
-    if (bar) bar.classList.toggle("away", p <= .115);
+    root.classList.toggle("moved", gone);
+    if (bar) bar.classList.toggle("away", !gone);
   }
   function show(f) {
     var i = Math.floor(f), part = f - i, a = nearest(i), b = part > .01 ? nearest(Math.min(i + 1, set.n - 1)) : a;
@@ -46,17 +53,20 @@
   function tick(now) {
     if (!playing) { running = false; return; }
     var resting = now - moved > 140, goal = resting ? Math.round(target) : target;
-    shown = shown < 0 ? goal : shown + (goal - shown) * (1 - Math.exp(-Math.min(50, now - before) / 80));
+    var step = 1 - Math.exp(-Math.min(50, now - before) / 80);
+    rise = shown < 0 ? lift : rise + (lift - rise) * step; shown = shown < 0 ? goal : shown + (goal - shown) * step;
     before = now;
     if (Math.abs(goal - shown) < .006) shown = goal;
-    if (shown !== drawn) { show(shown); drawn = shown; }
-    if (!resting || shown !== goal) requestAnimationFrame(tick); else running = false;
+    if (Math.abs(lift - rise) < .002) rise = lift;
+    if (shown !== drawn || rise !== risen) { show(shown); drawn = shown; risen = rise; }
+    if (!resting || shown !== goal || rise !== lift) requestAnimationFrame(tick); else running = false;
   }
   function wake() { if (!running) { running = true; before = performance.now(); requestAnimationFrame(tick); } }
   function ask() {
     if (!playing) return;
     var p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
     if (!begun && p > .004) { begun = true; if (release) release(); }
+    var part = low ? Math.min(1, Math.max(0, (p - .05) / .09)) : 1; lift = part * part * (3 - 2 * part);
     target = at(p) * (set.n - 1); moved = performance.now(); words(p); wake();
   }
   // The night picture comes first and alone. A few more follow, and the rest wait for the first scroll.
@@ -71,14 +81,14 @@
       var n = order.shift(), image = new Image(); sent++; image.n = n; image.decoding = "async";
       image.onload = function () { image.ok = true; mine[n] = image; drawn = -1; if (mine !== frames) return; wake(); next(); if (n === 0) { next(); next(); next(); } };
       image.onerror = function () { if (n === 0) { broken = true; leave(); } else next(); };
-      image.src = "/assets/img/film/" + kind + "-" + (n < 10 ? "0" : "") + n + ".avif";
+      image.src = "/assets/img/reel/" + kind + "-" + (n < 10 ? "0" : "") + n + ".avif";
     };
     release = function () { var waiting = parked; parked = 0; while (waiting-- > 0) next(); };
     next();
   }
   function fits() {
     var room = Math.min(stage.clientHeight, window.innerHeight), head = header ? header.offsetHeight : 76, foot = bar && getComputedStyle(bar).display !== "none" ? bar.offsetHeight : 0;
-    if (hero.offsetTop + hero.offsetHeight > room) return false;
+    if (hero.offsetTop + hero.offsetHeight > room - (tallQuery.matches ? 48 : 0)) return false; // on an upright screen some of the moon has to show under the words
     // An opened folding phone is wide but short: the foot of the cup would stand under the edge of the screen. The still page shows all of it.
     if (tallQuery.matches && window.innerWidth > 480 && canvas.offsetHeight > room * 1.15) return false;
     return acts.every(function (act) { return tallQuery.matches ? act.offsetTop + act.offsetHeight <= room - foot : act.offsetHeight <= room - 2 * Math.max(head, foot); });
@@ -93,6 +103,7 @@
   function size() {
     var ratio = Math.min(window.devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect(), W = Math.round(box.width * ratio), H = Math.round(box.height * ratio);
     if (canvas.width !== W) canvas.width = W; if (canvas.height !== H) canvas.height = H;
+    var stands = first.getBoundingClientRect(), to = cover(0, W, H); from = cover((stands.top - box.top) * ratio, stands.width * ratio, stands.height * ratio); from.y = Math.max(from.y, H - from.h); low = Math.abs(from.y - to.y) > 2 * ratio;
     start = film.getBoundingClientRect().top + window.scrollY; length = Math.max(1, film.offsetHeight - stage.offsetHeight); drawn = -1; ask();
   }
   // A phone's toolbar folding away only changes the height a little: then the layout stays as it is and nothing jumps.

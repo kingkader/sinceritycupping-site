@@ -49,15 +49,15 @@ const assetPaths = [
   "assets/fonts/newsreader-display.woff2",
   "assets/js/film.js",
   "assets/js/site.js",
-  ...["five-tall", "five-wide", "kit-wide", "night-tall", "night-wide", "sunrise-tall", "sunrise-wide"].flatMap((name) => [`assets/img/${name}.avif`, `assets/img/${name}.webp`]),
-  ...["16", "24", "34", "36", "46", "54"].map((hour) => `assets/img/hour-${hour}.webp`),
+  ...["cups-wide", "dawn-tall", "dawn-wide", "night-tall", "night-wide", "sunset-tall", "sunset-wide"].flatMap((name) => [`assets/img/${name}.avif`, `assets/img/${name}.webp`]),
+  ...["16", "24", "34", "36", "46", "54"].map((hour) => `assets/img/sky-${hour}.webp`),
   ...["17", "19", "21"].map((night) => `assets/img/phase-${night}.webp`),
-  ...["00", "11", "14", "27"].map((step) => `assets/img/step-${step}.webp`),
+  ...["00", "11", "14", "27"].map((step) => `assets/img/act-${step}.webp`),
   "assets/img/mark.svg",
   "assets/img/share.jpg",
   "assets/img/sincerity-cupping-logo.svg",
-  ...numbered(55, (n) => `assets/img/film/wide-${n}.avif`),
-  ...numbered(47, (n) => `assets/img/film/tall-${n}.avif`),
+  ...numbered(55, (n) => `assets/img/reel/wide-${n}.avif`),
+  ...numbered(47, (n) => `assets/img/reel/tall-${n}.avif`),
 ];
 
 const requiredPublicPaths = [
@@ -210,7 +210,7 @@ test("source check excludes the generated dist directory", () => {
 test("every public asset is used by a page, so no forgotten file goes live", () => {
   const sources = [...pageFiles, "assets/css/style.css", "assets/js/film.js"].map((file) => fs.readFileSync(path.join(root, file), "utf8")).join("\n");
   for (const asset of assetPaths) {
-    if (/\/film\/(?:wide|tall)-\d\d\.avif$/.test(asset) || /\/OFL-/.test(asset)) continue; // film.js builds these names; licences travel with the fonts
+    if (/\/reel\/(?:wide|tall)-\d\d\.avif$/.test(asset) || /\/OFL-/.test(asset)) continue; // film.js builds these names; licences travel with the fonts
     assert.ok(sources.includes(`/${asset}`), `nothing uses ${asset}`);
   }
 });

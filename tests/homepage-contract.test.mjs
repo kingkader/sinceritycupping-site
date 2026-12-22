@@ -146,9 +146,9 @@ test("the first picture has its own shape for phones, loads first and never wait
 test("every film frame exists, and the first screen stays light", () => {
   for (const [kind, count] of [["wide", 55], ["tall", 47]]) {
     assert.match(film, new RegExp(`${kind}: \\{n: ${count},`), `${kind}: the script expects another number of frames`);
-    const names = fs.readdirSync(path.join(root, "assets/img/film")).filter((name) => name.startsWith(kind)).sort();
+    const names = fs.readdirSync(path.join(root, "assets/img/reel")).filter((name) => name.startsWith(kind)).sort();
     assert.deepEqual(names, Array.from({length: count}, (_, i) => `${kind}-${String(i).padStart(2, "0")}.avif`));
-    const sizes = names.map((name) => fs.statSync(path.join(root, "assets/img/film", name)).size);
+    const sizes = names.map((name) => fs.statSync(path.join(root, "assets/img/reel", name)).size);
     assert.ok(Math.min(...sizes) > 1000, `${kind}: empty frame`);
     assert.ok(sizes.reduce((sum, size) => sum + size, 0) < 1.1e6, `${kind}: the film is too heavy`);
   }
@@ -160,7 +160,7 @@ test("the film respects people who want less motion or less data, and everyone e
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
   const steps = home.match(/<ol class="acts"[\s\S]*?<\/ol>/)?.[0];
   assert.deepEqual([...steps.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), ["First, we talk.", "Then the cups go on.", "Then a small amount of blood.", "Cleaned, covered, done."]);
-  for (const frame of ["00", "11", "14", "27"]) assert.ok(steps.includes(`/assets/img/step-${frame}.webp`), `no still picture for step ${frame}`);
+  for (const frame of ["00", "11", "14", "27"]) assert.ok(steps.includes(`/assets/img/act-${frame}.webp`), `no still picture for step ${frame}`);
 });
 
 test("first free days stay hidden until the visitor's own date proves them true", () => {

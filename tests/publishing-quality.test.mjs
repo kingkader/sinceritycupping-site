@@ -631,6 +631,18 @@ test("committed hours labels, schema and LLM facts derive from business data", (
   assert.match(read("llms-full.txt").replace(/ to (?=\d)/g, "–"), fact);
 });
 
+test("the one day a year the clinic is shut is said to people, to Google and to AI assistants, and nothing says any other day is shut", () => {
+  const said = [...new Set(business.closedDates.map((day) => day.slice(5)))];
+  assert.deepEqual(said, ["12-25"], "the owner, 22 December 2026: closed on 25 December and on no other day");
+  for (const route of routes) assert.match(visibleText(shellOf(page(route)).footer), /Closed only on 25 December\b/, `${route}: footer`);
+  assert.match(visibleText(page("/contact/")), /We close on one day a year, 25 December\. Bank holidays and New Year are normal days\./);
+  for (const route of ["/", "/contact/"]) {
+    const [clinic] = nodesOfType(page(route), "HealthAndBeautyBusiness");
+    assert.deepEqual(clinic.specialOpeningHoursSpecification.map(({validFrom, validThrough, opens, closes}) => [validFrom, validThrough, opens, closes]), business.closedDates.map((day) => [day, day, "00:00", "00:00"]), `${route}: the record for Google`);
+  }
+  for (const file of ["llms.txt", "llms-full.txt"]) assert.match(read(file), /Closed only on 25 December: bank holidays and New Year are normal days/, file);
+});
+
 test("LLM files publish exact service facts and the complete safe catalogue", () => {
   const llms = read("llms.txt");
   const llmsFull = read("llms-full.txt");

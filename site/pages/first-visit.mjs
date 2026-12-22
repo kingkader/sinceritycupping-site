@@ -3,7 +3,7 @@ import {HURT} from "./home.mjs";
 import {opening, row, list, closing, next, qa, checkedLine} from "../lib/parts.mjs";
 
 const ask = (text, message) => ext(wa(message), text);
-const step = (n, frame, title, text) => `<li><img src="/assets/img/step-${frame}.webp" alt="" width="640" height="720" loading="lazy" decoding="async"><div><h2>${title}</h2>${text.map((t) => `<p>${t}</p>`).join("")}</div></li>`;
+const step = (n, frame, title, text) => `<li><img src="/assets/img/act-${frame}.webp" alt="" width="640" height="720" loading="lazy" decoding="async"><div><h2>${title}</h2>${text.map((t) => `<p>${t}</p>`).join("")}</div></li>`;
 export default {
   route: "/first-visit/", file: "first-visit/index.html", crumb: "First visit", sky: "day", theme: "#8d86c4",
   title: "First Hijama (Wet Cupping) Session | What happens, step by step",

@@ -2,7 +2,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {biz, root, hoursLines, ORIGIN, esc, wa, icon} from "./kit.mjs";
+import {biz, root, hoursLines, closedDay, ORIGIN, esc, wa, icon} from "./kit.mjs";
 import {graph} from "./schema.mjs";
 
 export const INLINE = 'document.documentElement.classList.add("js")';
@@ -59,7 +59,7 @@ const footer = (page) => `<footer class="foot" data-sky="day" data-tint="#e3e9ff
 <div class="wrap foot-in">
 <div><p class="foot-name">Sincerity Cupping Clinic</p>
 <address>${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}<br><a href="tel:${biz.telephone}">${biz.phone}</a> · <a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">WhatsApp</a></address>
-<p>${hoursLines}</p></div>
+<p>${hoursLines}<br>Closed only on ${closedDay}</p></div>
 <nav aria-label="Appointments"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
 <nav aria-label="More pages"><ul>${MORE.map(item(page.route)).join("")}</ul></nav>
 </div>

@@ -249,7 +249,7 @@ test("the site checker rejects missing image details and dead links", (t) => {
   assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<a href="/missing/">Missing</a></main>'), /unresolved root-relative href: \/missing\//);
   assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<a href="/contact/#nowhere">Missing</a></main>'), /link goes to a missing part of the page: \/contact\/#nowhere/);
   assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<img src="/missing.png"></main>'), /image missing alt text[\s\S]*image missing intrinsic width[\s\S]*image missing intrinsic height[\s\S]*unresolved root-relative image: \/missing\.png/);
-  assertRefused(t, ({directory}) => fs.rmSync(path.join(directory, "assets/img/film/wide-36.avif")), /about\/index\.html: unresolved picture or script: \/assets\/img\/film\/wide-36\.avif/);
+  assertRefused(t, ({directory}) => fs.rmSync(path.join(directory, "assets/img/reel/wide-36.avif")), /about\/index\.html: unresolved picture or script: \/assets\/img\/reel\/wide-36\.avif/);
 });
 
 test("the site checker rejects a missing page, an extra page and a hidden page", (t) => {

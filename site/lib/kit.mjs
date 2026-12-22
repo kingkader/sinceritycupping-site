@@ -23,6 +23,8 @@ export const hours = groups.map((g) => ({...g, label: g.days.length > 2 ? `${g.d
 export const hoursLines = hours.map((g) => `${g.label} ${g.time}`).join("<br>");
 /** "until 19:00 from Monday to Friday, and until 20:30 on Saturday and Sunday" */
 export const closingTimes = hours.map((g) => `until ${g.closes} ${g.days.length > 2 ? "from" : "on"} ${g.label}`).join(", and ");
+/** "25 December": the one day of the year the clinic is shut (the owner, 22 December 2026). Bank holidays and New Year are normal days. */
+export const closedDay = new Date(`${biz.closedDates[0]}T12:00:00Z`).toLocaleDateString("en-GB", {day: "numeric", month: "long", timeZone: "UTC"});
 const weekdays = hours.find((g) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].every((day) => g.days.includes(day)));
 export const lateWeekdays = weekdays ? `Open until ${weekdays.closes} on weekdays. ` : "";
 

@@ -12,7 +12,7 @@ export default {
 <div class="head-in"><h1>Is hijama safe?</h1>
 <p class="lead">It is not free of risk. Wet cupping opens the skin, so clean equipment matters, and some people should speak to a doctor first.</p></div>
 </section>
-<div class="scene flow-on" data-sky="day" data-clear style="--floor:#92adee">${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light", lazy: false})}</div>
+<div class="scene flow-on" data-sky="day" data-clear style="--floor:var(--kit-end)">${picture({name: "cups-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light", lazy: false})}</div>
 <div class="wrap rows">
 ${row("Speak to a doctor first if", `${list([
     "you are pregnant, or think you may be",

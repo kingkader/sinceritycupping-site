@@ -1,32 +1,38 @@
 {
- "hour-16": {
+ "sky-16": {
   "wide": "#252949",
-  "tall": "#323349",
+  "tall": "#32334a",
+  "top": "#080c26",
   "sky": "#38448f"
  },
- "hour-24": {
-  "wide": "#2a294f",
-  "tall": "#32304c",
+ "sky-24": {
+  "wide": "#2a2a50",
+  "tall": "#32304e",
+  "top": "#0b0f30",
   "sky": "#4f4e9d"
  },
- "hour-34": {
-  "wide": "#3f3058",
-  "tall": "#3b2e54",
+ "sky-34": {
+  "wide": "#3e305a",
+  "tall": "#3a2e57",
+  "top": "#191e4f",
   "sky": "#906b9e"
  },
- "hour-36": {
-  "wide": "#4b375f",
-  "tall": "#45345c",
+ "sky-36": {
+  "wide": "#4a3761",
+  "tall": "#443460",
+  "top": "#212861",
   "sky": "#ad7b99"
  },
- "hour-46": {
-  "wide": "#8b7590",
-  "tall": "#85718f",
+ "sky-46": {
+  "wide": "#8a7490",
+  "tall": "#826f90",
+  "top": "#5c70c1",
   "sky": "#eac0a1"
  },
- "hour-54": {
-  "wide": "#9bb2ea",
-  "tall": "#96afea",
+ "sky-54": {
+  "wide": "#99b1ea",
+  "tall": "#93ace9",
+  "top": "#6f97e6",
   "sky": "#e4e7ec"
  }
 }

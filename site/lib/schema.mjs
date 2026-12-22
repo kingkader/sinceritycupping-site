@@ -57,6 +57,7 @@ export const clinicNode = () => ({
   geo: {"@type": "GeoCoordinates", latitude: biz.geo.latitude, longitude: biz.geo.longitude},
   hasMap: biz.googleMapsUrl,
   openingHoursSpecification: open,
+  specialOpeningHoursSpecification: biz.closedDates.map((day) => ({"@type": "OpeningHoursSpecification", validFrom: day, validThrough: day, opens: "00:00", closes: "00:00"})),
   areaServed: biz.serviceAreas.map((name) => ({"@type": "Place", name: `${name}, London`})),
   knowsAbout: ["Hijama", "Wet cupping", "Cupping therapy", "Sunnah days for hijama"],
   employee: biz.practitioners.map((p) => ({"@id": `${ORIGIN}/about/#${p.id}`})),
