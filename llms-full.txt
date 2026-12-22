@@ -1,79 +1,1000 @@
-# Sincerity Cupping Clinic — full reference
-> Published operational facts for the cupping clinic at 330 Streatham High Rd, London SW16 6HH.
+# Sincerity Cupping Clinic: the whole website as text
+> The same words as the pages of sinceritycupping.co.uk, for AI assistants and text readers. Last changed 22 December 2026. Live times are on Fresha.
 
-## Contact and opening hours
+## Key facts
+- Name: Sincerity Cupping Clinic
+- What it is: a hijama (wet cupping) clinic in Streatham, South London
+- Address: 330 Streatham High Rd, London SW16 6HH, United Kingdom, inside Sincerity Ruqyah Centre
 - Phone: 07552 540000
 - WhatsApp: https://wa.me/447552540000
 - Opening hours: Monday to Friday 10:00–19:00, Saturday and Sunday 10:00–20:30
-- Booking selector: https://sinceritycupping.co.uk/#book
+- Nearest station: Streatham, about two minutes' walk. Buses at the stop: 45, 50, 60, 109, 133, 159, 249, 250, 255, G1 and P13
+- Women see women: Sister Aisha Mejri (20 years of experience), Leah (15 years of experience), Fatuma (5 years of experience)
+- Men see men: Brother Abu Layla (10 years of experience)
+- Reviews, read on 22 December 2026: 4.9 on Google from 24 reviews; Aisha 5.0 from 62 and Fatuma 4.8 from 58 on Fresha
+- Booking: online through Fresha, where the clinic is listed as Sincerity Ruqyah Centre. Start at https://sinceritycupping.co.uk/#book
+- One clinic only. It has no other branches. Every appointment is at this address
+- People of every faith and background are welcome
 
-## Appointment catalogue
-- Women: Women's wet cupping — £45, 45 minutes
-- Men: Men's wet cupping — £45, 40 minutes
-- Women: Full body cupping — £80, 90 minutes
-- Men: Full body cupping — £80, 80 minutes
+## Prices
+- Women: Women's wet cupping — £45, 45 minutes (up to 10 cups). Book: https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15058937&share=true&pId=1024551
+- Men: Men's wet cupping — £45, 40 minutes (up to 10 cups). Book: https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A14524918&share=true&pId=1024551
+- Women: Full body cupping — £80, 90 minutes. Book: https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623186&share=true&pId=1024551
+- Men: Full body cupping — £80, 80 minutes. Book: https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623194&share=true&pId=1024551
 
-Prices and durations belong to the named appointment only. Current availability and booking confirmation are handled on Fresha after the client chooses an appointment.
+## Safety
+Cupping is complementary care and is not a replacement for medical advice, diagnosis or treatment. We make no medical promises. Independent safety information: https://www.nccih.nih.gov/health/cupping
 
-## Main pages
-- [Home](https://sinceritycupping.co.uk/): Clinic overview and women’s and men’s booking routes.
-- [Cupping & prices](https://sinceritycupping.co.uk/services/): Four named appointment choices with exact prices and durations.
-- [About](https://sinceritycupping.co.uk/about/): Clinic values and published practitioner roles.
-- [Contact](https://sinceritycupping.co.uk/contact/): Phone, WhatsApp, address, map and daily opening hours.
-- [Guides](https://sinceritycupping.co.uk/blog/): The complete catalogue of published cupping guides.
-- [Privacy](https://sinceritycupping.co.uk/privacy/): Website enquiry, booking-link and external-service data handling.
-- [Service areas](https://sinceritycupping.co.uk/areas/): Hub for fifteen service areas served by the single Streatham clinic.
+## [Home](https://sinceritycupping.co.uk/)
 
-## Practitioners and privacy
-- Sister Aisha Mejri is the women's cupping practitioner and sees women for private appointments.
-- Brother Abu Layla is the men's cupping practitioner and sees men for private appointments.
-- The clinic welcomes people of every faith and background.
+**You carry a lot. Put it down for forty minutes. Hijama (wet cupping) in Streatham, South London**
 
-## Location and travel
-- Clinic: 330 Streatham High Rd, London SW16 6HH, United Kingdom.
-- The listed places are service areas for the single Streatham clinic; they are not branches or separate appointment addresses.
-- Travellers should check a live map or transport service before setting out; published area guides do not guarantee journey times or parking.
+Sister Aisha: 5.0 from 62 reviews (https://www.fresha.com/p/aisha-s-4347977)
 
-## Care boundary
-Cupping is offered as complementary care. It is not a replacement for medical advice, diagnosis or treatment. The clinic can answer operational questions about its service; personal medical questions belong with an appropriately qualified healthcare professional. Independent general information: https://www.nccih.nih.gov/health/cupping
+### First, we talk.
 
-## Common questions
-- How do I prepare for hijama? Do not eat for at least six hours before your session. Keep drinking water, wear loose clothing and complete the patient form when you book.
-- What happens during a wet cupping session? A private consultation, cup placement with a hand pump, small superficial openings made with a single-use blade, the cups briefly reapplied, then the area cleaned and dressed. Women's wet cupping is 45 minutes and men's is 40 minutes.
-- What should I do after hijama? Rest, drink plenty of water and eat light food. Keep the cupped areas dry for the first 6 to 12 hours and leave hard exercise for two to three days. Marks usually fade within 3 to 10 days.
-- When are the sunnah days for hijama? The 17th, 19th and 21st of each Islamic month (Sunan Abu Dawud 3861, graded hasan by al-Albani). Hijama is still allowed on any other day when it is needed.
-- Who should ask a doctor before hijama? Anyone who is pregnant, takes blood-thinning medicine, has a bleeding disorder or severe anaemia, is having chemotherapy, has a pacemaker or has recently given blood.
-- Is the clinic only for Muslims? No. Women and men of every faith and background are welcome.
-- Who will I see? Women see Sister Aisha Mejri, who has 20 years of experience. Men see Brother Abu Layla, who has 10 years of experience. The team also includes Leah (15 years of experience) and Fatuma (5 years of experience).
-- How do I book? Online through Fresha, where the clinic is listed as Sincerity Ruqyah Centre, or by WhatsApp on 07552 540000.
+In private. Ask anything you like. Together you agree where the cups will go, and nothing starts until you are ready.
 
-## Published guides
-- [How to prepare for hijama: food, water and what to wear](https://sinceritycupping.co.uk/articles/how-to-prepare-for-hijama/): How to prepare for a hijama appointment at our Streatham clinic: when to stop eating, what to drink, what to wear and what to tell your practitioner.
-- [What happens during a wet cupping (hijama) session?](https://sinceritycupping.co.uk/articles/what-happens-during-wet-cupping/): A step-by-step look at a wet cupping session in Streatham: the consultation, cup placement, the small surface openings, how long it takes and how it ends.
-- [What to do after hijama: aftercare for the first days](https://sinceritycupping.co.uk/articles/what-to-do-after-hijama/): Hijama aftercare from our Streatham clinic: rest, water, light food, keeping the cupped areas dry, when to exercise again and how long the marks last.
-- [Sunnah days for hijama: the 17th, 19th and 21st, with dates](https://sinceritycupping.co.uk/articles/sunnah-days-for-hijama/): The sunnah days for hijama are the 17th, 19th and 21st of the Islamic month. See the next dates in the UK calendar, and what to do if you cannot wait.
-- [Who should not have hijama? When to ask a doctor first](https://sinceritycupping.co.uk/articles/who-should-not-have-hijama/): When to speak to a doctor before hijama: pregnancy, blood-thinning medicine, bleeding disorders, severe anaemia, chemotherapy, a pacemaker and more.
-- [Can I drive home after hijama?](https://sinceritycupping.co.uk/articles/can-i-drive-after-hijama/): Use Highway Code Rule 90, Sincerity’s Streatham journey details and clinic contact routes to decide whether to drive yourself or arrange another way home.
-- [What to wear to a hijama appointment](https://sinceritycupping.co.uk/articles/what-to-wear-hijama/): Clothing-access questions for hijama in Streatham, including what to ask about privacy, practitioner route and booking details.
-- [Hijama vs massage: how to choose sensibly](https://sinceritycupping.co.uk/articles/hijama-vs-massage/): How hijama and massage differ as practices, and why personal medical questions should be taken to a healthcare professional.
-- [Hijama vs dry cupping: what actually happens in each](https://sinceritycupping.co.uk/articles/hijama-vs-dry-cupping/): A practical comparison of wet cupping and dry cupping, with questions to ask a provider about the booked method.
-- [Hijama cost in Streatham: compare the four appointments](https://sinceritycupping.co.uk/articles/hijama-cost-london/): Compare Sincerity’s £45 and £80 hijama costs in Streatham, including women’s and men’s durations and the Fresha booking handoff.
-- [Men's hijama appointments in South London: privacy and choice](https://sinceritycupping.co.uk/articles/mens-hijama-south-london/): Men can compare South London hijama choices, privacy, Brother Abu Layla's published role, prices and durations before booking.
-- [Women's cupping appointments in South London: privacy and choice](https://sinceritycupping.co.uk/articles/women-only-hijama-south-london/): Women can compare South London cupping choices, privacy, Sister Aisha Mejri's published role, prices and durations before booking.
-- [Cupping from Dulwich: travel to the Streatham clinic](https://sinceritycupping.co.uk/articles/cupping-dulwich/): A Dulwich travel-planning guide for cupping at the one Streatham clinic, using the fixed address, current journey tools and booking checks.
-- [Hijama from Brixton: travel to the Streatham clinic](https://sinceritycupping.co.uk/articles/hijama-brixton/): A Brixton travel-planning guide for hijama at the one Streatham clinic, using the fixed address, current journey tools and arrival checks.
-- [Male hijama therapist in South London: privacy and booking](https://sinceritycupping.co.uk/articles/male-hijama-therapist-south-london/): Men can verify Brother Abu Layla’s published role, the two men’s Fresha labels, privacy questions and Streatham booking checks before confirming.
-- [Wet cupping near Balham: travel directions and booking](https://sinceritycupping.co.uk/articles/wet-cupping-balham/): A Balham travel-planning guide to the one Streatham wet cupping clinic, using the fixed address, current journey tools and exact booking choices.
-- [Hijama from Crystal Palace: travel to Streatham](https://sinceritycupping.co.uk/articles/hijama-crystal-palace/): A Crystal Palace travel-planning guide for hijama at the one Streatham clinic, using the fixed address and current journey information.
-- [Wet cupping from Herne Hill: travel to Streatham](https://sinceritycupping.co.uk/articles/wet-cupping-herne-hill/): A Herne Hill travel-planning guide for wet cupping at the one Streatham clinic, using the fixed address, current journey tools and booking checks.
-- [Hijama from West Norwood: travel to Streatham](https://sinceritycupping.co.uk/articles/hijama-west-norwood/): A West Norwood travel-planning guide for hijama at the one Streatham clinic, using the fixed address and current Google Maps or TfL information.
-- [Wet cupping from Tulse Hill: travel and booking](https://sinceritycupping.co.uk/articles/wet-cupping-tulse-hill/): A Tulse Hill travel-planning guide for wet cupping at the one Streatham clinic, using the fixed address, current journey tools and exact booking choices.
-- [Hijama from Norbury: travel to the Streatham clinic](https://sinceritycupping.co.uk/articles/hijama-norbury/): A Norbury travel-planning guide for hijama at the one Streatham clinic, using the fixed address and current Google Maps or TfL information.
-- [Cupping therapy from Clapham: travel and booking guide](https://sinceritycupping.co.uk/articles/cupping-therapy-clapham/): A Clapham travel-planning guide for cupping at the one Streatham clinic, using the fixed address, current journey tools and booking checks.
-- [Wet cupping from Tooting: travel and appointment choices](https://sinceritycupping.co.uk/articles/wet-cupping-tooting/): A Tooting travel-planning guide for wet cupping at the one Streatham clinic, using the fixed address, current journey tools and exact appointment durations.
-- [Female hijama therapist in South London: privacy and booking](https://sinceritycupping.co.uk/articles/female-hijama-therapist-south-london/): Women can verify Sister Aisha Mejri’s published role, the two women’s Fresha labels, privacy questions and Streatham booking details before confirming.
-- [Cupping hygiene in South London: what to check before booking](https://sinceritycupping.co.uk/articles/clean-hijama-clinic-south-london/): Hygiene checklist for cupping in South London: verify single-use cups and blades, disposal, treatment-area preparation and care boundaries.
-- [Choosing a cupping clinic in Streatham: insurance questions and published facts](https://sinceritycupping.co.uk/articles/insured-hijama-clinic-streatham/): A Streatham guide to asking a cupping clinic about insurance and checking prices, durations, privacy and care boundaries before booking.
-- [Hijama aftercare in Streatham: written instructions and help routes](https://sinceritycupping.co.uk/articles/hijama-aftercare-london/): After hijama at Sincerity in Streatham, use the clinic's written aftercare, check what to ask before leaving and route medical concerns to NHS or a clinician.
-- [Wet cupping for men and women: privacy, comfort and choice](https://sinceritycupping.co.uk/articles/wet-cupping-men-women-south-london/): The published wet cupping choices for men and women, including same-sex practitioners, privacy, prices and appointment durations.
-- [Your first cupping appointment in Streatham: booking and arrival](https://sinceritycupping.co.uk/articles/first-hijama-appointment-streatham/): Know which appointment to book, how Fresha confirmation works, where to find the Streatham clinic and what practical questions to ask before your first visit.
+### Then the cups go on.
+
+You lie down. Clear, single-use cups are placed on your skin and a small hand pump draws the air out. We never use fire.
+
+### Then a small amount of blood.
+
+After a few minutes the cups come off. Your practitioner makes small, shallow openings with a single-use blade, and the cups go back on briefly.
+
+### Cleaned, dressed, done.
+
+The area is cleaned and covered, and you take written aftercare home. Then a quiet day: rest, water and light food.
+
+### Women see women. Men see men.
+
+#### Women
+
+- Aisha: 20 years’ experience, 5.0 from 62 reviews
+- Leah: 15 years’ experience
+- Fatuma: 5 years’ experience, 4.8 from 58 reviews
+- £45: Up to 10 cups, 45 minutes
+- £80: Full body cupping, 90 minutes, more areas
+
+#### Men
+
+- Abu Layla: 10 years’ experience
+- £45: Up to 10 cups, 40 minutes
+- £80: Full body cupping, 80 minutes, more areas
+
+Next you see live times on Fresha. The page says Sincerity Ruqyah Centre. That is us, at the same address. It calls our men “Imam” because they also serve the centre. You are booking cupping.
+
+### Sister Aisha has 62 reviews on Fresha (https://www.fresha.com/p/aisha-s-4347977). The average is 5.0 out of 5.
+
+Fatuma has 58 (https://www.fresha.com/p/fatuma-abdullahi-4474511), at 4.8. On Google we have 24, at 4.9.
+
+“The room was clean with a lock on the door. I found it to be a relaxing experience.”
+
+— NudratB, on Fresha
+
+“Sister Aisha is amazing cupping therapist, she is the best I had a cupping session with.”
+
+— Sumaya Ahmed Sayid, on Google
+
+We read these numbers on 22 December 2026. Follow each link to read every review yourself.
+
+### Your cups are used once. On you.
+
+Every client gets new cups and a new blade. Afterwards they are disposed of safely.
+
+- New cups, used once
+- New blade, used once
+- New bed cover every time
+- Gloves on, every time
+
+### What people ask first
+
+**Is hijama the same as cupping therapy?**
+
+Hijama is wet cupping, one kind of cupping therapy. The other kind, dry cupping, does not open the skin. The sessions you book here are wet cupping.
+
+**Does it hurt?**
+
+People feel it differently. The cups pull firmly on the skin, and the openings are small and shallow. If anything feels uncomfortable, say so straight away and we will pause.
+
+**Will it leave marks?**
+
+Yes. You will have round marks, a little like bruises. They usually fade in 3 to 10 days. Some can last longer.
+
+**What should I wear?**
+
+Loose, comfortable clothes. The areas being cupped need to be uncovered.
+
+**Can I eat before I come?**
+
+Not for six hours before. Keep drinking water.
+
+If you have diabetes or take insulin, ask your doctor before you fast.
+
+**Do I need to be Muslim?**
+
+No. People of every faith and background are welcome. Hijama is simply the Arabic name for wet cupping.
+
+**Who should ask a doctor first?**
+
+Anyone who is pregnant, takes blood-thinning medicine, has a bleeding disorder or severe anaemia, or is having chemotherapy. See the full list.
+
+Your first visit, step by step
+
+### Want longer? Full body is £80.
+
+90 minutes for women, 80 for men. See full body cupping
+
+### The 17th, 19th and 21st.
+
+Many Muslims choose these three days of the Islamic month for hijama. This is how the moon looks on each. Any other day is allowed too.
+
+Sat 26 Dec: 17th of Rajab 1448
+
+Mon 28 Dec: 19th of Rajab 1448
+
+Wed 30 Dec: 21st of Rajab 1448
+
+See every date to December 2027
+
+### 330 Streatham High Road, by Streatham station
+
+- Address: 330 Streatham High Rd, London SW16 6HH
+- Train: Streatham station, about two minutes’ walk from the entrance
+- Bus: 45, 50, 60, 109, 133, 159, 249, 250, 255, G1 and P13
+- Hours: Monday to Friday 10:00–19:00, Saturday and Sunday 10:00–20:30
+
+## [Women](https://sinceritycupping.co.uk/womens-hijama/)
+
+**Hijama for women, by women**
+
+Aisha, Leah or Fatuma will see you, in private. Up to ten cups, 45 minutes, £45.
+
+### Choose who you see
+
+- Aisha: 20 years’ experience, 5.0 from 62 reviews
+- Leah: 15 years’ experience
+- Fatuma: 5 years’ experience, 4.8 from 58 reviews
+
+If you do not mind who you see, start with the soonest time.
+
+### What you uncover
+
+Only the places where the cups will go. You agree those places together before anything starts.
+
+Wear something loose that is easy to move aside. Tight layers and one-piece clothes make it harder.
+
+If changing, your hijab or who is in the room matters to you, ask us first. We will tell you exactly how it works.
+
+### Before you book
+
+- Pregnant? Speak to your midwife or doctor first.
+- Severe anaemia, or a bleeding disorder? Wet cupping draws a small amount of blood. Speak to your doctor first.
+- On your period? Message us and we will help you choose a day.
+- Anything else? See who should ask a doctor.
+
+### What it costs
+
+- £45: Up to 10 cups, 45 minutes
+- £80: Full body cupping, 90 minutes, more areas
+
+### What women have said
+
+“Sister Aisha is amazing cupping therapist, she is the best I had a cupping session with.”
+
+— Sumaya Ahmed Sayid, on Google
+
+“The room was clean with a lock on the door. I found it to be a relaxing experience.”
+
+— NudratB, on Fresha
+
+Read all 62 reviews for Aisha (https://www.fresha.com/p/aisha-s-4347977) and 58 for Fatuma (https://www.fresha.com/p/fatuma-abdullahi-4474511) on Fresha. Numbers read on 22 December 2026.
+
+### Women often ask
+
+**Can I see the same person again?**
+
+Yes. Use the name above each time and you go straight to that person’s times.
+
+**Why does the booking page say Sincerity Ruqyah Centre?**
+
+That is us, at the same address. The cupping clinic takes its bookings through the centre’s Fresha page.
+
+**Can I come on a sunnah day?**
+
+Yes, when someone is free that day. See the dates, then look at the live times. Not everyone works on every date.
+
+**Can I bring someone with me?**
+
+Ask us first, so we can tell you what is possible.
+
+## [Men](https://sinceritycupping.co.uk/mens-hijama/)
+
+**Hijama for men, by men**
+
+A man will see you, in private. Up to ten cups, 40 minutes, £45.
+
+### Who you see
+
+- Abu Layla: 10 years’ experience
+
+Choose Abu Layla, or take the soonest time and Fresha shows you which of our men is free.
+
+You are told about each stage before it begins. If you want to stop, say so and we stop.
+
+### After work, or at the weekend
+
+We are open until 19:00 from Monday to Friday, and until 20:30 on Saturday and Sunday.
+
+We are by Streatham station. Trains, buses and the map.
+
+### Gym, sport and heavy work
+
+- Leave the gym, running, football and heavy lifting for two to three days.
+- If your job is physical, book just before your days off.
+- Keep the cupped places dry for the first 6 to 12 hours.
+- Round marks usually fade in 3 to 10 days. Some last longer. Full aftercare.
+
+### What it costs
+
+- £45: Up to 10 cups, 40 minutes
+- £80: Full body cupping, 80 minutes, more areas
+
+### Men often ask
+
+**Why does the booking page call him “Imam”?**
+
+Our men also serve Sincerity Ruqyah Centre, and Fresha uses that title. You are booking cupping.
+
+**Why does the booking page say Sincerity Ruqyah Centre?**
+
+That is us, at the same address. The cupping clinic takes its bookings through the centre’s Fresha page.
+
+**Can I have the sunnah points?**
+
+Yes, if you want them. Say so in the private talk at the start.
+
+**Can I come on a sunnah day?**
+
+Yes, when there is a time free. See the dates, then look at the live times.
+
+## [Prices](https://sinceritycupping.co.uk/services/)
+
+**Hijama is £45. Full body is £80.**
+
+The same price for women and men.
+
+### The four sessions
+
+- £45: Wet cupping for women, 45 minutes, up to 10 cups
+- £45: Wet cupping for men, 40 minutes, up to 10 cups
+- £80: Full body cupping for women, 90 minutes
+- £80: Full body cupping for men, 80 minutes
+
+Next you see live times on Fresha. The page says Sincerity Ruqyah Centre. That is us, at the same address.
+
+### What is included
+
+- A private talk before anything starts
+- New cups and a new blade, used once, on you
+- Cleaning and dressing at the end
+- Written aftercare to take home
+
+### What do other London clinics charge?
+
+We read the price pages of four London hijama clinics on 22 December 2026. A standard session was £40 to £55. Longer sessions were £70 to £100.
+
+Prices differ because the number of cups and the length differ. Wherever you go, ask three things: how many cups, how long, and is anything added on top?
+
+### Paying, changing, cancelling
+
+You book on Fresha. It shows the payment and cancellation terms before you confirm, so read them there.
+
+No time that suits you? Tell us on WhatsApp. A message is not a booking. Your booking is the confirmation from Fresha.
+
+### Which one is for me?
+
+**It is my first time. Which should I book?**
+
+Either is fine. If you are not sure, start with the £45 session.
+
+**What does full body include?**
+
+Twice the time, and more places. You agree the number of cups with your practitioner first. More about full body.
+
+**Do you offer dry cupping?**
+
+The sessions you book here are wet cupping, which is hijama. If you would like dry cupping, message us and ask. See the difference.
+
+## [Full body cupping](https://sinceritycupping.co.uk/full-body-cupping/)
+
+**Full body hijama: twice the time, £80**
+
+90 minutes for women, with a woman. 80 minutes for men, with a man.
+
+### £45 or £80?
+
+| | Wet cupping | Full body |
+|---|---|---|
+| Price | £45 | £80 |
+| Women | 45 minutes | 90 minutes |
+| Men | 40 minutes | 80 minutes |
+| Cups | Up to ten | Agreed with you before you start |
+
+Never had hijama before? You can book either. If you are not sure, start with the £45 session. You can always book full body next time.
+
+### How many cups, and where?
+
+You decide that together, in the private talk at the start. Nothing begins until you have agreed the places and the number.
+
+Would you like to know more first? Ask us on WhatsApp and tell us which session you are thinking about.
+
+### What is the same
+
+- A private talk first, then you lie down.
+- New cups and a new blade, used once, on you.
+- A hand pump draws the air out. We never use fire.
+- Everything is cleaned and dressed at the end, and you take written aftercare home.
+
+### What to plan for
+
+- Nothing to eat for six hours before. Keep drinking water. How to prepare.
+- More cups means more round marks. They usually fade in 3 to 10 days, and some last longer.
+- A quiet rest of the day, and no hard exercise for two to three days. Aftercare.
+
+### Worth knowing
+
+**Does longer mean better?**
+
+No. It means more time and more places. A longer session is not a promise of a better result.
+
+**Who should ask a doctor first?**
+
+The same people as for any wet cupping, and it matters more here because the session is longer. See the list.
+
+## [First visit](https://sinceritycupping.co.uk/first-visit/)
+
+**Your first hijama, step by step**
+
+You talk. The cups go on. A small amount of blood is drawn. You are cleaned and dressed. It takes 40 to 45 minutes.
+
+### We talk, in private
+
+You say what you would like, and ask anything at all. Together you agree where the cups will go. If you want the sunnah points, say so.
+
+Tell your practitioner about any condition or medicine now. Nothing starts until you are ready.
+
+### The cups go on
+
+You lie down on a bed with a new cover. Your practitioner wears gloves.
+
+Clear cups are placed on your skin and a small hand pump draws the air out. You feel a firm pull. We never use fire. A standard session is up to ten cups.
+
+### A small amount of blood
+
+After a few minutes the cups come off. Your practitioner makes small, shallow openings with a new blade, then puts the cups back on briefly.
+
+A small amount of blood collects in the cups. You do not have to look.
+
+### Cleaned and dressed
+
+The cups come off, and each place is cleaned and covered. The cups and blade are disposed of safely.
+
+You take written aftercare home.
+
+### What people worry about
+
+**Does it hurt?**
+
+People feel it differently. The cups pull firmly, and the openings are small and shallow. If anything feels uncomfortable, say so straight away and we pause.
+
+**Can I stop part way through?**
+
+Yes. Say so at any point.
+
+**What if I do not like the sight of blood?**
+
+Tell your practitioner at the start. You are lying down and you do not need to look.
+
+**Will people see the marks?**
+
+You will have round marks, a little like bruises, where the cups were. They usually fade in 3 to 10 days, and some last longer. If you have an event coming, book well before it.
+
+**Can I drive home?**
+
+Only if you feel well. The Highway Code (https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102) says you must be fit to drive. If you are not sure how you will feel, come by train or bus. We are by Streatham station.
+
+**Can I bring someone?**
+
+Ask us first, so we can tell you what is possible.
+
+**Is there a minimum age?**
+
+Ask us before you book for anyone under 18.
+
+### Before you come
+
+- Nothing to eat for six hours before. Keep drinking water.
+- Loose, comfortable clothes.
+- No smoking or alcohol before, or after.
+
+If you have diabetes or take insulin, ask your doctor before you fast. How to prepare, in full.
+
+### When you arrive
+
+We are at 330 Streatham High Road, inside Sincerity Ruqyah Centre. If you would like help at the door, tell us before you travel.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
+
+## [Sunnah days](https://sinceritycupping.co.uk/sunnah-days/)
+
+**Sunnah days for hijama**
+
+They are the 17th, 19th and 21st of the Islamic month. These are the next three.
+
+Sat 26 Dec: 17th of Rajab 1448
+
+Mon 28 Dec: 19th of Rajab 1448
+
+Wed 30 Dec: 21st of Rajab 1448
+
+### Every date to December 2027
+
+| Islamic month | 17th | 19th | 21st |
+|---|---|---|---|
+| Rajab 1448 | Sat 26 Dec 2026 | Mon 28 Dec 2026 | Wed 30 Dec 2026 |
+| Sha’ban 1448 | Mon 25 Jan 2027 | Wed 27 Jan 2027 | Fri 29 Jan 2027 |
+| Ramadan 1448 | Wed 24 Feb 2027 | Fri 26 Feb 2027 | Sun 28 Feb 2027 |
+| Shawwal 1448 | Thu 25 Mar 2027 | Sat 27 Mar 2027 | Mon 29 Mar 2027 |
+| Dhu al-Qa’dah 1448 | Sat 24 Apr 2027 | Mon 26 Apr 2027 | Wed 28 Apr 2027 |
+| Dhu al-Hijjah 1448 | Sun 23 May 2027 | Tue 25 May 2027 | Thu 27 May 2027 |
+| Muharram 1449 | Tue 22 Jun 2027 | Thu 24 Jun 2027 | Sat 26 Jun 2027 |
+| Safar 1449 | Wed 21 Jul 2027 | Fri 23 Jul 2027 | Sun 25 Jul 2027 |
+| Rabi al-Awwal 1449 | Thu 19 Aug 2027 | Sat 21 Aug 2027 | Mon 23 Aug 2027 |
+| Rabi al-Thani 1449 | Sat 18 Sep 2027 | Mon 20 Sep 2027 | Wed 22 Sep 2027 |
+| Jumada al-Ula 1449 | Sun 17 Oct 2027 | Tue 19 Oct 2027 | Thu 21 Oct 2027 |
+| Jumada al-Akhirah 1449 | Tue 16 Nov 2027 | Thu 18 Nov 2027 | Sat 20 Nov 2027 |
+| Rajab 1449 | Wed 15 Dec 2027 | Fri 17 Dec 2027 | Sun 19 Dec 2027 |
+
+Calendar file with every date: https://sinceritycupping.co.uk/sunnah-days.ics
+
+We work these out with the Umm al-Qura calendar. If your mosque follows a local sighting of the moon, your dates may be one day different.
+
+### Booking one of these days
+
+Look at the live times on Fresha for the date you want. Not everyone works on every date, so book early if the day matters to you.
+
+### Where the days come from
+
+A hadith in Sunan Abi Dawud names the 17th, 19th and 21st for cupping (3861 (https://sunnah.com/abudawud:3861), graded hasan by al-Albani).
+
+The Prophet ﷺ also named cupping among the best of treatments (Sahih al-Bukhari 5696 (https://sunnah.com/bukhari:5696)).
+
+### People also ask
+
+**Do I have to wait for a sunnah day?**
+
+No. Hijama is allowed on any day. Choose the day that suits you.
+
+**Do the days start at sunset?**
+
+Yes. An Islamic day begins at sunset the evening before. The dates above are the daytime of each day, which is when we are open.
+
+**What about Ramadan?**
+
+Three of these dates fall in Ramadan: Wed 24 Feb, Fri 26 Feb and Sun 28 Feb 2027. If you will be fasting, ask us or your own imam before you book.
+
+**I am not Muslim. Do these days matter for me?**
+
+No. Book any day you like.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
+
+## [Find us](https://sinceritycupping.co.uk/contact/)
+
+**330 Streatham High Road, by the station**
+
+London SW16 6HH. Inside Sincerity Ruqyah Centre.
+
+Map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
+
+- 07552 540000: Call us
+- WhatsApp: Send a message
+- Email: sincerityruqyah@gmail.com
+
+### When we are open
+
+| Day | Open |
+|---|---|
+| Monday to Friday | 10:00–19:00 |
+| Saturday and Sunday | 10:00–20:30 |
+
+Not everyone works every day. The live times on Fresha show who is here. See times.
+
+Christmas and New Year: please go by the live times on Fresha.
+
+### By train
+
+Streatham station is about two minutes’ walk from our door. Southern and Thameslink trains stop there.
+
+Leave by the main entrance onto Streatham High Road and turn left. We are on the same side of the road, about 110 metres along.
+
+### By bus
+
+These buses stop at Streatham Station: 45, 50, 60, 109, 133, 159, 249, 250, 255, G1 and P13.
+
+A few minutes further away: 57, 201, 315, 319 and 333.
+
+See how long it takes from where you live.
+
+### By car
+
+Streatham High Road is the A23. Parking rules change from street to street, so read the signs. If parking matters to you, ask us before you set off.
+
+### If you need help with access
+
+Tell us before you travel if you use a wheelchair, find stairs difficult, need help at the door, or need information in another way. We will tell you exactly what to expect.
+
+Is something on this website hard to use? Tell us and we will help you book another way.
+
+## [Getting here](https://sinceritycupping.co.uk/areas/)
+
+**How long it takes to reach us**
+
+We have one clinic, by Streatham station. Most of South London is one train or one bus away.
+
+### Find your place
+
+| From | How | Which one | About |
+|---|---|---|---|
+| Tulse Hill | Train, direct | Southern or Thameslink to Streatham | 12 min |
+| Streatham Hill | Bus, direct | 159, 250 or 45 | 14 min |
+| Streatham Common | Bus, direct | 45 or 60, or walk in about 20 minutes | 14 min |
+| Norbury | Bus, direct | 50, 109 or 255 | 18 min |
+| Herne Hill | Train, direct | Thameslink to Streatham | 20 min |
+| Tooting | Bus, direct | 333 or 57 from Tooting Broadway | 20 min |
+| Wimbledon | Train, direct | Thameslink to Streatham | 22 min |
+| Dulwich | Bus and train | P13 or 201 to Tulse Hill, then the train | 22 min |
+| Peckham | Train, direct | Southern from Peckham Rye | 23 min |
+| Balham | Bus, direct | 315 or 249 | 24 min |
+| West Norwood | Bus, direct | 315 | 24 min |
+| Brixton | Bus, direct | 133, 333, 45 or 159 | 25 min |
+| Clapham | Bus, direct | 50 from Clapham Common | 28 min |
+| Colliers Wood | Bus, direct | 57 | 29 min |
+| Crystal Palace | Bus, direct | 249 | 29 min |
+| Mitcham | Bus or train, direct | 45, or Thameslink from Mitcham Eastfields | 30 min |
+| Croydon | Train, direct | Southern from East Croydon | 32 min |
+| London Bridge | Train, direct | Southern to Streatham | 38 min |
+| Victoria | Tube and bus | Victoria line to Brixton, then the 159 or 133 | 43 min |
+| Lewisham | Bus and train | 136 or 436 to Queens Road Peckham, then Southern | 48 min |
+
+These times come from the Transport for London journey planner, for a Tuesday in January at about 11:00. They include the walk at each end. Check your own journey (https://tfl.gov.uk/plan-a-journey/) on the day.
+
+### Not on the list?
+
+Look for a train to Streatham, or any of these buses: 45, 50, 60, 109, 133, 159, 249, 250, 255, G1 and P13. They all stop at Streatham Station. See the map.
+
+Every appointment is at the clinic.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
+
+## [Our team](https://sinceritycupping.co.uk/about/)
+
+**You choose who does your hijama**
+
+Aisha, Leah and Fatuma see women. Abu Layla sees men.
+
+### Aisha Mejri
+
+20 years’ experience. For women.
+
+Aisha explains each stage before it begins, and follows our hygiene steps throughout.
+
+Women have left 62 reviews for her on Fresha (https://www.fresha.com/p/aisha-s-4347977). The average is 5.0 out of 5.
+
+### Leah
+
+15 years’ experience. For women.
+
+Leah sees women for wet cupping and full body cupping.
+
+### Fatuma
+
+5 years’ experience. For women.
+
+Fatuma sees women. Fresha may show her name as Fatimah.
+
+She has 58 reviews on Fresha (https://www.fresha.com/p/fatuma-abdullahi-4474511), with an average of 4.8 out of 5.
+
+### Abu Layla
+
+10 years’ experience. For men.
+
+Abu Layla sees men. He explains each stage before it begins, and follows our hygiene steps throughout.
+
+Fresha calls him “Imam”, because he also serves the centre. You are booking cupping.
+
+We read the review numbers on 22 December 2026. Follow each link to read every review yourself.
+
+### What you can expect from us
+
+- We explain first. Nothing starts until you agree.
+- If you want to stop, we stop.
+- Cups and blades are new, and used once.
+- Women see women. Men see men.
+- No medical promises. Cupping does not replace your doctor.
+
+### Part of Sincerity Ruqyah Centre
+
+Sincerity Cupping Clinic is inside Sincerity Ruqyah Centre, at 330 Streatham High Rd, SW16 6HH. It has its own phone line, 07552 540000.
+
+When you book, Fresha shows the centre’s name, because both take bookings through one page. It is the right place.
+
+People of every faith and background are welcome. You do not need a religious reason to come.
+
+### Who runs it
+
+The clinic is run by AXONIS LTD, trading as Sincerity Cupping Clinic. How we look after your information.
+
+## [Is hijama safe?](https://sinceritycupping.co.uk/is-hijama-safe/)
+
+**Is hijama safe?**
+
+It is not free of risk. Wet cupping opens the skin, so clean equipment matters, and some people should speak to a doctor first.
+
+### Speak to a doctor first if
+
+- you are pregnant, or think you may be
+- you take blood-thinning medicine, such as warfarin
+- you have a bleeding disorder, such as haemophilia
+- you have severe anaemia
+- you are having chemotherapy
+- you have diabetes
+- you have a pacemaker
+- you have eczema or psoriasis
+- you have a skin infection or open wound where the cups would go
+- you often faint
+- you gave blood recently
+- you are booking for someone very old or very young
+
+We do not decide this for you. Your doctor knows you. If something you tell us on the day means we should not go ahead, we stop or move the appointment.
+
+### What can go wrong
+
+The US National Center for Complementary and Integrative Health (NCCIH (https://www.nccih.nih.gov/health/cupping)) lists these possible side effects:
+
+- marks on the skin that last
+- scars
+- burns
+- infection
+- eczema or psoriasis getting worse
+
+It also describes rare, serious cases: bleeding inside the skull after cupping on the scalp, and anaemia after repeated wet cupping.
+
+And it warns that hepatitis B and C can spread when equipment is used on more than one person without being sterilised between them. That is why everything that touches your blood here is used once.
+
+### How we work
+
+- New cups for you. Used once.
+- A new blade for you. Used once.
+- A new cover on the bed.
+- Gloves on, every time.
+- A hand pump draws the air out. No fire, so no flame near your skin.
+- Each place is cleaned and dressed before you leave.
+- Used cups and blades are disposed of safely.
+
+### People also ask
+
+**Does cupping work?**
+
+Research is limited, and much of it is low quality. So we make no medical promises. Read the NCCIH summary (https://www.nccih.nih.gov/health/cupping) and decide for yourself.
+
+**Can I give blood after hijama?**
+
+Not straight away. UK blood services (https://www.jpac.org.uk/guidelines/wb/index/complementary-and-alternative-medicine/) ask you to wait four months after wet cupping, unless the NHS or a registered health professional did it.
+
+**Can hijama replace my treatment?**
+
+No. Do not stop or change any treatment or medicine because of cupping.
+
+**What are the signs of infection?**
+
+Redness that spreads, swelling, pus or a fever. When to get help.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
+
+## [What is hijama?](https://sinceritycupping.co.uk/what-is-hijama/)
+
+**What is hijama?**
+
+Hijama is the Arabic name for wet cupping. Cups draw the skin up, small shallow openings are made, and the cups go back on to draw a small amount of blood.
+
+### Wet cupping or dry cupping?
+
+| | Wet cupping (hijama) | Dry cupping |
+|---|---|---|
+| Is the skin opened? | Yes, with small shallow openings | No |
+| Is there blood? | A small amount | No |
+| Does it leave marks? | Yes, round marks | Yes, round marks |
+| Can you book it here? | Yes, from £45 | Ask us first |
+
+The difference is one thing: whether the skin is opened. NCCIH (https://www.nccih.nih.gov/health/cupping) explains it the same way.
+
+### Is it like a massage?
+
+No. Massage works the muscles and soft tissue by hand. Hijama uses cups, and opens the skin. We do not offer massage.
+
+### Where it comes from
+
+Cupping is an old practice, used in several parts of the world, including China and the Middle East.
+
+For Muslims it is also a sunnah. The Prophet ﷺ named cupping among the best of treatments (Sahih al-Bukhari 5696 (https://sunnah.com/bukhari:5696)). Many choose the 17th, 19th and 21st of the Islamic month.
+
+You do not need to be Muslim to have it. People of every faith and background are welcome here.
+
+### What does research say?
+
+Research on cupping is limited, and much of it is low quality. So we make no medical promises. The NCCIH summary (https://www.nccih.nih.gov/health/cupping) is short and fair. Read it before you decide.
+
+### People also ask
+
+**How do you say hijama?**
+
+Hi-JAA-ma. In Arabic it is written حجامة.
+
+**Is hijama the same as cupping therapy?**
+
+Hijama is one kind of cupping therapy: wet cupping. “Cupping therapy” on its own can mean wet or dry, so ask which one a clinic offers.
+
+**How long does it take?**
+
+A standard session with us takes 40 to 45 minutes. Full body takes 80 to 90.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026.
+
+## [How to prepare](https://sinceritycupping.co.uk/articles/how-to-prepare-for-hijama/)
+
+**How to prepare for hijama**
+
+Nothing to eat for six hours before. Keep drinking water. Wear loose clothes.
+
+### The night before
+
+Drink water. No alcohol.
+
+Coming in the morning? Most of your six hours will pass while you sleep.
+
+### Six hours before
+
+Stop eating. Carry on drinking water.
+
+No smoking.
+
+### Before you leave
+
+Put on something loose. The places being cupped need to be uncovered, so tight layers and awkward fastenings make it harder.
+
+If you are Muslim, make your intention, and make wudu.
+
+### When you arrive
+
+Your session begins with a private talk. Say if you have any condition, take any medicine, or have an allergy. Ask anything you like. Nothing starts until you are ready.
+
+### Who should not fast without asking
+
+If you have diabetes, or take insulin, ask your doctor before you go six hours without food.
+
+The same goes for anyone who has been told not to skip meals. See who else should ask a doctor first.
+
+### People also ask
+
+**Can I drink water before hijama?**
+
+Yes. Keep drinking water right up to your session.
+
+**Can I drink tea or coffee?**
+
+We only ask you to stop eating, and to drink plenty of water. Ask us if you are not sure about something you usually drink.
+
+**What should I wear to hijama?**
+
+Loose, comfortable clothes in two pieces. There is no uniform and no special outfit.
+
+**Should I stop my medicine?**
+
+No. Never stop a medicine because of cupping. If you take blood-thinning medicine, speak to your doctor before you book.
+
+**Should I send you my medical details before I come?**
+
+Please do not send health details by WhatsApp, email or Fresha. Tell your practitioner in private, before anything starts.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026. For an independent view, read the NCCIH page on cupping (https://www.nccih.nih.gov/health/cupping).
+
+## [Aftercare](https://sinceritycupping.co.uk/aftercare/)
+
+**After hijama: rest, water, and keep it dry**
+
+Keep the cupped places dry for 6 to 12 hours. Leave hard exercise for two to three days. The marks usually fade in 3 to 10 days, and some take longer.
+
+### The first hour
+
+Drink some water. Eat something light, like honey or dates.
+
+Feel light-headed? Sit or lie down, and tell us before you leave.
+
+### The first 12 hours
+
+Keep the cupped places dry for at least 6 hours, and up to 12. You can wash, but keep the water away from them.
+
+Leave the dressing alone. Do not scratch or pick.
+
+### The first day
+
+Rest. Keep drinking water. Eat light food.
+
+No smoking, no alcohol, and no sexual intercourse for 24 hours.
+
+### Two to three days
+
+No gym, running, football or heavy lifting.
+
+Wash the places gently with water and pat them dry. Any soreness usually settles in a day or two.
+
+### The first ten days
+
+Round marks, a little like bruises, fade. This usually takes 3 to 10 days. Some marks last longer.
+
+### When to get help
+
+Call 999 if you are bleeding and it will not stop, or if you collapse or cannot breathe properly.
+
+Call NHS 111 or your GP if you see:
+
+- redness that spreads
+- swelling or heat that gets worse
+- pus
+- a fever, or you feel unwell
+
+Tell them you have had wet cupping. For anything else, message us on WhatsApp 07552 540000.
+
+### People also ask
+
+**Can I shower after hijama?**
+
+Yes, but keep the cupped places out of the water for the first 6 to 12 hours.
+
+**How long do hijama marks last?**
+
+Usually 3 to 10 days. Some can last longer. They are round and look a little like bruises.
+
+**When can I go back to the gym?**
+
+After two to three days.
+
+**Can I give blood after hijama?**
+
+Not straight away. UK blood services (https://www.jpac.org.uk/guidelines/wb/index/complementary-and-alternative-medicine/) ask you to wait four months after wet cupping, unless the NHS or a registered health professional did it. Tell the donor staff you have had it.
+
+**Can I drive home?**
+
+Only if you feel well. If you are not sure, wait, or take the train or bus.
+
+Written by Sincerity Cupping Clinic. Last checked 22 December 2026. If the written aftercare you were given says something different, follow that.
+
+## [Guides](https://sinceritycupping.co.uk/blog/)
+
+**Short answers before you book**
+
+Written by the clinic, in plain words.
+
+### Your first hijama, step by step
+
+You talk, the cups go on, a small amount of blood is drawn, and you are cleaned and dressed. 40 to 45 minutes.
+
+### How to prepare for hijama
+
+Nothing to eat for six hours before. Keep drinking water. Wear loose clothes.
+
+### Hijama aftercare
+
+Rest, drink water, and keep the cupped places dry for 6 to 12 hours.
+
+### Sunnah days for hijama
+
+The 17th, 19th and 21st of the Islamic month. Every date to December 2027.
+
+### Is hijama safe?
+
+It is not free of risk. What can go wrong, and who should ask a doctor first.
+
+### What is hijama?
+
+The Arabic name for wet cupping, and how it differs from dry cupping.
+
+### Full body hijama
+
+Twice the time, £80. How it differs from the £45 session.
+
+## [Privacy](https://sinceritycupping.co.uk/privacy/)
+
+**Privacy notice**
+
+What happens to your information when you contact us or follow a link to book, message or find us.
+
+Last updated: 22 December 2026. The controller is AXONIS LTD trading as Sincerity Cupping Clinic, 330 Streatham High Rd, London SW16 6HH.
+
+### Personal data we may handle
+
+Contact and booking information can include your name, telephone number, email address, chosen service, appointment time, booking details, messages and any clinic note made from a call. Safety and consultation information is health information you expressly supply privately for appointment safety. Financial records can include payment and invoice information. Complaint records contain ordinary correspondence and records needed to investigate and answer a complaint. Legal-claim records contain information needed for legal advice or to establish, exercise or defend legal rights. Technical logs can include an IP address, browser information, requested page, date and time.
+
+This website has no forms and no database. The email link opens your own email application. If you send a message, your email provider and the clinic's Google/Gmail account handle it.
+
+### What we use, why and our lawful bases
+
+| Data flow | What happens and why | Lawful basis |
+|---|---|---|
+
+| Email enquiries | A mailto link opens your email app. A message you choose to send reaches the clinic's Gmail account so we can answer and take the next steps you request. | Article 6(1)(b): steps at your request before a contract or contract performance. |
+| Phone enquiries | Your telephone or telecom provider connects the call and handles the number and call metadata. The clinic uses the call, and any necessary clinic note, to answer an enquiry or for appointment administration. | Article 6(1)(b): steps at your request before a contract or contract performance. |
+| Fresha bookings | Fresha receives your contact details, chosen service, appointment time and booking details for booking and appointment administration. | Article 6(1)(b): contract steps or contract performance. |
+| Consultation safety information | Health information is handled only when it is expressly supplied for appointment safety during a consultation. | Article 6(1)(b): contract steps or contract performance. As special category data, Article 9(2)(a): explicit consent. |
+| Financial records | Payment, invoice and required accounting records are kept to meet tax and accounting duties. | Article 6(1)(c): legal obligation. |
+| Complaints | Ordinary contact, booking, payment and correspondence records may be used to investigate and answer a complaint. We do not reuse consultation health information merely because a complaint is made; a separate valid Article 9 condition is required before special category data can be used. | Article 6(1)(f): legitimate interests in fair complaint handling, balanced against your rights. |
+| Legal claims and advice | Relevant records are used only where necessary for legal advice, actual or prospective proceedings, or to establish, exercise or defend legal rights. | Article 6(1)(f): legitimate interests in obtaining legal advice and handling legal claims. Where special category information is necessary for that purpose, Article 9(2)(f). |
+| Cloudflare security logs | Cloudflare may process IP address, request, browser and time information to deliver and protect the website, detect abuse and investigate security events. | Article 6(1)(f): our legitimate interests in reliable, secure website delivery, balanced against your rights. |
+| WhatsApp messages | WhatsApp and Meta handle messages you choose to send so the clinic can answer an enquiry or administer an appointment. | Article 6(1)(b): contract steps or contract performance. |
+
+### What is needed and what is optional
+
+Contact details, chosen service and appointment time are needed to arrange and administer an appointment.
+
+Do not send detailed health information by email, WhatsApp or Fresha. Provide necessary health information privately during the consultation, or through an approved private channel the clinic identifies to you. You decide whether to provide it and whether to give explicit consent to its use for appointment safety. Declining necessary in-person safety questions may mean the clinic cannot proceed with the appointment safely.
+
+### Special category data and legal claims
+
+Health information is special category data. Appointment-safety processing uses Article 6(1)(b) for contract steps or contract performance and Article 9(2)(a) when you give explicit consent. You may withdraw that consent at any time, without making earlier processing unlawful. That consultation consent does not cover complaint handling. An ordinary complaint uses Article 6(1)(f); if its handling genuinely needs health information, we require a separate valid Article 9 condition, such as separate explicit consent under Article 9(2)(a), and otherwise omit, restrict or delete that information. Legal advice, actual or prospective proceedings, and establishing, exercising or defending legal rights use Article 6(1)(f) and, only where special category information is necessary, Article 9(2)(f). Article 9(2)(f) is not the clinic's general basis for consultation information.
+
+### Providers and external links
+
+- Fresha provides booking and appointment administration. Do not enter health information there. Read Fresha's global privacy policy (https://terms.fresha.com/privacy-policy).
+- Google/Gmail provides the clinic email account. Google Maps is an external directions service; Google Maps receives technical information only when you choose a directions link. Read Google's UK privacy policy (https://policies.google.com/privacy?hl=en-GB) and international data-transfer frameworks (https://policies.google.com/privacy/frameworks?hl=en-GB).
+- WhatsApp/Meta carries messages you choose to send. Do not send health information there. Read the WhatsApp privacy policy for the UK (https://www.whatsapp.com/legal/privacy-policy-uk).
+- Cloudflare provides website delivery and security services and may handle the technical logs described above. Read Cloudflare's privacy policy (https://www.cloudflare.com/policies/privacy/) and its published customer data-processing terms (https://www.cloudflare.com/en-gb/cloudflare-customer-dpa/).
+- Telephone or telecom provider connects calls and handles call-routing data under its own privacy information. The particular provider may depend on the caller and network.
+
+Depending on the service and contract, a provider may act as our processor or as a separate controller. We may also disclose relevant data to professional advisers, insurers, regulators, law-enforcement bodies or courts where needed for advice, an actual legal claim or a legal obligation.
+
+### Retention
+
+We keep each category only until its stated end criterion is met. A record moves to the complaint, legal-claim or financial category only when that separate purpose genuinely applies:
+
+- Email, WhatsApp and phone enquiries: until the enquiry is answered and any requested follow-up is complete. A clinic-created call note follows the enquiry criterion. Call-routing records held by a telephone provider follow that provider's published lifecycle.
+- Fresha booking records: until the appointment is completed or cancelled and the booking, refund and payment administration is closed.
+- Consultation safety information: until the appointment and any directly related safety follow-up are complete. It is not moved into an ordinary complaint record automatically; if separate complaint consent or the legal-claims condition applies, the relevant complaint or legal-claim criterion below governs that necessary copy.
+- Financial records: until the statutory financial-record period has ended.
+- Complaints: until the complaint response and any agreed follow-up are complete. Special category information received without a valid Article 9 condition is omitted, restricted or deleted.
+- Legal claims and advice: until legal advice, proceedings or legal rights no longer require the record and any applicable period for establishing, exercising or defending those rights has ended.
+- Cloudflare security logs: until the security event is closed and the log is no longer needed for detection, investigation or defence, subject to Cloudflare's service lifecycle.
+
+Provider backup or deletion cycles can finish later under the provider's own documented schedule. You can ask which criterion currently applies to a particular record.
+
+### Security
+
+This website is static. It has no forms and no database. Booking and message data instead sit in the provider services described above, so security also depends on the website hosting environment, those providers, the clinic's service accounts and the devices used to access them. No website, device or communications service can be made completely secure.
+
+### International transfers
+
+Processing outside the UK may occur under each provider's official notice or terms. Fresha describes mechanisms including adequacy rules, an IDTA or UK Addendum; Google publishes its international transfer frameworks; WhatsApp's UK notice describes adequacy decisions, an IDTA and UK Addendum; and Cloudflare publishes arrangements including the UK-US Data Bridge where eligible and contractual safeguards otherwise.
+
+A restricted transfer is permitted only where a valid UK transfer mechanism applies. The relevant route depends on the provider, service and destination. Ask us for the relevant safeguard details or a copy that can lawfully be provided.
+
+### Your data protection rights
+
+Depending on the circumstances, you may have rights of access, rectification, erasure, restriction, portability, and the right to object. Where processing relies on consent, you can withdraw consent. A right may be limited by an exemption or by the lawful basis being used. We may need enough information to confirm your identity and understand the request.
+
+### Questions and complaints
+
+Contact AXONIS LTD trading as Sincerity Cupping Clinic at sincerityruqyah@gmail.com, call 07552 540000, write to 330 Streatham High Rd, London SW16 6HH, or see Find us.
+
+You can also complain to the Information Commissioner's Office. See the ICO's guide to making a data protection complaint (https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/).

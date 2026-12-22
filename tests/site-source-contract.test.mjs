@@ -2,104 +2,61 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {everyPage, read, root} from "./helpers.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const remoteFonts = /fonts\.googleapis\.com|fonts\.gstatic\.com/;
-
-function htmlFilesUnder(directory) {
-  if (!fs.existsSync(directory)) return [];
-
-  return fs.readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return htmlFilesUnder(entryPath);
-    return entry.isFile() && entry.name.endsWith(".html") ? [entryPath] : [];
-  });
-}
-
-const productionHtml = [
-  ...fs.readdirSync(root, {withFileTypes: true})
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
-    .map((entry) => path.join(root, entry.name)),
-  ...["about", "areas", "articles", "blog", "contact", "privacy", "services"]
-    .flatMap((directory) => htmlFilesUnder(path.join(root, directory))),
-];
-
-function assetVersion(relativePath) {
-  return crypto
-    .createHash("sha256")
-    .update(fs.readFileSync(path.join(root, relativePath)))
-    .digest("hex")
-    .slice(0, 12);
-}
+const remoteFonts = /fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit|fonts\.bunny/;
+const css = read("assets/css/style.css");
+const scripts = ["assets/js/site.js", "assets/js/film.js"];
+const version = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
 
 test("all production HTML uses content-addressed CSS and JavaScript cache keys", () => {
-  const expected = {
-    "assets/css/style.css": assetVersion("assets/css/style.css"),
-    "assets/js/site.js": assetVersion("assets/js/site.js"),
-  };
-
-  for (const file of productionHtml) {
-    const source = fs.readFileSync(file, "utf8");
-
-    for (const [asset, version] of Object.entries(expected)) {
-      const escapedAsset = asset.replaceAll(".", "\\.");
-      const match = source.match(new RegExp(`${escapedAsset}\\?v=([^\"']+)`));
-      assert.equal(
-        match?.[1],
-        version,
-        `stale ${asset} cache key in ${path.relative(root, file)}`,
-      );
-    }
+  for (const {file, source} of everyPage()) {
+    const expected = ["assets/css/style.css", "assets/js/site.js", ...(file === "index.html" ? ["assets/js/film.js"] : [])];
+    const used = [...source.matchAll(/(?:href|src)="\/(assets\/(?:css|js)\/[^"?]+)(?:\?v=([^"]*))?"/g)].map((match) => [match[1], match[2]]);
+    assert.deepEqual(used, expected.map((asset) => [asset, version(asset)]), `stale or missing cache key in ${file}`);
   }
 });
 
-test("all production HTML uses local font stacks only", () => {
-  assert.ok(productionHtml.length >= 46, "expected every production HTML source");
-
-  for (const file of productionHtml) {
-    assert.doesNotMatch(
-      fs.readFileSync(file, "utf8"),
-      remoteFonts,
-      `remote font request in ${path.relative(root, file)}`,
-    );
+test("all production HTML and styles use our own copies of the fonts, and nothing from another site", () => {
+  assert.equal(everyPage().length, 17);
+  for (const {file, source} of everyPage()) {
+    assert.doesNotMatch(source, remoteFonts, `remote font request in ${file}`);
+    const loaded = [...source.matchAll(/<(?:script|img|source|iframe|video|audio)\b[^>]*\b(?:src|srcset)="([^"]+)"/gi), ...source.matchAll(/<link\b[^>]*\brel="(?:stylesheet|preload|icon|apple-touch-icon)"[^>]*\bhref="([^"]+)"/gi)].map((match) => match[1]);
+    for (const address of loaded) assert.match(address, /^\/(?!\/)/, `${file} loads something from another site: ${address}`);
   }
+  assert.doesNotMatch(css, /@import|url\("?(?:https?:)?\/\//i);
+  for (const [, address] of css.matchAll(/url\("([^"]+)"\)/g)) assert.ok(fs.existsSync(path.join(root, address.slice(1))), `missing ${address}`);
+  for (const script of scripts) assert.doesNotMatch(read(script), /https?:\/\/|\bfetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage/, `${script} talks to another site or stores something`);
 });
 
 test("retired article renderer tombstone contains no remote font dependency", () => {
-  const tombstone = fs.readFileSync(
-    path.join(root, "scripts/generate-articles.mjs"),
-    "utf8",
-  );
-  assert.doesNotMatch(tombstone, remoteFonts);
+  assert.doesNotMatch(read("scripts/generate-articles.mjs"), remoteFonts);
 });
 
-test("reveal motion never fades readable content through low-contrast opacity states", () => {
-  const css = fs.readFileSync(path.join(root, "assets/css/style.css"), "utf8");
-  const revealRules = [...css.matchAll(/\.js\s+\.reveal(?:\.in)?\s*\{([^}]*)\}/g)];
-
-  assert.ok(revealRules.length >= 2, "expected the progressive reveal rules");
-  for (const rule of revealRules) assert.doesNotMatch(rule[1], /\bopacity\s*:/i);
+test("nothing readable is faded out unless the script that brings it back is running", () => {
+  const hidden = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) => /(?:^|;)\s*(?:opacity\s*:\s*0(?![.\d])|visibility\s*:\s*hidden)/.test(body)).flatMap(([, selectors]) => selectors.trim().split(","));
+  assert.ok(hidden.length >= 3);
+  for (const selector of hidden) assert.match(selector.trim(), /^(?:\.run |\.js \.menu$)/, `${selector.trim()} hides words without JavaScript`);
 });
 
 test("brand home links derive their accessible names from their visible text", () => {
-  for (const file of productionHtml) {
-    const source = fs.readFileSync(file, "utf8");
-    assert.doesNotMatch(
-      source,
-      /<a\b[^>]*class="(?:brand|footer-brand-row)"[^>]*\baria-label=/i,
-      `redundant brand-link label in ${path.relative(root, file)}`,
-    );
+  for (const {file, source} of everyPage()) {
+    const brand = source.match(/<a class="brand"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(brand, `${file}: no brand link`);
+    assert.doesNotMatch(brand, /aria-label=/i, `redundant brand-link label in ${file}`);
+    assert.match(brand, /href="\/"[\s\S]*alt=""[\s\S]*Sincerity Cupping/);
   }
-
-  assert.doesNotMatch(
-    fs.readFileSync(path.join(root, "scripts/generate-areas.mjs"), "utf8"),
-    /<a\b[^>]*class="(?:brand|footer-brand-row)"[^>]*\baria-label=/i,
-  );
 });
 
-test("reveal enhancement avoids synchronous layout reads during startup", () => {
-  const script = fs.readFileSync(path.join(root, "assets/js/site.js"), "utf8");
-  assert.doesNotMatch(script, /\b(?:getBoundingClientRect|offsetTop|offsetHeight|clientHeight)\b/);
+test("the script every page runs never forces the browser to measure the page while it opens", () => {
+  assert.doesNotMatch(read("assets/js/site.js"), /\b(?:getBoundingClientRect|offsetTop|offsetHeight|clientHeight|scrollHeight|getComputedStyle)\b/);
+});
+
+test("each page keeps one inline script, and it only tells the styles that JavaScript works", () => {
+  for (const {file, source} of everyPage()) {
+    const inline = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+    assert.deepEqual(inline, ['document.documentElement.classList.add("js")'], file);
+    assert.doesNotMatch(source, /\son[a-z]+="|href="javascript:/i, `${file}: inline handler`);
+  }
 });

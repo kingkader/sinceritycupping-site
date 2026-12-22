@@ -1,0 +1,153 @@
+{
+  "source": "Transport for London journey planner",
+  "planned": "Tuesday 12 January 2027, leaving about 11:00, door to door with walking included",
+  "checked": "2026-12-22",
+  "station": "Streatham",
+  "stationWalk": {
+    "metres": 110,
+    "minutes": 2,
+    "source": "OpenStreetMap: 109 metres from the main station entrance (node 7185389559) to 330 Streatham High Road"
+  },
+  "buses": [
+    "45",
+    "50",
+    "60",
+    "109",
+    "133",
+    "159",
+    "249",
+    "250",
+    "255",
+    "G1",
+    "P13"
+  ],
+  "busesNearby": [
+    "57",
+    "201",
+    "315",
+    "319",
+    "333"
+  ],
+  "places": [
+    {
+      "from": "Tulse Hill",
+      "how": "Train, direct",
+      "which": "Southern or Thameslink to Streatham",
+      "minutes": 12
+    },
+    {
+      "from": "Streatham Hill",
+      "how": "Bus, direct",
+      "which": "159, 250 or 45",
+      "minutes": 14
+    },
+    {
+      "from": "Streatham Common",
+      "how": "Bus, direct",
+      "which": "45 or 60, or walk in about 20 minutes",
+      "minutes": 14
+    },
+    {
+      "from": "Norbury",
+      "how": "Bus, direct",
+      "which": "50, 109 or 255",
+      "minutes": 18
+    },
+    {
+      "from": "Herne Hill",
+      "how": "Train, direct",
+      "which": "Thameslink to Streatham",
+      "minutes": 20
+    },
+    {
+      "from": "Tooting",
+      "how": "Bus, direct",
+      "which": "333 or 57 from Tooting Broadway",
+      "minutes": 20
+    },
+    {
+      "from": "Wimbledon",
+      "how": "Train, direct",
+      "which": "Thameslink to Streatham",
+      "minutes": 22
+    },
+    {
+      "from": "Dulwich",
+      "how": "Bus and train",
+      "which": "P13 or 201 to Tulse Hill, then the train",
+      "minutes": 22
+    },
+    {
+      "from": "Peckham",
+      "how": "Train, direct",
+      "which": "Southern from Peckham Rye",
+      "minutes": 23
+    },
+    {
+      "from": "Balham",
+      "how": "Bus, direct",
+      "which": "315 or 249",
+      "minutes": 24
+    },
+    {
+      "from": "West Norwood",
+      "how": "Bus, direct",
+      "which": "315",
+      "minutes": 24
+    },
+    {
+      "from": "Brixton",
+      "how": "Bus, direct",
+      "which": "133, 333, 45 or 159",
+      "minutes": 25
+    },
+    {
+      "from": "Clapham",
+      "how": "Bus, direct",
+      "which": "50 from Clapham Common",
+      "minutes": 28
+    },
+    {
+      "from": "Colliers Wood",
+      "how": "Bus, direct",
+      "which": "57",
+      "minutes": 29
+    },
+    {
+      "from": "Crystal Palace",
+      "how": "Bus, direct",
+      "which": "249",
+      "minutes": 29
+    },
+    {
+      "from": "Mitcham",
+      "how": "Bus or train, direct",
+      "which": "45, or Thameslink from Mitcham Eastfields",
+      "minutes": 30
+    },
+    {
+      "from": "Croydon",
+      "how": "Train, direct",
+      "which": "Southern from East Croydon",
+      "minutes": 32
+    },
+    {
+      "from": "London Bridge",
+      "how": "Train, direct",
+      "which": "Southern to Streatham",
+      "minutes": 38
+    },
+    {
+      "from": "Victoria",
+      "how": "Tube and bus",
+      "which": "Victoria line to Brixton, then the 159 or 133",
+      "minutes": 43
+    },
+    {
+      "from": "Lewisham",
+      "how": "Bus and train",
+      "which": "136 or 436 to Queens Road Peckham, then Southern",
+      "minutes": 48
+    }
+  ]
+}

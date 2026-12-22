@@ -1,239 +1,188 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";
-import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {anchors, clinicId, data, everyPage, guides, headingOf, isoDate, mainOf, metaDescription, nccih, nodesOfType, origin, page, plainDate, read, routes, schemaNodes, shellOf, titleOf, visibleText} from "./helpers.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-
-function read(relativePath) {
-  return fs.readFileSync(path.join(root, relativePath), "utf8");
-}
-
-function htmlFilesUnder(relativeDirectory) {
-  const directory = path.join(root, relativeDirectory);
-  if (!fs.existsSync(directory)) return [];
-
-  return fs.readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
-    const relativePath = path.join(relativeDirectory, entry.name);
-    if (entry.isDirectory()) return htmlFilesUnder(relativePath);
-    return entry.isFile() && entry.name.endsWith(".html") ? [relativePath] : [];
-  });
-}
-
-function visibleText(markup) {
-  return markup
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&(?:rsquo|#8217);/g, "’")
-    .replace(/&(?:ndash|#8211);/g, "–")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function decodeAttribute(value) {
-  return value
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-function jsonLd(markup) {
-  return [...markup.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
-    .map((match) => JSON.parse(match[1]));
-}
-
-function namedShellRegions(markup) {
-  return [
-    markup.match(/<header\b[\s\S]*?<\/header>/i)?.[0],
-    markup.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0],
-    markup.match(/<nav\b[^>]*class="[^"]*mobile-bar[^"]*"[^>]*>[\s\S]*?<\/nav>/i)?.[0],
-  ].filter(Boolean);
-}
-
-function anchors(markup) {
-  return [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((match) => ({
-    href: match[1].match(/\bhref="([^"]+)"/i)?.[1]?.replace(/&amp;/g, "&"),
-    text: visibleText(match[2]),
-  }));
-}
-
-const corePagePaths = [
-  "services/index.html",
-  "about/index.html",
-  "contact/index.html",
-  "privacy/index.html",
-  "404.html",
-  "blog/index.html",
-];
-
-const corePages = corePagePaths.map((relativePath) => ({
-  relativePath,
-  source: read(relativePath),
-}));
-
-const manifest = JSON.parse(read("data/article-manifest.json"));
-const articlePages = manifest
-  .map((article) => ({
-    relativePath: `articles/${article.slug}/index.html`,
-    source: read(`articles/${article.slug}/index.html`),
-  }));
-
-const retiredClaims = [
-  /clinical standard/i,
-  // single-practitioner years are owner-stated facts (11 Nov 2026); combined claims stay banned
-  /\b(?:combined|together|between (?:the|both) practitioners?)\b[^.!?]{0,80}\b(?:\d{2,}\+?|twenty|thirty|forty|fifty|sixty)\s+years?\b/i,
-  /\b(?:female|women|woman|male|men|man)[ -]only\s+(?:environment|setting|clinic|room|space|premises)\b/i,
-  /\b(?:environment|setting|clinic|room|space|premises)\s+(?:is\s+)?(?:reserved\s+)?(?:exclusively|only)\s+for\s+(?:women|men|female|male)\b/i,
-];
+const business = data("business");
+const reviews = data("reviews");
+const fresha = (service, person = "") => `https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A${service}&share=true&pId=1024551${person && `&eid=${person}`}`;
+const menu = [["Women", "/womens-hijama/"], ["Men", "/mens-hijama/"], ["Prices", "/services/"], ["First visit", "/first-visit/"], ["Sunnah days", "/sunnah-days/"], ["Find us", "/contact/"]];
 
 test("business data exposes the generic selector and four exact services", () => {
-  const business = JSON.parse(read("data/business.json"));
-
   assert.equal(business.bookingUrl, "/#book");
-  assert.deepEqual(
-    business.services,
-    [
-      {
-        audience: "Women",
-        name: "Women's wet cupping",
-        price: "£45",
-        durationMinutes: 45,
-        bookingUrl: "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15058937&share=true&pId=1024551",
-      },
-      {
-        audience: "Men",
-        name: "Men's wet cupping",
-        price: "£45",
-        durationMinutes: 40,
-        bookingUrl: "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A14524918&share=true&pId=1024551",
-      },
-      {
-        audience: "Women",
-        name: "Full body cupping",
-        price: "£80",
-        durationMinutes: 90,
-        bookingUrl: "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623186&share=true&pId=1024551",
-      },
-      {
-        audience: "Men",
-        name: "Full body cupping",
-        price: "£80",
-        durationMinutes: 80,
-        bookingUrl: "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623194&share=true&pId=1024551",
-      },
-    ],
-  );
+  assert.deepEqual(business.services, [
+    {audience: "Women", name: "Women's wet cupping", price: "£45", durationMinutes: 45, bookingUrl: fresha("15058937"), id: "women-10", cups: "Up to 10 cups"},
+    {audience: "Men", name: "Men's wet cupping", price: "£45", durationMinutes: 40, bookingUrl: fresha("14524918"), id: "men-10", cups: "Up to 10 cups"},
+    {audience: "Women", name: "Full body cupping", price: "£80", durationMinutes: 90, bookingUrl: fresha("15623186"), id: "women-full"},
+    {audience: "Men", name: "Full body cupping", price: "£80", durationMinutes: 80, bookingUrl: fresha("15623194"), id: "men-full"},
+  ]);
 });
 
-test("business data keeps restrained social proof without stale source counts", () => {
-  const business = JSON.parse(read("data/business.json"));
-
-  assert.ok(business.rating, "missing rating data");
-  assert.equal(business.rating.displayCount, "100+");
-  assert.equal("sources" in business.rating, false);
-  assert.doesNotMatch(
-    JSON.stringify(business.rating),
-    /sourceCounts|googleCount|freshaCount|googleReviews|freshaReviews/i,
-  );
-});
-
-test("every core shell uses the Cupping & prices navigation label and local fonts", () => {
-  for (const {relativePath, source} of corePages) {
-    assert.match(
-      source,
-      /Cupping (?:&|&amp;) prices/,
-      `stale navigation label in ${relativePath}`,
-    );
-    assert.doesNotMatch(
-      source,
-      /fonts\.googleapis\.com|fonts\.gstatic\.com/,
-      `remote font request in ${relativePath}`,
-    );
+test("review numbers live in one dated file, and the business data only points to it", () => {
+  assert.deepEqual(business.rating, {source: "data/reviews.json"});
+  assert.match(reviews.checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(Object.keys(reviews).sort(), ["aisha-mejri", "checked", "fatuma", "google"]);
+  for (const [name, {score, count, url}] of Object.entries(reviews).filter(([key]) => key !== "checked")) {
+    assert.match(score, /^[1-5]\.\d$/, `${name}: score`);
+    assert.ok(Number.isInteger(count) && count > 0, `${name}: count`);
+    assert.match(url, /^https:\/\/www\.(?:google|fresha)\.com\//, `${name}: link`);
   }
 });
 
-test("core shells use restrained public review wording", () => {
-  for (const {relativePath, source} of corePages) {
-    assert.match(visibleText(source), /100\+ public reviews/i, `stale review wording in ${relativePath}`);
+test("every review number on the site equals that file, and its page links to the source", () => {
+  const sources = Object.fromEntries(Object.entries(reviews).filter(([key]) => key !== "checked").map(([key, value]) => [value.count, {key, ...value}]));
+  const found = new Set();
+  for (const {file, source} of everyPage()) {
+    const text = visibleText(source);
+    const claims = [
+      ...[...text.matchAll(/\b(\d+) reviews\b/g)].map((match) => [match[1]]),
+      ...[...text.matchAll(/\b(\d\.\d) from (\d+) reviews\b/g)].map((match) => [match[2], match[1]]),
+      ...[...text.matchAll(/\breviews on Fresha ?\. The average is (\d\.\d) out of 5/g)].map((match) => [String(reviews["aisha-mejri"].count), match[1]]),
+      ...[...text.matchAll(/\bFatuma has (\d+) ?, at (\d\.\d)/g)].map((match) => [match[1], match[2]]),
+      ...[...text.matchAll(/\bOn Google we have (\d+) ?, at (\d\.\d)/g)].map((match) => [match[1], match[2]]),
+      ...[...text.matchAll(/\b(\d+) reviews on Fresha ?, with an average of (\d\.\d)/g)].map((match) => [match[1], match[2]]),
+    ];
+    for (const [count, score] of claims) {
+      const record = sources[count];
+      assert.ok(record, `${file}: ${count} reviews is not in data/reviews.json`);
+      if (score) assert.equal(score, record.score, `${file}: wrong score for ${record.key}`);
+      assert.ok(anchors(source).some(({href}) => href === record.url), `${file}: shows ${record.key} reviews without a link to them`);
+      found.add(record.key);
+    }
+    if (claims.length) assert.match(text, new RegExp(`(?:read on|read these numbers on|read the review numbers on) ${plainDate(reviews.checked)}`, "i"), `${file}: review numbers need the date they were read`);
   }
+  assert.deepEqual([...found].sort(), ["aisha-mejri", "fatuma", "google"]);
+});
+
+test("only the two real, checked quotes are used, each with its name and source", () => {
+  const allowed = new Map([
+    ["The room was clean with a lock on the door. I found it to be a relaxing experience.", "NudratB, on Fresha"],
+    ["Sister Aisha is amazing cupping therapist, she is the best I had a cupping session with.", "Sumaya Ahmed Sayid, on Google"],
+  ]);
+  let quotes = 0;
+  for (const {file, source} of everyPage()) {
+    for (const [figure, words] of source.matchAll(/<figure><blockquote>([\s\S]*?)<\/blockquote>[\s\S]*?<\/figure>/g)) {
+      const quote = visibleText(words).replace(/[“”]/g, "");
+      assert.ok(allowed.has(quote), `${file}: unknown quote: ${quote}`);
+      assert.equal(visibleText(figure.match(/<figcaption>[\s\S]*?<\/figcaption>/)[0]), allowed.get(quote), `${file}: wrong name on a quote`);
+      quotes += 1;
+    }
+    assert.equal((source.match(/<blockquote/g) ?? []).length, (source.match(/<figure><blockquote>/g) ?? []).length, `${file}: a quote without a name`);
+  }
+  assert.equal(quotes, 4);
+});
+
+test("every page carries the same six menu links, and marks only the current one", () => {
+  for (const {file, source} of everyPage()) {
+    const nav = source.match(/<nav class="menu"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(nav, `${file}: no menu`);
+    assert.deepEqual(anchors(nav).map(({text, href}) => [text, href]), menu, `${file}: menu`);
+    const route = `/${file.replace(/index\.html$/, "")}`;
+    const current = anchors(shellOf(source).header).concat(anchors(shellOf(source).footer)).filter(({tag}) => /aria-current="page"/.test(tag)).map(({href}) => href);
+    assert.deepEqual([...new Set(current)], current.length ? [route] : [], `${file}: marks another page as current`);
+    if (menu.some(([, href]) => href === route)) assert.ok(current.length > 0, `${file}: does not mark itself in the menu`);
+  }
+});
+
+test("every page stays reachable from the menu or the footer", () => {
+  const {header, footer} = shellOf(page("/"));
+  const linked = new Set([...anchors(header), ...anchors(footer)].map(({href}) => href.replace(/#.*$/, "")));
+  for (const route of routes.filter((item) => item !== "/" && item !== "/articles/how-to-prepare-for-hijama/")) assert.ok(linked.has(route), `${route} is not linked from the menu or footer`);
+  assert.ok(anchors(page("/blog/")).some(({href}) => href === "/articles/how-to-prepare-for-hijama/"));
 });
 
 test("contact publishes the same daily opening hours visibly and in metadata", () => {
-  const contact = read("contact/index.html");
-
-  assert.match(visibleText(contact), /Monday to Friday 10:00–19:00, Saturday and Sunday 10:00–20:30/);
-  assert.match(contact, /"openingHours"\s*:\s*\["Mo-Fr 10:00-19:00","Sa-Su 10:00-20:30"\]/);
-});
-
-test("contact opening hours table has an accessible caption and row headers", () => {
-  const contact = read("contact/index.html");
+  const contact = page("/contact/");
   const table = contact.match(/<table\b[\s\S]*?<\/table>/i)?.[0];
-
   assert.ok(table, "missing contact opening-hours table");
   assert.match(table, /<caption>[^<]*opening hours[^<]*<\/caption>/i);
-  assert.match(table, /<th\s+scope="row"[^>]*>Monday to Friday<\/th>/i);
-  assert.match(table, /<th\s+scope="row"[^>]*>Saturday and Sunday<\/th>/i);
+  assert.match(table, /<th\s+scope="row"[^>]*>Monday to Friday<\/th><td[^>]*>10:00–19:00<\/td>/i);
+  assert.match(table, /<th\s+scope="row"[^>]*>Saturday and Sunday<\/th><td[^>]*>10:00–20:30<\/td>/i);
+
+  const [clinic] = nodesOfType(contact, "HealthAndBeautyBusiness");
+  assert.deepEqual(clinic.openingHoursSpecification.map(({dayOfWeek, opens, closes}) => ({dayOfWeek, opens, closes})), [
+    {dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "19:00"},
+    {dayOfWeek: ["Saturday", "Sunday"], opens: "10:00", closes: "20:30"},
+  ]);
 });
 
-test("contact directions card is a named section landmark", () => {
-  const contact = read("contact/index.html");
-  assert.match(
-    contact,
-    /<section\b[^>]*class="card"[^>]*aria-labelledby="directions-title"[^>]*>[\s\S]*?<h2 id="directions-title">/i,
-  );
+test("contact gives the address, directions, phone, WhatsApp and email as plain links", () => {
+  const contact = page("/contact/");
+  const main = mainOf(contact);
+  const links = anchors(main);
+  assert.match(headingOf(contact), /330 Streatham High Road/);
+  assert.match(visibleText(main), /London SW16 6HH/);
+  assert.ok(links.some(({href, text}) => text === "Open directions in Google Maps" && href === business.googleMapsUrl));
+  assert.ok(links.some(({href, text}) => href === "tel:+447552540000" && text.includes("07552 540000")));
+  assert.ok(links.some(({href}) => href.startsWith("https://wa.me/447552540000")));
+  assert.ok(links.some(({href, text}) => href === "mailto:sincerityruqyah@gmail.com" && text.includes("sincerityruqyah@gmail.com")));
+  assert.match(contact, /id="accessibility"/);
 });
 
-test("contact required inputs do not appear invalid before interaction", () => {
-  const contact = read("contact/index.html");
-  const requiredInputs = [...contact.matchAll(/<input\b[^>]*\brequired\b[^>]*>/gi)]
-    .map((match) => match[0]);
+test("no page asks for personal details, so the privacy notice's “no forms” stays true", () => {
+  for (const {file, source} of everyPage()) assert.doesNotMatch(source, /<(?:form|input|textarea|select|iframe)\b/i, `${file}: form field or embedded page`);
+  assert.match(visibleText(page("/privacy/")), /This website has no forms and no database/);
+});
 
-  assert.ok(requiredInputs.length > 0, "missing required contact inputs");
-  for (const input of requiredInputs) {
-    assert.match(input, /\bplaceholder="[^"]+"/i, `required input needs a placeholder: ${input}`);
+test("every page carries the care line, the welcome and the independent source", () => {
+  for (const {file, source} of everyPage()) {
+    const {footer} = shellOf(source);
+    const text = visibleText(footer);
+    assert.match(text, /People of every faith and background are welcome\./, `${file}: welcome`);
+    assert.match(text, /Cupping is complementary care and is not a replacement for medical advice, diagnosis or treatment\./, `${file}: care line`);
+    assert.ok(anchors(footer).some(({href}) => href === nccih), `${file}: independent source`);
+    assert.doesNotMatch(source, /"aggregateRating"/, `${file}: rating in structured data`);
   }
 });
 
-test("contact form cannot leak an enquiry into the URL when JavaScript is unavailable", () => {
-  const contact = read("contact/index.html");
-  const form = contact.match(/<form\b[^>]*id="enquiry-form"[^>]*>[\s\S]*?<\/form>/i)?.[0];
-
-  assert.ok(form, "missing contact enquiry form");
-  assert.match(form, /<button\b[^>]*type="button"[^>]*data-email-submit[^>]*>Prepare email<\/button>/i);
-  assert.match(contact, /<noscript>[\s\S]*?(?:call|email|WhatsApp)[\s\S]*?<\/noscript>/i);
-  assert.match(contact, /submitButton\.type\s*=\s*"submit"/);
-  assert.match(contact, /form\.addEventListener\("submit"/);
+test("the safety page names the risks and who should ask a doctor first, with its sources", () => {
+  const safe = page("/is-hijama-safe/");
+  const text = visibleText(mainOf(safe));
+  for (const words of [
+    "It is not free of risk", "you are pregnant", "blood-thinning medicine", "bleeding disorder", "severe anaemia", "having chemotherapy", "you have diabetes", "you have a pacemaker", "skin infection or open wound", "scars", "burns", "infection",
+    "hepatitis B and C", "Research is limited", "we make no medical promises", "Do not stop or change any treatment or medicine because of cupping",
+  ]) assert.ok(text.includes(words), `safety page lost: ${words}`);
+  assert.ok(anchors(mainOf(safe)).some(({href}) => href === nccih));
 });
 
-test("services gives a visible evidence-led complementary-care safety boundary", () => {
-  const services = read("services/index.html");
-  const text = visibleText(services);
-
-  assert.match(
-    services,
-    /<a\b[^>]*href="https:\/\/www\.nccih\.nih\.gov\/health\/cupping"[^>]*>[\s\S]*?<\/a>/i,
-  );
-  assert.match(
-    text,
-    /complementary (?:practice|care)[^.]{0,140}not (?:a )?(?:replacement|substitute) for (?:medical|professional healthcare)/i,
-  );
-  assert.match(text, /every faith and background/i);
-  assert.doesNotMatch(services, /"aggregateRating"/);
+test("the team page and every booking list match the team data", () => {
+  const about = page("/about/");
+  const lists = {Women: ["/", "/womens-hijama/"], Men: ["/", "/mens-hijama/"]};
+  assert.deepEqual(business.practitioners.map(({short, years, servesAudience}) => [short, years, servesAudience]), [["Aisha", 20, "Women"], ["Leah", 15, "Women"], ["Fatuma", 5, "Women"], ["Abu Layla", 10, "Men"]]);
+  for (const person of business.practitioners) {
+    const block = about.match(new RegExp(`<section class="one" id="${person.id}">[\\s\\S]*?</section>`))?.[0];
+    assert.ok(block, `${person.name}: missing on the team page`);
+    assert.ok(visibleText(block).includes(`${person.years} years’ experience. For ${person.servesAudience.toLowerCase()}.`), `${person.name}: years or audience`);
+    const service = person.servesAudience === "Women" ? "15058937" : "14524918";
+    assert.ok(anchors(block).some(({href}) => href === fresha(service, person.freshaId)), `${person.name}: booking link`);
+    for (const route of lists[person.servesAudience]) assert.ok(anchors(page(route)).some(({href, text}) => href === fresha(service, person.freshaId) && text.includes(person.short) && text.includes(`${person.years} years’ experience`)), `${person.name}: ${route}`);
+  }
+  assert.match(visibleText(about), /every faith and background/i);
 });
 
-test("about uses cupping-first roles and welcomes every background", () => {
-  const about = read("about/index.html");
-  const text = visibleText(about);
+test("nobody can be sent to the wrong service: each personal link pairs with that person's own service", () => {
+  const audience = new Map(business.practitioners.map(({freshaId, servesAudience}) => [freshaId, servesAudience]));
+  const services = new Map(business.services.map(({bookingUrl, audience: who}) => [new URL(bookingUrl).searchParams.get("oiid"), who]));
+  let personal = 0;
+  for (const {file, source} of everyPage()) {
+    for (const {href} of anchors(source).filter((link) => link.href.startsWith("https://www.fresha.com/book-now/"))) {
+      const {searchParams, pathname} = new URL(href);
+      assert.equal(pathname, "/book-now/sincerity-ruqyah-centre-en3ghpfz/services", `${file}: ${href}`);
+      assert.deepEqual([searchParams.get("lid"), searchParams.get("pId"), searchParams.get("share")], ["1080569", "1024551", "true"], `${file}: ${href}`);
+      const who = services.get(searchParams.get("oiid"));
+      assert.ok(who, `${file}: unknown service ${href}`);
+      if (!searchParams.has("eid")) continue;
+      assert.equal(audience.get(searchParams.get("eid")), who, `${file}: ${href}`);
+      personal += 1;
+    }
+  }
+  assert.ok(personal >= 12);
+});
 
-  assert.match(text, /every faith and background/i);
-  assert.match(text, /Women(?:'|’)s cupping practitioner/);
-  assert.match(text, /Men(?:'|’)s cupping practitioner/);
-  assert.doesNotMatch(text, /clinical standard/i);
+test("the women's page books women only, and the men's page books men only", () => {
+  const ids = (route) => new Set([...mainOf(page(route)).matchAll(/oiid=sv%3A(\d+)/g)].map((match) => match[1]));
+  assert.deepEqual(ids("/womens-hijama/"), new Set(["15058937", "15623186"]));
+  assert.deepEqual(ids("/mens-hijama/"), new Set(["14524918", "15623194"]));
 });
 
 test("privacy and not-found pages keep a single top-level heading", () => {
@@ -244,140 +193,104 @@ test("privacy and not-found pages keep a single top-level heading", () => {
   }
 });
 
-test("services presents each exact service only with its matching booking route", () => {
-  const services = read("services/index.html");
-  const expected = JSON.parse(read("data/business.json")).services;
-
-  assert.ok(Array.isArray(expected), "missing service records");
+test("prices presents each exact service only with its matching booking route", () => {
+  const services = page("/services/");
   assert.match(services, /id="booking-options"/);
-  for (const service of expected) {
-    const card = [...services.matchAll(/<article\b[\s\S]*?<\/article>/gi)]
-      .map((match) => match[0])
-      .find((article) => {
-        const text = visibleText(article);
-        return text.includes(service.audience) && text.includes(service.name);
-      });
-    assert.ok(card, `missing card for ${service.name}`);
-    assert.match(visibleText(card), new RegExp(`${service.price}.*${service.durationMinutes} minutes`));
-    assert.ok(
-      anchors(card).some((anchor) => anchor.href === service.bookingUrl),
-      `wrong booking route for ${service.name}`,
-    );
+  for (const service of business.services) {
+    const row = services.match(new RegExp(`<li id="${service.id}">[\\s\\S]*?</li>`))?.[0];
+    assert.ok(row, `missing row for ${service.id}`);
+    assert.match(visibleText(row), new RegExp(`^${service.price} .*for ${service.audience.toLowerCase()} ${service.durationMinutes} minutes`));
+    if (service.cups) assert.ok(visibleText(row).includes(service.cups.toLowerCase()));
+    assert.deepEqual(anchors(row).map(({href}) => href), [service.bookingUrl], `wrong booking route for ${service.id}`);
   }
 });
 
-test("generic core booking actions route to a selector", () => {
-  for (const {relativePath, source} of corePages) {
-    const regions = namedShellRegions(source);
-    const allShellLinks = regions.flatMap(anchors);
-    const links = allShellLinks
-      .filter((anchor) => /^Book(?: now| an appointment)?$/i.test(anchor.text));
+test("our own prices are always £45 or £80", () => {
+  for (const {file, source} of everyPage()) {
+    const text = visibleText(source).replace(/£45–£80/g, "");
+    const others = [...text.matchAll(/£\d+/g)].map(([amount]) => amount).filter((amount) => !["£45", "£80"].includes(amount));
+    assert.deepEqual(others, file === "services/index.html" ? ["£40", "£55", "£70", "£100"] : [], `${file}: unexpected price`);
+  }
+  assert.match(visibleText(page("/services/")), /four London hijama clinics on \d{1,2} [A-Z][a-z]+ \d{4}\. A standard session was £40 to £55\. Longer sessions were £70 to £100\./);
+});
 
-    assert.ok(links.length > 0, `missing generic booking action in ${relativePath}`);
-    for (const link of allShellLinks) {
-      assert.doesNotMatch(link.href ?? "", /oiid=sv%3A\d+/i, `service-specific shell route in ${relativePath}`);
+test("generic booking actions route to a selector", () => {
+  for (const {file, source} of everyPage()) {
+    const shell = Object.values(shellOf(source)).flatMap(anchors);
+    const generic = shell.filter(({text}) => /^Book(?: now| an appointment)?$/i.test(text));
+    assert.ok(generic.length >= 2, `missing generic booking action in ${file}`);
+    for (const {href} of shell) assert.doesNotMatch(href, /oiid=sv%3A\d+/i, `service-specific shell route in ${file}`);
+    for (const {href} of generic) assert.equal(href, "/#book", `unsafe generic booking route in ${file}`);
+  }
+});
+
+test("guides use the clinic as author, with no unproven review credit", () => {
+  for (const route of guides) {
+    const source = page(route);
+    const [article, ...more] = nodesOfType(source, "Article");
+    assert.ok(article && !more.length, `${route}: needs one Article record`);
+    assert.deepEqual(article.author, {"@id": clinicId});
+    assert.deepEqual(article.publisher, {"@id": clinicId});
+    for (const field of ["contributor", "reviewedBy", "editor"]) assert.equal(field in article, false, `${route}: ${field}`);
+    const checked = visibleText(mainOf(source)).match(/Written by Sincerity Cupping Clinic\. Last checked (\d{1,2} [A-Z][a-z]+ \d{4})/)?.[1];
+    assert.ok(checked, `${route}: who wrote it and when`);
+    assert.ok(isoDate(checked) <= data("page-modified")[route], `${route}: checked on ${checked}, after the date stored for the page`);
+  }
+  for (const {file, source} of everyPage()) {
+    assert.doesNotMatch(visibleText(source), /\b(?:Clinic review|(?:Medically )?Reviewed) by\b/i, `unverified review credit in ${file}`);
+    assert.doesNotMatch(source, /"name"\s*:\s*(?:""|null)/, `empty schema name in ${file}`);
+    assert.doesNotMatch(source, /Tirmidhi\s*2051/i, `weak citation in ${file}`);
+  }
+});
+
+test("each page says the same thing to Google, to social apps and in its structured data", () => {
+  const seen = {title: new Map(), description: new Map(), heading: new Map()};
+  for (const route of routes) {
+    const source = page(route);
+    const [title, description, heading] = [titleOf(source), metaDescription(source), headingOf(source)];
+    const record = schemaNodes(source).find((node) => node["@id"] === `${origin}${route}#page`);
+    assert.ok(record, `${route}: no page record`);
+    assert.equal(record.name, title, `${route}: title`);
+    assert.equal(record.description, description, `${route}: description`);
+    for (const node of nodesOfType(source, "Article")) assert.equal(node.description, description, `${route}: guide description`);
+    for (const tag of ["og:title", "og:description"]) {
+      const content = source.match(new RegExp(`<meta property="${tag}" content="([^"]*)">`))?.[1].replaceAll("&amp;", "&").replaceAll("&quot;", '"');
+      assert.equal(content, tag === "og:title" ? title : description, `${route}: ${tag}`);
     }
-    for (const link of links) {
-      const allowed = relativePath === "services/index.html"
-        ? ["/#book", "#booking-options"]
-        : ["/#book"];
-      assert.ok(allowed.includes(link.href), `unsafe generic booking route in ${relativePath}: ${link.href}`);
-      assert.doesNotMatch(link.href, /oiid=sv%3A\d+/i);
+    for (const [name, value] of Object.entries({title, description, heading})) {
+      assert.equal(seen[name].has(value), false, `${route} and ${seen[name].get(value)} share one ${name}`);
+      seen[name].set(value, route);
     }
   }
 });
 
-test("committed core pages exclude retired claims", () => {
-  for (const {relativePath, source} of corePages) {
-    for (const claim of retiredClaims) {
-      assert.doesNotMatch(source, claim, `retired claim in ${relativePath}: ${claim}`);
-    }
-  }
-});
-
-test("committed core pages omit stale exact review splits", () => {
-  const staleReviewSplit = /(?:\d[\d,]*\+?\s+(?:Google|Fresha)\s+reviews?|(?:Google|Fresha)\s+reviews?\s*[:\-]\s*\d|86\s+on\s+Fresha|24\s+on\s+Google)/i;
-
-  for (const {relativePath, source} of corePages) {
-    assert.doesNotMatch(source, staleReviewSplit, `stale review split in ${relativePath}`);
-  }
-});
-
-test("committed article shells use generic booking links and stable clinic references", () => {
-  assert.equal(articlePages.length, manifest.length, "expected every committed article page");
-
-  for (const {relativePath, source} of articlePages) {
-    const allShellLinks = namedShellRegions(source).flatMap(anchors);
-    const shellLinks = allShellLinks
-      .filter((anchor) => /^Book(?: now| an appointment)?$/i.test(anchor.text));
-
-    assert.ok(shellLinks.length > 0, `missing generated booking action in ${relativePath}`);
-    for (const link of allShellLinks) {
-      assert.doesNotMatch(link.href ?? "", /oiid=sv%3A\d+/i, `service-specific shell route in ${relativePath}`);
-    }
-    for (const link of shellLinks) {
-      assert.equal(link.href, "/#book", `service-specific shell booking in ${relativePath}`);
-    }
-    assert.match(
-      source,
-      /"@id"\s*:\s*"https:\/\/sinceritycupping\.co\.uk\/#clinic"/,
-      `missing stable clinic schema reference in ${relativePath}`,
-    );
-    assert.doesNotMatch(source, /"name"\s*:\s*(?:""|null)/, `empty schema name in ${relativePath}`);
-    assert.doesNotMatch(source, /Tirmidhi\s*2051/i, `weak citation in ${relativePath}`);
-  }
-});
-
-test("committed articles use the clinic author without unverified review attribution", () => {
-  for (const {relativePath, source} of articlePages) {
-    const article = jsonLd(source).find((item) => item["@type"] === "Article");
-    assert.ok(article, `missing Article schema in ${relativePath}`);
-    assert.deepEqual(article.author, {"@id": "https://sinceritycupping.co.uk/#clinic"});
-    assert.equal("contributor" in article, false, `unverified contributor in ${relativePath}`);
-    assert.doesNotMatch(visibleText(source), /\b(?:Clinic review|Reviewed) by\b/i, `unverified review credit in ${relativePath}`);
-  }
-});
-
-test("committed article summaries match their manifest records", () => {
-  const byPath = new Map(articlePages.map((article) => [article.relativePath, article.source]));
-
-  for (const article of manifest) {
-    const relativePath = `articles/${article.slug}/index.html`;
-    const source = byPath.get(relativePath);
-    const description = source.match(/<meta name="description" content="([^"]*)">/i)?.[1];
-    assert.equal(decodeAttribute(description ?? ""), article.summary, `metadata drift in ${relativePath}`);
-    const schema = jsonLd(source).find((item) => item["@type"] === "Article");
-    assert.equal(schema?.description, article.summary, `schema drift in ${relativePath}`);
-  }
-});
-
-test("core and committed article links encode query-string separators", () => {
+test("links encode query-string separators", () => {
   const unescapedQuerySeparator = /<a\b[^>]*\bhref="[^"]*&(?!amp;|quot;|apos;|lt;|gt;|#\d+;|#x[\da-f]+;)[^"]*"/i;
+  for (const {file, source} of everyPage()) assert.equal(source.match(unescapedQuerySeparator)?.[0], undefined, `unescaped link query in ${file}`);
+});
 
-  for (const {relativePath, source} of [...corePages, ...articlePages]) {
-    assert.doesNotMatch(source, unescapedQuerySeparator, `unescaped link query in ${relativePath}`);
+test("the Guides page introduces its list in order and lists every guide once", () => {
+  const blog = page("/blog/");
+  const list = anchors(blog.match(/<div class="wrap guides">[\s\S]*?<\/div>/)?.[0] ?? "").map(({href}) => href);
+  assert.deepEqual([...list].sort(), [...guides, "/full-body-cupping/"].sort());
+  assert.match(titleOf(blog), /hijama/i);
+  assert.deepEqual([...blog.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1])).slice(0, 2), [1, 2]);
+});
+
+test("headings step down one level at a time on every page", () => {
+  for (const {file, source} of everyPage()) {
+    let before = 0;
+    for (const [, level] of source.matchAll(/<h([1-6])\b/gi)) {
+      assert.ok(Number(level) <= before + 1, `${file}: h${level} straight after h${before}`);
+      before = Number(level);
+    }
   }
 });
 
-test("committed articles keep an official cupping source and the blog remains cupping-first", () => {
-  const blog = read("blog/index.html");
-  const title = blog.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
-  const heading = visibleText(blog.match(/<h1\b[\s\S]*?<\/h1>/i)?.[0] ?? "");
-
-  for (const {relativePath, source} of articlePages) {
-    assert.match(source, /https:\/\/www\.nccih\.nih\.gov\/health\/cupping/, `missing NCCIH source in ${relativePath}`);
+test("the owner's standing decisions hold: no Medina line, no photo of a person, and only our own drawings", () => {
+  for (const {file, source} of everyPage()) {
+    assert.doesNotMatch(source, /\bMad(?:i|ee)nah?\b|\bMedinah?\b/i, `${file}: Medina line`);
+    for (const [image] of source.matchAll(/<img\b[^>]*>/gi)) assert.match(image, /src="\/assets\/img\/(?:mark\.svg|(?:night|five|kit)-wide\.webp|(?:hour|moon|step)-\d\d\.webp)"/, `${file}: picture outside our own drawings: ${image}`);
   }
-  assert.match(title, /cupping/i);
-  assert.match(heading, /cupping/i);
-  assert.ok(
-    !/hijama/i.test(title) || title.toLowerCase().indexOf("cupping") < title.toLowerCase().indexOf("hijama"),
-    "blog title must lead with cupping",
-  );
-  assert.ok(
-    !/hijama/i.test(heading) || heading.toLowerCase().indexOf("cupping") < heading.toLowerCase().indexOf("hijama"),
-    "blog H1 must lead with cupping",
-  );
-
-  const headingLevels = [...blog.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
-  assert.deepEqual(headingLevels.slice(0, 2), [1, 2], "blog must introduce cards with an H2");
+  assert.equal(fs.readdirSync(new URL("../assets/img/", import.meta.url)).some((name) => /\.(?:jpe?g|png)$/i.test(name) && name !== "share.jpg"), false);
 });

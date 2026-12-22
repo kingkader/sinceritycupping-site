@@ -17,14 +17,13 @@
     "longitude": -0.13136329
   },
   "rating": {
-    "displayCount": "100+"
+    "source": "data/reviews.json"
   },
   "priceRange": "£45–£80",
   "serves": [
     "men",
     "women"
   ],
-  "environment": "clean and serene",
   "googleMapsUrl": "https://www.google.com/maps?q=place_id:ChIJ6-vLLJQHdkgRPrnWnRsH6_Q&place_id=ChIJ6-vLLJQHdkgRPrnWnRsH6_Q",
   "birdeyeUrl": "https://reviews.birdeye.com/sincerity-cupping-clinic-171612344902935",
   "openingHours": [
@@ -87,33 +86,40 @@
       "name": "Women's wet cupping",
       "price": "£45",
       "durationMinutes": 45,
-      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15058937&share=true&pId=1024551"
+      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15058937&share=true&pId=1024551",
+      "id": "women-10",
+      "cups": "Up to 10 cups"
     },
     {
       "audience": "Men",
       "name": "Men's wet cupping",
       "price": "£45",
       "durationMinutes": 40,
-      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A14524918&share=true&pId=1024551"
+      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A14524918&share=true&pId=1024551",
+      "id": "men-10",
+      "cups": "Up to 10 cups"
     },
     {
       "audience": "Women",
       "name": "Full body cupping",
       "price": "£80",
       "durationMinutes": 90,
-      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623186&share=true&pId=1024551"
+      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623186&share=true&pId=1024551",
+      "id": "women-full"
     },
     {
       "audience": "Men",
       "name": "Full body cupping",
       "price": "£80",
       "durationMinutes": 80,
-      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623194&share=true&pId=1024551"
+      "bookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15623194&share=true&pId=1024551",
+      "id": "men-full"
     }
   ],
   "practitioners": [
     {
       "id": "aisha-mejri",
+      "short": "Aisha",
       "name": "Sister Aisha Mejri",
       "honorificPrefix": "Sister",
       "givenName": "Aisha",
@@ -121,28 +127,64 @@
       "jobTitle": "Women's cupping practitioner",
       "gender": "https://schema.org/Female",
       "servesAudience": "Women",
+      "years": 20,
+      "freshaId": "3239645",
+      "profileUrl": "https://www.fresha.com/p/aisha-s-4347977",
       "knowsAbout": [
         "Wet cupping",
         "Cupping",
         "Hijama"
-      ],
-      "bio": "Sister Aisha Mejri sees women for private cupping appointments. She explains each stage before beginning and follows the clinic's hygiene process throughout."
+      ]
+    },
+    {
+      "id": "leah",
+      "short": "Leah",
+      "name": "Leah",
+      "givenName": "Leah",
+      "jobTitle": "Women's cupping practitioner",
+      "gender": "https://schema.org/Female",
+      "servesAudience": "Women",
+      "years": 15,
+      "freshaId": "5260146",
+      "knowsAbout": [
+        "Wet cupping",
+        "Cupping",
+        "Hijama"
+      ]
+    },
+    {
+      "id": "fatuma",
+      "short": "Fatuma",
+      "name": "Fatuma",
+      "givenName": "Fatuma",
+      "jobTitle": "Women's cupping practitioner",
+      "gender": "https://schema.org/Female",
+      "servesAudience": "Women",
+      "years": 5,
+      "freshaId": "3457500",
+      "profileUrl": "https://www.fresha.com/p/fatuma-abdullahi-4474511",
+      "knowsAbout": [
+        "Wet cupping",
+        "Cupping",
+        "Hijama"
+      ]
     },
     {
       "id": "abu-layla",
+      "short": "Abu Layla",
       "name": "Brother Abu Layla",
       "honorificPrefix": "Brother",
       "givenName": "Abu Layla",
-      "familyName": "",
       "jobTitle": "Men's cupping practitioner",
       "gender": "https://schema.org/Male",
       "servesAudience": "Men",
+      "years": 10,
+      "freshaId": "3456453",
       "knowsAbout": [
         "Wet cupping",
         "Cupping",
         "Hijama"
-      ],
-      "bio": "Brother Abu Layla sees men for private cupping appointments. He explains each stage before beginning and follows the clinic's hygiene process throughout."
+      ]
     }
   ],
   "sameAs": [

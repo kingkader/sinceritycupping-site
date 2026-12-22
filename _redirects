@@ -14,6 +14,7 @@
 /dist/* /__not-found__ 302
 /docs/* /__not-found__ 302
 /scripts/* /__not-found__ 302
+/site/* /__not-found__ 302
 /tests/* /__not-found__ 302
 /preview/* /__not-found__ 302
 /.git/* /__not-found__ 302
@@ -21,6 +22,110 @@
 /.wrangler/* /__not-found__ 302
 
 https://www.sinceritycupping.co.uk/* https://sinceritycupping.co.uk/:splat 301!
+
+# Older addresses. Each one goes to its new page in a single step, with or without the last slash.
+# Your first visit
+/articles/what-happens-during-wet-cupping/ /first-visit/ 301
+/articles/what-happens-during-wet-cupping /first-visit/ 301
+/articles/first-hijama-appointment-streatham/ /first-visit/ 301
+/articles/first-hijama-appointment-streatham /first-visit/ 301
+/articles/what-to-wear-hijama/ /first-visit/ 301
+/articles/what-to-wear-hijama /first-visit/ 301
+/articles/can-i-drive-after-hijama/ /first-visit/ 301
+/articles/can-i-drive-after-hijama /first-visit/ 301
+# Aftercare
+/articles/what-to-do-after-hijama/ /aftercare/ 301
+/articles/what-to-do-after-hijama /aftercare/ 301
+/articles/hijama-aftercare-london/ /aftercare/ 301
+/articles/hijama-aftercare-london /aftercare/ 301
+# Sunnah days
+/articles/sunnah-days-for-hijama/ /sunnah-days/ 301
+/articles/sunnah-days-for-hijama /sunnah-days/ 301
+# Is hijama safe?
+/articles/who-should-not-have-hijama/ /is-hijama-safe/ 301
+/articles/who-should-not-have-hijama /is-hijama-safe/ 301
+/articles/clean-hijama-clinic-south-london/ /is-hijama-safe/ 301
+/articles/clean-hijama-clinic-south-london /is-hijama-safe/ 301
+/articles/insured-hijama-clinic-streatham/ /is-hijama-safe/ 301
+/articles/insured-hijama-clinic-streatham /is-hijama-safe/ 301
+# What is hijama?
+/articles/hijama-vs-dry-cupping/ /what-is-hijama/ 301
+/articles/hijama-vs-dry-cupping /what-is-hijama/ 301
+/articles/hijama-vs-massage/ /what-is-hijama/ 301
+/articles/hijama-vs-massage /what-is-hijama/ 301
+/articles/dry-cupping-vs-wet-cupping-south-london/ /what-is-hijama/ 301
+/articles/dry-cupping-vs-wet-cupping-south-london /what-is-hijama/ 301
+# Prices
 /service/ /services/ 301
+/service /services/ 301
+/articles/hijama-cost-london/ /services/ 301
+/articles/hijama-cost-london /services/ 301
+/articles/wet-cupping-men-women-south-london/ /services/ 301
+/articles/wet-cupping-men-women-south-london /services/ 301
+# Women
+/articles/female-hijama-therapist-south-london/ /womens-hijama/ 301
+/articles/female-hijama-therapist-south-london /womens-hijama/ 301
+/articles/women-only-hijama-south-london/ /womens-hijama/ 301
+/articles/women-only-hijama-south-london /womens-hijama/ 301
+# Men
+/articles/male-hijama-therapist-south-london/ /mens-hijama/ 301
+/articles/male-hijama-therapist-south-london /mens-hijama/ 301
+/articles/mens-hijama-south-london/ /mens-hijama/ 301
+/articles/mens-hijama-south-london /mens-hijama/ 301
+# Getting here
+/articles/cupping-dulwich/ /areas/ 301
+/articles/cupping-dulwich /areas/ 301
+/articles/cupping-therapy-clapham/ /areas/ 301
+/articles/cupping-therapy-clapham /areas/ 301
+/articles/hijama-brixton/ /areas/ 301
+/articles/hijama-brixton /areas/ 301
+/articles/hijama-crystal-palace/ /areas/ 301
+/articles/hijama-crystal-palace /areas/ 301
+/articles/hijama-norbury/ /areas/ 301
+/articles/hijama-norbury /areas/ 301
+/articles/hijama-west-norwood/ /areas/ 301
+/articles/hijama-west-norwood /areas/ 301
+/articles/wet-cupping-balham/ /areas/ 301
+/articles/wet-cupping-balham /areas/ 301
+/articles/wet-cupping-herne-hill/ /areas/ 301
+/articles/wet-cupping-herne-hill /areas/ 301
+/articles/wet-cupping-tooting/ /areas/ 301
+/articles/wet-cupping-tooting /areas/ 301
+/articles/wet-cupping-tulse-hill/ /areas/ 301
+/articles/wet-cupping-tulse-hill /areas/ 301
+/areas/balham/ /areas/ 301
+/areas/balham /areas/ 301
+/areas/brixton/ /areas/ 301
+/areas/brixton /areas/ 301
+/areas/clapham/ /areas/ 301
+/areas/clapham /areas/ 301
+/areas/colliers-wood/ /areas/ 301
+/areas/colliers-wood /areas/ 301
+/areas/crystal-palace/ /areas/ 301
+/areas/crystal-palace /areas/ 301
+/areas/dulwich/ /areas/ 301
+/areas/dulwich /areas/ 301
+/areas/herne-hill/ /areas/ 301
+/areas/herne-hill /areas/ 301
+/areas/mitcham/ /areas/ 301
+/areas/mitcham /areas/ 301
+/areas/norbury/ /areas/ 301
+/areas/norbury /areas/ 301
+/areas/streatham/ /areas/ 301
+/areas/streatham /areas/ 301
+/areas/streatham-common/ /areas/ 301
+/areas/streatham-common /areas/ 301
+/areas/streatham-hill/ /areas/ 301
+/areas/streatham-hill /areas/ 301
+/areas/tooting/ /areas/ 301
+/areas/tooting /areas/ 301
+/areas/tulse-hill/ /areas/ 301
+/areas/tulse-hill /areas/ 301
+/areas/west-norwood/ /areas/ 301
+/areas/west-norwood /areas/ 301
+# Guides
+/articles/ /blog/ 301
+/articles /blog/ 301
+# Home
 /home-2/ / 301
-/articles/dry-cupping-vs-wet-cupping-south-london/ /articles/wet-cupping-men-women-south-london/ 301
+/home-2 / 301

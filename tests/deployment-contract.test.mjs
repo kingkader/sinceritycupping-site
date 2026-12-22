@@ -2,27 +2,14 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {fileFor, pageFiles, read, root, routes} from "./helpers.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pinnedActions = new Map([
   ["actions/checkout", "11d5960a326750d5838078e36cf38b85af677262"],
   ["actions/setup-node", "49933ea5288caeca8642d1e84afbd3f7d6820020"],
   ["cloudflare/wrangler-action", "9acf94ace14e7dc412b076f2c5c20b8ce93c79cd"],
 ]);
-
-function read(relativePath) {
-  return fs.readFileSync(path.join(root, relativePath), "utf8");
-}
-
-function htmlFilesUnder(directory) {
-  return fs.readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return htmlFilesUnder(entryPath);
-    return entry.isFile() && entry.name.endsWith(".html") ? [entryPath] : [];
-  });
-}
 
 function workflowTriggerBlock(workflow) {
   const match = workflow.match(/^on:\n([\s\S]*?)\npermissions:/m);
@@ -136,6 +123,7 @@ test("retired source and configuration paths are intercepted before stale assets
     "/dist/*",
     "/docs/*",
     "/scripts/*",
+    "/site/*",
     "/tests/*",
     "/preview/*",
     "/.git/*",
@@ -182,16 +170,9 @@ test("Cloudflare headers enforce security and safe cache policy", () => {
 
 test("CSP allows each intentional inline executable script by exact hash", () => {
   const headers = read("_headers");
-  const htmlFiles = [
-    path.join(root, "index.html"),
-    path.join(root, "404.html"),
-    ...["about", "areas", "articles", "blog", "contact", "privacy", "services"]
-      .flatMap((directory) => htmlFilesUnder(path.join(root, directory))),
-  ];
-
   let executableScriptCount = 0;
-  for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, "utf8");
+  for (const file of pageFiles) {
+    const html = read(file);
     for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
       const [, attributes, source] = match;
       if (/\bsrc\s*=/.test(attributes) || /application\/ld\+json/.test(attributes)) continue;
@@ -199,10 +180,65 @@ test("CSP allows each intentional inline executable script by exact hash", () =>
       const hash = crypto.createHash("sha256").update(source).digest("base64");
       assert.ok(
         headers.includes(`'sha256-${hash}'`),
-        `CSP does not allow inline script in ${path.relative(root, file)}`,
+        `CSP does not allow inline script in ${file}`,
       );
     }
   }
 
-  assert.equal(executableScriptCount, 53);
+  assert.equal(executableScriptCount, 17);
+});
+
+// Every address the old site had, so that no saved link or Google result ends on an error page.
+const oldAddresses = {
+  "/": ["/home-2/"],
+  "/services/": ["/service/", "/articles/hijama-cost-london/", "/articles/wet-cupping-men-women-south-london/"],
+  "/first-visit/": ["what-happens-during-wet-cupping", "first-hijama-appointment-streatham", "what-to-wear-hijama", "can-i-drive-after-hijama"].map((slug) => `/articles/${slug}/`),
+  "/aftercare/": ["/articles/what-to-do-after-hijama/", "/articles/hijama-aftercare-london/"],
+  "/sunnah-days/": ["/articles/sunnah-days-for-hijama/"],
+  "/is-hijama-safe/": ["/articles/who-should-not-have-hijama/", "/articles/clean-hijama-clinic-south-london/", "/articles/insured-hijama-clinic-streatham/"],
+  "/what-is-hijama/": ["/articles/hijama-vs-dry-cupping/", "/articles/hijama-vs-massage/", "/articles/dry-cupping-vs-wet-cupping-south-london/"],
+  "/womens-hijama/": ["/articles/female-hijama-therapist-south-london/", "/articles/women-only-hijama-south-london/"],
+  "/mens-hijama/": ["/articles/male-hijama-therapist-south-london/", "/articles/mens-hijama-south-london/"],
+  "/areas/": [
+    ...["cupping-dulwich", "cupping-therapy-clapham", "hijama-brixton", "hijama-crystal-palace", "hijama-norbury", "hijama-west-norwood", "wet-cupping-balham", "wet-cupping-herne-hill", "wet-cupping-tooting", "wet-cupping-tulse-hill"].map((slug) => `/articles/${slug}/`),
+    ...["balham", "brixton", "clapham", "colliers-wood", "crystal-palace", "dulwich", "herne-hill", "mitcham", "norbury", "streatham", "streatham-common", "streatham-hill", "tooting", "tulse-hill", "west-norwood"].map((slug) => `/areas/${slug}/`),
+  ],
+  "/blog/": ["/articles/"],
+};
+
+test("every old address arrives at its new page in one step, with or without the last slash", () => {
+  const rules = redirectRules(read("_redirects"));
+  const matches = (source, address) => (source.endsWith("/*") ? address.startsWith(source.slice(0, -1)) : source === address);
+  const old = Object.values(oldAddresses).flat();
+  assert.equal(old.length, 47);
+  assert.equal(new Set(old).size, 47);
+
+  for (const [target, addresses] of Object.entries(oldAddresses)) {
+    for (const address of addresses.flatMap((item) => [item, item.slice(0, -1)])) {
+      const first = rules.find(([source]) => matches(source, address));
+      assert.deepEqual(first?.slice(1), [target, "301"], `${address} should go to ${target}`);
+      assert.equal(rules.some(([source]) => matches(source, target)), false, `${target} is redirected again`);
+    }
+  }
+  for (const route of routes) assert.equal(rules.some(([source]) => matches(source, route)), false, `a redirect hides the live page ${route}`);
+});
+
+test("every page is checked for changes on each visit, and the calendar is served as a calendar", () => {
+  const headers = read("_headers");
+  for (const route of [...routes.filter((item) => !item.startsWith("/articles/")), "/articles/*", "/404.html"]) {
+    assert.match(headerRuleBody(headers, route), /Cache-Control: public, max-age=0, must-revalidate/, `${route} could go stale`);
+    if (route.endsWith("/")) assert.ok(fs.existsSync(path.join(root, fileFor(route))));
+  }
+  assert.match(headerRuleBody(headers, "/sunnah-days.ics"), /Content-Type: text\/calendar; charset=utf-8/);
+  assert.equal(headers.split("\n").filter((line) => /^(?:\/|https:)/.test(line)).length, new Set(headers.split("\n").filter((line) => /^(?:\/|https:)/.test(line))).size, "a header rule is written twice");
+});
+
+test("the preview workflow runs the same checks and can only ever reach the preview address", () => {
+  const workflow = read(".github/workflows/preview.yml");
+  assert.equal(workflowTriggerBlock(workflow), "push:\n    branches: [redesign]");
+  assertPinnedActions(workflow, ["actions/checkout", "actions/setup-node", "cloudflare/wrangler-action"]);
+  assertMandatoryRunStep(workflow, "Test committed site", "npm test");
+  assertMandatoryRunStep(workflow, "Build allowlisted public site", "npm run build");
+  assertMandatoryRunStep(workflow, "Validate built site", "npm run check:dist");
+  assert.deepEqual([...workflow.matchAll(/--branch=(\S+)/g)].map((match) => match[1]), ["redesign"]);
 });

@@ -1,0 +1,93 @@
+// Building blocks shared by several pages.
+import fs from "node:fs";
+import path from "node:path";
+import {biz, reviews, sunnah, person, service_, book, freeFrom, shortDate, fullDate, plainDate, esc, icon, ext, link, wa, root} from "./kit.mjs";
+
+export const picture = ({name, tall, alt = "", w, h, tw, th, lazy = true, cls = "", sizes = "100vw"}) => `<picture${cls ? ` class="${cls}"` : ""}>
+${tall ? `<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/${tall}.avif" width="${tw}" height="${th}">
+<source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/${tall}.webp" width="${tw}" height="${th}">
+` : ""}<source type="image/avif" srcset="/assets/img/${name}.avif">
+<img src="/assets/img/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" sizes="${sizes}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>
+</picture>`;
+
+export const pick = (serviceA = "women-10", serviceB = "men-10") => {
+  const button = (id) => { const s = service_(id); return ext(book(id), `Book for ${s.audience.toLowerCase()}<small>${s.price} · ${s.durationMinutes} minutes</small>`, "btn"); };
+  return `<div class="pick">${button(serviceA)}${button(serviceB)}</div>`;
+};
+
+export const stars = (id) => (reviews[id] ? `${reviews[id].score} from ${reviews[id].count} reviews` : "");
+const who = (id, serviceId) => {
+  const p = person(id);
+  return `<li><a href="${book(serviceId, id)}" rel="noopener" aria-label="See times with ${p.name}"><b>${p.short}</b><span class="bits"><span>${p.years} years’ experience</span>${stars(id) ? `<span>${stars(id)}</span>` : ""}${freeFrom(id)}</span>${icon("arrow")}</a></li>`;
+};
+const team = (audience) => biz.practitioners.filter((p) => p.servesAudience === audience).map((p) => p.id);
+export const people = (audience) => `<ul class="who">${team(audience).map((id) => who(id, `${audience === "Women" ? "women" : "men"}-10`)).join("")}</ul>`;
+export const cost = (id, label) => { const s = service_(id); return ext(book(id), `<b>${s.price}</b><span><strong>${label}</strong><em>${s.durationMinutes} minutes${s.cups ? "" : ", more areas"}</em></span>${icon("arrow")}`); };
+export const costs = (audience) => { const key = audience === "Women" ? "women" : "men"; return `<div class="cost">${cost(`${key}-10`, "Up to 10 cups")}${cost(`${key}-full`, "Full body cupping")}</div>`; };
+export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `Soonest time for ${key}${note ? `<small>${s.price} · ${s.cups.toLowerCase()}</small>` : ""}`, "btn soon"); };
+
+export const side = (audience) => `<div class="side" id="book-${audience.toLowerCase()}"><h3>${audience}</h3>
+${soonest(audience)}
+<p class="or">Or choose who you see</p>
+${people(audience)}
+${costs(audience)}</div>`;
+export const freshaNote = (men = true) => `<div class="note"><p><strong>Next you see live times on Fresha.</strong> The page says Sincerity Ruqyah Centre. That is us, at the same address.${men ? " It calls our men “Imam” because they also serve the centre. You are booking cupping." : ""}</p></div>`;
+
+const DAYNAMES = ["17th", "19th", "21st"];
+export const moons = ({lazy = true} = {}) => {
+  const [name, ...days] = sunnah.months[0];
+  return `<div class="moons" data-sunnah='${esc(JSON.stringify(sunnah.months)).replace(/&quot;/g, '"').replace(/'/g, "&#39;")}'>
+${days.map((iso, i) => `<div><img src="/assets/img/moon-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span></div>`).join("\n")}
+</div>`;
+};
+export const qa = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><div>${a.map((t) => `<p>${t}</p>`).join("")}</div></details>`).join("\n");
+
+/** Edge colours of every picture, measured by the exporter, so a page can carry on from its picture. */
+const edges = JSON.parse(fs.readFileSync(path.join(root, "data/pictures.json"), "utf8"));
+const two = (n) => String(n).padStart(2, "0");
+/** Page opening: the same clear cup at another hour of the day. hour 0 is night, 54 is morning. */
+export const opening = ({hour, h1, lead, extra = "", sky = "night", cls = ""}) => {
+  const tall = Math.round((hour / 54) * 46);
+  const e = edges[`hour-${two(hour)}`];
+  return `<section class="head${hour === 54 ? " flow-on" : ""}${cls ? ` ${cls}` : ""}" data-sky="${sky}" data-clear style="${hour === 54 ? `--floor:${e.wide};--floor-tall:${e.tall};` : ""}background-color:${e.sky}">
+<picture><source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/film/tall-${two(tall)}.avif" width="960" height="1440"><source type="image/avif" srcset="/assets/img/film/wide-${two(hour)}.avif"><img src="/assets/img/hour-${two(hour)}.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+<div class="head-in"><h1>${h1}</h1>
+<p class="lead">${lead}</p>
+${extra}</div>
+</section>`;
+};
+/** Page opening without a picture, on a plain sky. */
+export const plainOpening = ({h1, lead = "", extra = "", sky = "day", cls = ""}) => `<section class="head plain${cls ? ` ${cls}` : ""}" data-sky="${sky}" data-clear>
+<div class="head-in"><h1>${h1}</h1>
+${lead ? `<p class="lead">${lead}</p>` : ""}
+${extra}</div>
+</section>`;
+/** Heading on the left, words on the right. */
+export const row = (title, body, id = "") => `<section class="row"${id ? ` id="${id}"` : ""}><h2>${title}</h2><div>${body}</div></section>`;
+export const list = (items, cls = "list") => `<ul class="${cls}">${items.map((text) => `<li>${text}</li>`).join("")}</ul>`;
+/** Time passing: each step is a band of the sky, from night to morning. Light words only ever sit on NIGHT colours and dark words on MORNING colours; the change happens in an empty strip. */
+const NIGHT = ["#0a1030", "#1b2465", "#37398c", "#6a5298"], TURN = "#a06f9a", MORNING = ["#d09197", "#f3b793", "#fbdcb0", "#fdf3e2", "#ffffff"];
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const between = (colours, at) => { const x = at * (colours.length - 1), i = Math.min(Math.floor(x), colours.length - 2), a = rgb(colours[i]), b = rgb(colours[i + 1]); return `#${a.map((v, k) => Math.round(v + (b[k] - v) * (x - i)).toString(16).padStart(2, "0")).join("")}`; };
+export const skyline = (steps) => {
+  const dark = Math.floor(steps.length / 2);
+  return `<ol class="skyline">
+${steps.map(([when, body], i) => {
+    const night = i < dark, n = night ? i : i - dark, of = night ? dark : steps.length - dark, colours = night ? NIGHT : MORNING;
+    const from = between(colours, n / of), to = between(colours, (n + 1) / of);
+    const paint = night && i === dark - 1 ? `${from},${to} calc(100% - 7rem),${TURN}` : i === dark ? `${TURN},${from} 5rem,${to}` : `${from},${to}`;
+    return `<li class="${night ? "dark" : "pale"}${i === dark - 1 ? " turn" : ""}" data-sky="${night ? "night" : "day"}" data-tint="${between(colours, (n + .5) / of)}" style="background-image:linear-gradient(${paint})"><div class="wrap"><h2>${when}</h2><div>${body}</div></div></li>`;
+  }).join("\n")}
+</ol>`;
+};
+export const table = ({caption, head, rows, cls = ""}) => `<div class="scroll"><table${cls ? ` class="${cls}"` : ""}><caption>${caption}</caption><thead><tr>${head.map((t) => `<th scope="col">${t}</th>`).join("")}</tr></thead>
+<tbody>${rows.map((r) => { const cells = Array.isArray(r) ? r : r.cells; return `<tr${r.attrs ? ` ${r.attrs}` : ""}>${cells.map((c, i) => (i ? `<td data-label="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`; }).join("\n")}</tbody></table></div>`;
+/** The last thing on every page: book, or ask. */
+export const closing = ({title = "Put it down for a while.", buttons = pick(), line = `A question first? ${ext(wa("Hello, I have a question about cupping."), "Message us on WhatsApp")}`} = {}) => `<section class="night last" data-sky="night"><div class="wrap">
+<h2>${title}</h2>
+${buttons}
+<p>${line}</p>
+</div></section>`;
+export const checkedLine = (iso, extra = "") => `<p class="checked">Written by Sincerity Cupping Clinic. Last checked <time datetime="${iso}">${plainDate(iso)}</time>.${extra ? ` ${extra}` : ""}</p>`;
+export const next = (items) => `<nav class="next" aria-label="Read next"><ul>${items.map(([href, title, text]) => `<li>${link(href, `<b>${title}</b><span>${text}</span>${icon("arrow")}`)}</li>`).join("")}</ul></nav>`;
+export {fullDate};

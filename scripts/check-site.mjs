@@ -1,42 +1,39 @@
+// Reads the finished site and stops the release if anything is broken, missing or not allowed.
+// Usage: node scripts/check-site.mjs [folder]. "." checks the source folder, "dist" checks what goes live.
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import {claimRules} from "./claim-rules.mjs";
 
 const requestedRoot = process.argv[2] || ".";
 const root = path.resolve(process.cwd(), requestedRoot);
 const origin = "https://sinceritycupping.co.uk";
+const clinicId = `${origin}/#clinic`;
+const businessTypes = new Set(["LocalBusiness", "HealthAndBeautyBusiness", "MedicalBusiness", "MedicalClinic", "Organization"]);
+const notFoundTarget = "/__not-found__";
 const htmlFiles = [];
 const errors = [];
-const areaNames = new Map([
-  ["streatham", "Streatham"],
-  ["streatham-hill", "Streatham Hill"],
-  ["streatham-common", "Streatham Common"],
-  ["balham", "Balham"],
-  ["brixton", "Brixton"],
-  ["tooting", "Tooting"],
-  ["clapham", "Clapham"],
-  ["norbury", "Norbury"],
-  ["tulse-hill", "Tulse Hill"],
-  ["west-norwood", "West Norwood"],
-  ["herne-hill", "Herne Hill"],
-  ["dulwich", "Dulwich"],
-  ["crystal-palace", "Crystal Palace"],
-  ["mitcham", "Mitcham"],
-  ["colliers-wood", "Colliers Wood"],
-]);
-const expectedAreaUserRoutes = new Set([...areaNames.keys()].map((slug) => `/areas/${slug}/`));
-const expectedPublishedAreaRoutes = new Set(["/areas/", ...expectedAreaUserRoutes]);
-const expectedIndexableAreaRoutes = new Set(["/areas/"]);
-const expectedIndexableRouteCount = 36;
-const forbiddenPublishedContent = [
-  ["remote Google Font", /fonts\.googleapis\.com|fonts\.gstatic\.com/i],
-  ["aggregate rating", /"(?:aggregateRating|ratingValue|reviewCount)"\s*:/i],
-  ["verified review wording", /\b100\+\s+verified reviews\b/i],
-  ["unsupported insurance claim", /\bfully insured hijama clinic\b|\b(?:fully\s+)?insured wet cupping\b|\bfull insurance (?:means|signals)\b/i],
-  ["unsupported sterile claim", /\bsterile (?:equipment|cups?|blades?|lancets?)\b/i],
-  ["unsupported exclusive setting claim", /\b(?:female|women|woman|male|men|man)[ -]only\s+(?:environment|setting|clinic|room|space|premises)\b|\b(?:environment|setting|clinic|room|space|premises)\s+(?:is\s+)?(?:reserved\s+)?(?:exclusively|only)\s+for\s+(?:women|men|female|male)\b/i],
-  ["unsupported practitioner experience claim", /\b(?:combined|together|between (?:the|both) practitioners?)\b[^.!?]{0,80}\b(?:\d{2,}\+?|twenty|thirty|forty|fifty|sixty)\s+years?\b/i],
+
+// Every page for search engines. A page that is not here cannot go live, and a page that is here cannot go missing.
+const expectedRoutes = [
+  "/",
+  "/womens-hijama/",
+  "/mens-hijama/",
+  "/services/",
+  "/full-body-cupping/",
+  "/first-visit/",
+  "/sunnah-days/",
+  "/contact/",
+  "/areas/",
+  "/about/",
+  "/is-hijama-safe/",
+  "/what-is-hijama/",
+  "/articles/how-to-prepare-for-hijama/",
+  "/aftercare/",
+  "/blog/",
+  "/privacy/",
 ];
+const expectedRouteCount = expectedRoutes.length;
 
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
@@ -91,18 +88,30 @@ function schemaNodes(document) {
   return Array.isArray(document?.["@graph"]) ? document["@graph"] : [document];
 }
 
-function containsSchemaKey(value, key) {
-  if (Array.isArray(value)) return value.some((item) => containsSchemaKey(item, key));
-  if (!value || typeof value !== "object") return false;
-  return Object.hasOwn(value, key) || Object.values(value).some((child) => containsSchemaKey(child, key));
+/** Every object inside the structured data, however deep. */
+function schemaObjects(value) {
+  if (Array.isArray(value)) return value.flatMap(schemaObjects);
+  if (!value || typeof value !== "object") return [];
+  return [value, ...Object.values(value).flatMap(schemaObjects)];
 }
 
-function containsSchemaType(value, types) {
-  if (Array.isArray(value)) return value.some((item) => containsSchemaType(item, types));
-  if (!value || typeof value !== "object") return false;
-  const ownTypes = Array.isArray(value["@type"]) ? value["@type"] : [value["@type"]];
-  if (ownTypes.some((type) => types.has(type))) return true;
-  return Object.values(value).some((child) => containsSchemaType(child, types));
+function typesOf(node) {
+  return [node["@type"]].flat().filter(Boolean);
+}
+
+/** One clinic, one address, and no reference to something the page does not describe. */
+function inspectSchemaEntities(nodes, file) {
+  const objects = schemaObjects(nodes);
+  const businesses = objects.filter((item) => typesOf(item).some((type) => businessTypes.has(type)));
+  if (businesses.length !== 1 || businesses[0]["@id"] !== clinicId) {
+    report(file, `must describe exactly one business entity, ${clinicId}, and never a second LocalBusiness or HealthAndBeautyBusiness; found ${businesses.map((item) => item["@id"] || item.name).join(", ") || "none"}`);
+  }
+  const addresses = objects.filter((item) => typesOf(item).includes("PostalAddress"));
+  if (addresses.length !== 1 || addresses[0] !== businesses[0]?.address) report(file, "must carry the clinic address once, inside the clinic entity");
+  const described = new Set(objects.filter((item) => item["@id"] && Object.keys(item).length > 1).map((item) => item["@id"]));
+  for (const item of objects) {
+    if (item["@id"] && Object.keys(item).length === 1 && !described.has(item["@id"])) report(file, `JSON-LD refers to ${item["@id"]}, which this page does not describe`);
+  }
 }
 
 function markdownInternalRoutes(markup) {
@@ -132,20 +141,30 @@ function namedShellRegions(html) {
   ].filter(Boolean);
 }
 
+function inspectClaims(text, label) {
+  for (const [name, pattern] of claimRules) {
+    const found = text.match(pattern)?.[0];
+    if (found) errors.push(`${label}: contains forbidden ${name}: "${found}"`);
+  }
+}
+
+const idsByFile = new Map();
+function hasId(file, id) {
+  if (!idsByFile.has(file)) idsByFile.set(file, new Set([...fs.readFileSync(file, "utf8").matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])));
+  return idsByFile.get(file).has(id);
+}
+
 walk(root);
 htmlFiles.sort();
 
 const indexableCanonicals = [];
-const schemaByRoute = new Map();
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const filePath = relative(file);
   const route = routeForFile(file);
-  const isAreaUserEndpoint = expectedAreaUserRoutes.has(route);
   const robotsTags = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .filter((tag) => attribute(tag[0], "name")?.toLowerCase() === "robots");
-  const robotsTag = robotsTags[0]?.[0];
-  const robotsContent = attribute(robotsTag || "", "content") || "";
+  const robotsContent = attribute(robotsTags[0]?.[0] || "", "content") || "";
   const noindex = /(?:^|[,\s])noindex(?:$|[,\s])/i.test(robotsContent);
   const isPreview = filePath.startsWith("preview/");
   const isNotFound = filePath === "404.html";
@@ -166,6 +185,11 @@ for (const file of htmlFiles) {
     for (const href of internalAnchorHrefs(html)) {
       if (/(?:^|\/)index\.html(?:$|[?#])/i.test(href)) report(file, `internal href must be extensionless: ${href}`);
       if (!/^(?:https?:|tel:|mailto:|#|\/)/i.test(href)) report(file, `internal href must be root-relative: ${href}`);
+      const [place, id] = href.split("#");
+      if (id && (place === "" || (place.startsWith("/") && !place.startsWith("//")))) {
+        const target = place === "" ? file : targetForRootRelative(place);
+        if (target && fs.existsSync(target) && !hasId(target, id)) report(file, `link goes to a missing part of the page: ${href}`);
+      }
     }
     for (const href of [...html.matchAll(/\bhref="([^"]+)"/gi)].map((match) => match[1])) {
       if (!href.startsWith("/") || href.startsWith("//")) continue;
@@ -184,33 +208,34 @@ for (const file of htmlFiles) {
         if (target && !fs.existsSync(target)) report(file, `unresolved root-relative image: ${src}`);
       }
     }
-    for (const [label, pattern] of forbiddenPublishedContent) {
-      if (pattern.test(html)) report(file, `contains forbidden ${label}`);
+    const otherFiles = [
+      ...[...html.matchAll(/\bsrcset="([^"]+)"/gi)].flatMap((match) => match[1].split(",").map((part) => part.trim().split(/\s+/)[0])),
+      ...[...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map((match) => match[1]),
+    ];
+    for (const src of otherFiles) {
+      const target = src.startsWith("/") ? targetForRootRelative(src) : null;
+      if (!target || !fs.existsSync(target)) report(file, `unresolved picture or script: ${src}`);
     }
+    inspectClaims(html, filePath);
     for (const region of namedShellRegions(html)) {
       if (/oiid=sv%3A\d+/i.test(region)) report(file, "generic shell hardwires a service-specific booking route");
     }
   }
 
-  if (isAreaUserEndpoint) {
-    if (robotsTags.length !== 1) report(file, `expected one robots tag, found ${robotsTags.length}`);
-    if (robotsContent !== "noindex, follow") report(file, `locality endpoint robots must be exactly noindex, follow; found ${robotsContent || "none"}`);
-  }
-
-  if (noindex && !isAreaUserEndpoint) {
+  if (noindex) {
     if (!isNotFound && !isPreview) report(file, "unexpected noindex page");
     continue;
   }
 
-  if (isAreaUserEndpoint && !noindex) report(file, "locality endpoint must be noindex, follow");
   if (isNotFound) report(file, "404 must remain noindex");
+  if (robotsTags.length > 1) report(file, `expected at most one robots tag, found ${robotsTags.length}`);
   if (canonicalTags.length !== 1) {
     report(file, `expected one canonical, found ${canonicalTags.length}`);
   } else {
     const canonical = attribute(canonicalTags[0][0], "href");
     const expected = `${origin}${route}`;
     if (canonical !== expected) report(file, `canonical must be self-referential (${expected}), found ${canonical}`);
-    if (!noindex) indexableCanonicals.push(canonical);
+    indexableCanonicals.push(canonical);
   }
 
   const jsonScripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
@@ -225,78 +250,38 @@ for (const file of htmlFiles) {
       report(file, `invalid JSON-LD block ${index + 1}: ${error.message}`);
     }
   });
-  schemaByRoute.set(route, nodes);
+  inspectSchemaEntities(nodes, file);
 }
 
 const canonicalSet = new Set(indexableCanonicals);
-const canonicalRoutes = new Set([...canonicalSet].map((canonical) => new URL(canonical).pathname));
-const builtAreaRoutes = new Set(htmlFiles.map(routeForFile).filter((route) => route.startsWith("/areas/")));
-const indexableAreaRoutes = new Set([...canonicalRoutes].filter((route) => route.startsWith("/areas/")));
-if (canonicalSet.size !== expectedIndexableRouteCount) {
-  errors.push(`expected exactly ${expectedIndexableRouteCount} indexable canonical routes, found ${canonicalSet.size}`);
+const expectedSet = new Set(expectedRoutes.map((route) => `${origin}${route}`));
+const builtRoutes = new Set(htmlFiles.map(routeForFile).filter((route) => !route.startsWith("/preview/") && route !== "/404.html"));
+if (canonicalSet.size !== expectedRouteCount) {
+  errors.push(`expected exactly ${expectedRouteCount} indexable canonical routes, found ${canonicalSet.size}`);
 }
-for (const route of expectedPublishedAreaRoutes) {
-  if (!builtAreaRoutes.has(route)) errors.push(`missing exact published area route: ${route}`);
-}
-for (const route of builtAreaRoutes) {
-  if (!expectedPublishedAreaRoutes.has(route)) errors.push(`unexpected area route outside exact hub and locality set: ${route}`);
-}
-for (const route of expectedIndexableAreaRoutes) {
-  if (!indexableAreaRoutes.has(route)) errors.push(`missing exact indexable area route: ${route}`);
-}
-for (const route of indexableAreaRoutes) {
-  if (!expectedIndexableAreaRoutes.has(route)) errors.push(`locality endpoint must not be indexable: ${route}`);
-}
-
-for (const [slug, name] of areaNames) {
-  const route = `/areas/${slug}/`;
-  const nodes = schemaByRoute.get(route) || [];
-  const services = nodes.filter((node) => node?.["@type"] === "Service");
-  const breadcrumbs = nodes.filter((node) => node?.["@type"] === "BreadcrumbList");
-  const duplicatesBusiness = nodes.some((node) => containsSchemaType(
-    node,
-    new Set(["LocalBusiness", "HealthAndBeautyBusiness"]),
-  ));
-  if (nodes.length !== 2) errors.push(`${route}: expected only one Service and one BreadcrumbList schema node`);
-  if (services.length !== 1) errors.push(`${route}: expected exactly one Service schema node`);
-  if (breadcrumbs.length !== 1) errors.push(`${route}: expected exactly one BreadcrumbList schema node`);
-  if (duplicatesBusiness) errors.push(`${route}: must not duplicate a LocalBusiness or HealthAndBeautyBusiness entity`);
-  if (nodes.some((node) => containsSchemaKey(node, "address"))) errors.push(`${route}: must not duplicate a clinic address`);
-
-  const [service] = services;
-  if (service) {
-    if (service["@id"] !== `${origin}${route}#service`) errors.push(`${route}: Service @id is incorrect`);
-    if (service.serviceType !== "Wet cupping") errors.push(`${route}: Service serviceType must be Wet cupping`);
-    if (service.url !== `${origin}${route}`) errors.push(`${route}: Service URL is incorrect`);
-    if (JSON.stringify(service.areaServed) !== JSON.stringify({"@type": "Place", name})) errors.push(`${route}: Service areaServed is incorrect`);
-    if (JSON.stringify(service.provider) !== JSON.stringify({"@id": `${origin}/#clinic`})) errors.push(`${route}: Service provider must reference ${origin}/#clinic`);
-  }
-
-  const [breadcrumb] = breadcrumbs;
-  if (breadcrumb) {
-    const actual = breadcrumb.itemListElement?.map(({position, name: itemName, item}) => ({position, name: itemName, item}));
-    const expected = [
-      {position: 1, name: "Home", item: `${origin}/`},
-      {position: 2, name: "Areas", item: `${origin}/areas/`},
-      {position: 3, name, item: `${origin}${route}`},
-    ];
-    if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push(`${route}: BreadcrumbList items are incorrect`);
-  }
-}
+for (const canonical of expectedSet) if (!canonicalSet.has(canonical)) errors.push(`missing exact indexable route: ${canonical}`);
+for (const canonical of canonicalSet) if (!expectedSet.has(canonical)) errors.push(`unexpected indexable route: ${canonical}`);
+for (const route of builtRoutes) if (!expectedRoutes.includes(route)) errors.push(`unexpected page outside the exact list: ${route}`);
+for (const route of expectedRoutes) if (!builtRoutes.has(route)) errors.push(`missing exact published page: ${route}`);
 
 const robotsPath = path.join(root, "robots.txt");
 const sitemapPath = path.join(root, "sitemap.xml");
+const redirectsPath = path.join(root, "_redirects");
+const calendarPath = path.join(root, "sunnah-days.ics");
 if (!fs.existsSync(robotsPath)) errors.push("missing robots.txt");
 if (!fs.existsSync(sitemapPath)) errors.push("missing sitemap.xml");
+if (!fs.existsSync(redirectsPath)) errors.push("missing _redirects");
+if (!fs.existsSync(calendarPath)) errors.push("missing sunnah-days.ics");
 for (const filename of ["llms.txt", "llms-full.txt"]) {
   const llmsPath = path.join(root, filename);
   if (!fs.existsSync(llmsPath)) {
     errors.push(`missing ${filename}`);
     continue;
   }
-  const routes = markdownInternalRoutes(fs.readFileSync(llmsPath, "utf8"));
+  const text = fs.readFileSync(llmsPath, "utf8");
+  const routes = markdownInternalRoutes(text);
   const routeSet = new Set(routes);
-  if (routes.length !== expectedIndexableRouteCount) errors.push(`${filename} must contain exactly ${expectedIndexableRouteCount} canonical route links, found ${routes.length}`);
+  if (routes.length !== expectedRouteCount) errors.push(`${filename} must contain exactly ${expectedRouteCount} canonical route links, found ${routes.length}`);
   if (routes.length !== routeSet.size) errors.push(`${filename} contains duplicate canonical route links`);
   for (const canonical of canonicalSet) {
     if (!routeSet.has(canonical)) errors.push(`${filename} missing canonical route: ${canonical}`);
@@ -304,6 +289,7 @@ for (const filename of ["llms.txt", "llms-full.txt"]) {
   for (const route of routeSet) {
     if (!canonicalSet.has(route)) errors.push(`${filename} contains a non-canonical internal route: ${route}`);
   }
+  inspectClaims(text, filename);
 }
 
 if (fs.existsSync(robotsPath) && /Disallow:\s*\/(?:\s|$)/im.test(fs.readFileSync(robotsPath, "utf8"))) {
@@ -313,9 +299,9 @@ if (fs.existsSync(robotsPath) && /Disallow:\s*\/(?:\s|$)/im.test(fs.readFileSync
 if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  if (sitemapUrls.length !== expectedIndexableRouteCount) errors.push(`sitemap must contain exactly ${expectedIndexableRouteCount} URLs, found ${sitemapUrls.length}`);
+  if (sitemapUrls.length !== expectedRouteCount) errors.push(`sitemap must contain exactly ${expectedRouteCount} URLs, found ${sitemapUrls.length}`);
   if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push("sitemap contains duplicate URLs");
-  if (new Set(indexableCanonicals).size !== indexableCanonicals.length) errors.push("published HTML contains duplicate canonicals");
+  if (canonicalSet.size !== indexableCanonicals.length) errors.push("published HTML contains duplicate canonicals");
 
   const sitemapSet = new Set(sitemapUrls);
   for (const canonical of canonicalSet) if (!sitemapSet.has(canonical)) errors.push(`canonical missing from sitemap: ${canonical}`);
@@ -334,18 +320,43 @@ if (fs.existsSync(sitemapPath)) {
   if (sitemapSet.has(`${origin}/404.html`)) errors.push("404 must stay out of sitemap");
 }
 
+// Redirects win over files at Cloudflare, so a live page must never be a source, and every old address must arrive in one step.
+if (fs.existsSync(redirectsPath)) {
+  const rules = fs.readFileSync(redirectsPath, "utf8").split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"))
+    .map((line) => line.split(/\s+/));
+  const sources = new Set();
+  for (const [source, target, status] of rules) {
+    if (sources.has(source)) errors.push(`_redirects lists ${source} twice`);
+    sources.add(source);
+    if (!source.startsWith("/")) continue;
+    if (builtRoutes.has(source) || builtRoutes.has(`${source}/`)) errors.push(`_redirects would hide a live page: ${source}`);
+    if (target === notFoundTarget) {
+      if (status !== "302") errors.push(`_redirects guard must use 302: ${source}`);
+    } else {
+      if (status !== "301") errors.push(`_redirects must use 301 for a moved page: ${source}`);
+      if (!builtRoutes.has(target.split("#")[0])) errors.push(`_redirects target is not a live page: ${source} to ${target}`);
+    }
+  }
+  for (const [source, target] of rules) if (sources.has(target)) errors.push(`_redirects makes a chain: ${source} to ${target}`);
+  if (fs.existsSync(path.join(root, notFoundTarget.slice(1)))) errors.push(`${notFoundTarget} must not exist`);
+}
+
+// The pages are made from site/ and data/, so the same rules hold there.
 if (requestedRoot === ".") {
-  for (const sourcePath of ["data/area-pages.json", "scripts/generate-areas.mjs"]) {
-    const absolute = path.join(root, sourcePath);
-    if (!fs.existsSync(absolute)) {
-      errors.push(`missing maintained area source: ${sourcePath}`);
-      continue;
+  const sources = ["site/pages", "site/lib", "data"].flatMap((folder) => {
+    const directory = path.join(root, folder);
+    if (!fs.existsSync(directory)) {
+      errors.push(`missing maintained source folder: ${folder}`);
+      return [];
     }
-    const source = fs.readFileSync(absolute, "utf8");
+    return fs.readdirSync(directory).filter((name) => /\.(?:mjs|json)$/.test(name)).map((name) => `${folder}/${name}`);
+  });
+  for (const sourcePath of sources) {
+    const source = fs.readFileSync(path.join(root, sourcePath), "utf8");
     if (/href=["'][^"']*index\.html/i.test(source)) errors.push(`${sourcePath}: maintained template contains an unclean internal href`);
-    for (const [label, pattern] of forbiddenPublishedContent) {
-      if (pattern.test(source)) errors.push(`${sourcePath}: contains forbidden ${label}`);
-    }
+    inspectClaims(source, sourcePath);
   }
 }
 
@@ -354,4 +365,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Checked ${htmlFiles.length} HTML file(s). Metadata, routes, JSON-LD, clean links, sitemap and both LLM catalogues look OK.`);
+console.log(`Checked ${htmlFiles.length} HTML file(s). Pages, links, pictures, JSON-LD, claims, redirects, sitemap and both LLM catalogues look OK.`);

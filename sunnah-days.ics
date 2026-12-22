@@ -1,0 +1,475 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sincerity Cupping Clinic//Sunnah days for hijama//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sunnah days for hijama
+BEGIN:VEVENT
+UID:sunnah-day-2026-12-26@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Sunnah day for hijama: 17th of Rajab 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2026-12-28@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Sunnah day for hijama: 19th of Rajab 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2026-12-30@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Sunnah day for hijama: 21st of Rajab 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-01-25@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Sunnah day for hijama: 17th of Sha’ban 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-01-27@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Sunnah day for hijama: 19th of Sha’ban 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-01-29@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Sunnah day for hijama: 21st of Sha’ban 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-02-24@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Sunnah day for hijama: 17th of Ramadan 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-02-26@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Sunnah day for hijama: 19th of Ramadan 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-02-28@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Sunnah day for hijama: 21st of Ramadan 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-03-25@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Sunnah day for hijama: 17th of Shawwal 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-03-27@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Sunnah day for hijama: 19th of Shawwal 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-03-29@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Sunnah day for hijama: 21st of Shawwal 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-04-24@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Sunnah day for hijama: 17th of Dhu al-Qa’dah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-04-26@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Sunnah day for hijama: 19th of Dhu al-Qa’dah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-04-28@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Sunnah day for hijama: 21st of Dhu al-Qa’dah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-05-23@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Sunnah day for hijama: 17th of Dhu al-Hijjah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-05-25@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:Sunnah day for hijama: 19th of Dhu al-Hijjah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-05-27@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Sunnah day for hijama: 21st of Dhu al-Hijjah 1448
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-06-22@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Sunnah day for hijama: 17th of Muharram 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-06-24@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:Sunnah day for hijama: 19th of Muharram 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-06-26@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:Sunnah day for hijama: 21st of Muharram 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-07-21@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270722
+SUMMARY:Sunnah day for hijama: 17th of Safar 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-07-23@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Sunnah day for hijama: 19th of Safar 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-07-25@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Sunnah day for hijama: 21st of Safar 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-08-19@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:Sunnah day for hijama: 17th of Rabi al-Awwal 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-08-21@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Sunnah day for hijama: 19th of Rabi al-Awwal 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-08-23@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:Sunnah day for hijama: 21st of Rabi al-Awwal 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-09-18@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+SUMMARY:Sunnah day for hijama: 17th of Rabi al-Thani 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-09-20@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:Sunnah day for hijama: 19th of Rabi al-Thani 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-09-22@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+SUMMARY:Sunnah day for hijama: 21st of Rabi al-Thani 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-10-17@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:Sunnah day for hijama: 17th of Jumada al-Ula 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-10-19@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:Sunnah day for hijama: 19th of Jumada al-Ula 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-10-21@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+SUMMARY:Sunnah day for hijama: 21st of Jumada al-Ula 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-11-16@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:Sunnah day for hijama: 17th of Jumada al-Akhirah 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-11-18@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271119
+SUMMARY:Sunnah day for hijama: 19th of Jumada al-Akhirah 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-11-20@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Sunnah day for hijama: 21st of Jumada al-Akhirah 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-12-15@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Sunnah day for hijama: 17th of Rajab 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-12-17@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Sunnah day for hijama: 19th of Rajab 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sunnah-day-2027-12-19@sinceritycupping.co.uk
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:Sunnah day for hijama: 21st of Rajab 1449
+DESCRIPTION:Umm al-Qura calendar. Your mosque may differ by one day. Book
+  at https://sinceritycupping.co.uk/#book
+LOCATION:Sincerity Cupping Clinic\, 330 Streatham High Rd\, London SW16 6
+ HH
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,76 @@
+// The frame around every page: head, header, footer and the phone bar.
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import {biz, root, hours, ORIGIN, esc, wa, icon} from "./kit.mjs";
+import {graph} from "./schema.mjs";
+
+export const INLINE = 'document.documentElement.classList.add("js")';
+const key = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
+export const asset = (file) => `/${file}?v=${key(file)}`;
+
+export const MENU = [["/womens-hijama/", "Women"], ["/mens-hijama/", "Men"], ["/services/", "Prices"], ["/first-visit/", "First visit"], ["/sunnah-days/", "Sunnah days"], ["/contact/", "Find us"]];
+const MORE = [["/full-body-cupping/", "Full body cupping"], ["/aftercare/", "Aftercare"], ["/is-hijama-safe/", "Is hijama safe?"], ["/what-is-hijama/", "What is hijama?"], ["/about/", "Our team"], ["/areas/", "Getting here"], ["/blog/", "All guides"], ["/privacy/", "Privacy"]];
+const item = (route) => ([href, text]) => `<li><a href="${href}"${href === route ? ' aria-current="page"' : ""}>${text}</a></li>`;
+
+const head = (page) => `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<meta name="robots" content="${page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}">
+${page.noindex ? "" : `<link rel="canonical" href="${ORIGIN}${page.route}">\n`}<meta name="theme-color" content="${page.theme || "#060817"}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(biz.name)}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:url" content="${ORIGIN}${page.route}">
+<meta property="og:image" content="${ORIGIN}/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A clear cup in front of a full moon at night">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${asset("assets/css/style.css")}">
+<script>${INLINE}</script>
+<script src="${asset("assets/js/site.js")}" defer></script>
+${page.film ? `<script src="${asset("assets/js/film.js")}" defer></script>\n` : ""}${page.noindex ? "" : `<script type="application/ld+json">${JSON.stringify(graph(page)).replace(/</g, "\\u003c")}</script>\n`}</head>`;
+
+const header = (page) => `<a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-sky="${page.sky || "night"}">
+<a class="brand" href="/"><span class="disc"><img src="/assets/img/mark.svg" alt="" width="34" height="34"></span><span>Sincerity Cupping</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="lines" aria-hidden="true"></span>Menu</button>
+<nav class="menu" id="menu" aria-label="Main"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
+<a class="btn small" href="/#book">Book</a>
+</header>`;
+
+const footer = (page) => `<footer class="foot night" data-sky="night">
+<div class="wrap foot-in">
+<div><p class="foot-name">Sincerity Cupping Clinic</p>
+<address>${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}<br><a href="tel:${biz.telephone}">${biz.phone}</a> · <a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">WhatsApp</a></address>
+<p>Monday to Friday ${hours.week}<br>Saturday and Sunday ${hours.weekend}</p></div>
+<nav aria-label="Appointments"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
+<nav aria-label="More pages"><ul>${MORE.map(item(page.route)).join("")}</ul></nav>
+</div>
+<div class="wrap foot-small"><p>People of every faith and background are welcome. Cupping is complementary care and is not a replacement for medical advice, diagnosis or treatment. If you have a health condition, speak to your doctor first. <a href="https://www.nccih.nih.gov/health/cupping" rel="noopener">Independent safety information</a></p>
+<p>AXONIS LTD trading as Sincerity Cupping Clinic. Bookings run on Fresha under Sincerity Ruqyah Centre, at the same address. <a href="/contact/#accessibility">Accessibility help</a></p></div>
+</footer>
+<div class="mobile-bar" role="navigation" aria-label="Quick contact"><a href="tel:${biz.telephone}">${icon("phone")}Call</a><a href="${wa("Hello, I would like to book cupping.")}" rel="noopener">${icon("chat")}WhatsApp</a><a class="btn" href="/#book">Book</a></div>`;
+
+export const render = (page) => `${head(page)}
+<body class="${page.body || "inner"}">
+${header(page)}
+<main id="main" tabindex="-1">
+${page.main.trim()}
+</main>
+${footer(page)}
+</body>
+</html>
+`;

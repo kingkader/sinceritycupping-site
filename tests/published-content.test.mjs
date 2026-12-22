@@ -4,130 +4,22 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {after, before, test} from "node:test";
-import {fileURLToPath} from "node:url";
+import {anchors, clinicId, data, headingOf, htmlFilesUnder, jsonLd, mainOf, metaDescription, nodesOfType, origin, page, pageFiles, read, root, routes, schemaNodes, shellOf, titleOf, visibleText} from "./helpers.mjs";
+import {claimRules} from "../scripts/claim-rules.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const origin = "https://sinceritycupping.co.uk";
-const business = JSON.parse(fs.readFileSync(path.join(root, "data", "business.json"), "utf8"));
-const destinationPlaceId = "ChIJ6-vLLJQHdkgRPrnWnRsH6_Q";
-const hubDirectionsUrl = `https://www.google.com/maps/dir/?${new URLSearchParams({
-  api: "1",
-  destination: "330 Streatham High Rd, London SW16 6HH",
-  destination_place_id: destinationPlaceId,
-}).toString()}`.replaceAll("&", "&amp;");
 const publicEntries = [
-  "index.html",
-  "404.html",
-  "about",
-  "areas",
-  "articles",
-  "assets",
-  "blog",
-  "contact",
-  "privacy",
-  "services",
-  "apple-touch-icon.png",
-  "favicon.ico",
-  "favicon.svg",
-  "icon.svg",
-  "robots.txt",
-  "sitemap.xml",
-  "llms.txt",
-  "llms-full.txt",
-  "_headers",
-  "_redirects",
+  ...new Set(pageFiles.map((file) => file.split("/")[0])), "assets", "apple-touch-icon.png", "favicon.ico", "favicon.svg", "icon.svg", "robots.txt", "sitemap.xml", "sunnah-days.ics", "llms.txt", "llms-full.txt", "_headers", "_redirects",
 ];
-
-const areas = [
-  ["streatham", "Streatham"],
-  ["streatham-hill", "Streatham Hill"],
-  ["streatham-common", "Streatham Common"],
-  ["balham", "Balham"],
-  ["brixton", "Brixton"],
-  ["tooting", "Tooting"],
-  ["clapham", "Clapham"],
-  ["norbury", "Norbury"],
-  ["tulse-hill", "Tulse Hill"],
-  ["west-norwood", "West Norwood"],
-  ["herne-hill", "Herne Hill"],
-  ["dulwich", "Dulwich"],
-  ["crystal-palace", "Crystal Palace"],
-  ["mitcham", "Mitcham"],
-  ["colliers-wood", "Colliers Wood"],
-];
-
-const articleSlugs = [
-  "how-to-prepare-for-hijama",
-  "sunnah-days-for-hijama",
-  "what-happens-during-wet-cupping",
-  "what-to-do-after-hijama",
-  "who-should-not-have-hijama",
-  "can-i-drive-after-hijama",
-  "clean-hijama-clinic-south-london",
-  "cupping-dulwich",
-  "cupping-therapy-clapham",
-  "female-hijama-therapist-south-london",
-  "first-hijama-appointment-streatham",
-  "hijama-aftercare-london",
-  "hijama-brixton",
-  "hijama-cost-london",
-  "hijama-crystal-palace",
-  "hijama-norbury",
-  "hijama-vs-dry-cupping",
-  "hijama-vs-massage",
-  "hijama-west-norwood",
-  "insured-hijama-clinic-streatham",
-  "male-hijama-therapist-south-london",
-  "mens-hijama-south-london",
-  "wet-cupping-balham",
-  "wet-cupping-herne-hill",
-  "wet-cupping-men-women-south-london",
-  "wet-cupping-tooting",
-  "wet-cupping-tulse-hill",
-  "what-to-wear-hijama",
-  "women-only-hijama-south-london",
-];
-
-const indexableRoutes = [
-  "/",
-  "/services/",
-  "/about/",
-  "/contact/",
-  "/blog/",
-  "/privacy/",
-  ...articleSlugs.map((slug) => `/articles/${slug}/`),
-  "/areas/",
-];
-const areaUserRoutes = areas.map(([slug]) => `/areas/${slug}/`);
-
-const forbiddenPublishedContent = [
-  /fonts\.googleapis\.com|fonts\.gstatic\.com/i,
-  /"aggregateRating"\s*:/i,
-  /"ratingValue"\s*:/i,
-  /"reviewCount"\s*:/i,
-  /\b100\+\s+verified reviews\b/i,
-  /\bfully insured hijama clinic\b/i,
-  /\b(?:fully\s+)?insured wet cupping\b/i,
-  /\bfull insurance (?:means|signals)\b/i,
-  /\bsterile (?:equipment|cups?|blades?|lancets?)\b/i,
-  /\b(?:female|women|woman|male|men|man)[ -]only\s+(?:environment|setting|clinic|room|space|premises)\b/i,
-  /\b(?:environment|setting|clinic|room|space|premises)\s+(?:is\s+)?(?:reserved\s+)?(?:exclusively|only)\s+for\s+(?:women|men|female|male)\b/i,
-  // single-practitioner years are owner-stated facts (11 Nov 2026); combined claims stay banned
-  /\b(?:combined|together|between (?:the|both) practitioners?)\b[^.!?]{0,80}\b(?:\d{2,}\+?|twenty|thirty|forty|fifty|sixty)\s+years?\b/i,
-];
+const canonical = (route) => `${origin}${route}`;
+const noindex = (html) => /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
 
 let fixture;
 let builtRoot;
 
 before(() => {
   fixture = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-published-"));
-  for (const entry of publicEntries) {
-    fs.cpSync(path.join(root, entry), path.join(fixture, entry), {recursive: true});
-  }
-  execFileSync(process.execPath, [path.join(root, "scripts", "build-site.mjs"), fixture], {
-    cwd: root,
-    encoding: "utf8",
-  });
+  for (const entry of publicEntries) fs.cpSync(path.join(root, entry), path.join(fixture, entry), {recursive: true});
+  execFileSync(process.execPath, [path.join(root, "scripts", "build-site.mjs"), fixture], {cwd: root, encoding: "utf8"});
   builtRoot = path.join(fixture, "dist");
 });
 
@@ -135,604 +27,257 @@ after(() => {
   if (fixture) fs.rmSync(fixture, {recursive: true, force: true});
 });
 
-function walkHtml(directory) {
-  return fs.readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
-    if (["node_modules", ".git", "dist"].includes(entry.name)) return [];
-    const absolute = path.join(directory, entry.name);
-    if (entry.isDirectory()) return walkHtml(absolute);
-    return entry.isFile() && entry.name.endsWith(".html") ? [absolute] : [];
-  });
-}
-
-function readFrom(directory, relativePath) {
-  return fs.readFileSync(path.join(directory, relativePath), "utf8");
-}
-
-function routeForFile(file, directory = builtRoot) {
-  const relative = path.relative(directory, file).split(path.sep).join("/");
-  if (relative === "index.html") return "/";
-  return `/${relative.replace(/index\.html$/, "")}`;
-}
-
-function fileForRoute(route, directory = builtRoot) {
-  if (route === "/") return path.join(directory, "index.html");
-  return path.join(directory, route.slice(1), "index.html");
-}
-
-function attribute(tag, name) {
-  return tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1];
-}
-
-function allJsonLd(markup, label = "document") {
-  return [...markup.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
-    .map((match, index) => {
-      try {
-        return JSON.parse(match[1]);
-      } catch (error) {
-        assert.fail(`${label}: JSON-LD block ${index + 1} is invalid: ${error.message}`);
-      }
-    });
-}
-
-function schemaNodes(documents) {
-  return documents.flatMap((document) => document["@graph"] || [document]);
-}
+const readFrom = (directory, relativePath) => fs.readFileSync(path.join(directory, relativePath), "utf8");
+const builtPages = () => htmlFilesUnder(builtRoot).map((file) => ({relative: path.relative(builtRoot, file).split(path.sep).join("/"), html: fs.readFileSync(file, "utf8")}));
+const routeOf = (relative) => (relative === "index.html" ? "/" : `/${relative.replace(/index\.html$/, "")}`);
+const targetOf = (href, directory = builtRoot) => {
+  const {pathname} = new URL(href, origin);
+  return path.join(directory, pathname.endsWith("/") ? `${pathname.slice(1)}index.html` : pathname.slice(1));
+};
 
 function assertNoEmptySchemaNames(value, label) {
-  if (Array.isArray(value)) {
-    for (const item of value) assertNoEmptySchemaNames(item, label);
-    return;
-  }
+  if (Array.isArray(value)) return value.forEach((item) => assertNoEmptySchemaNames(item, label));
   if (!value || typeof value !== "object") return;
-  if (Object.hasOwn(value, "name")) {
-    assert.equal(typeof value.name, "string", `${label}: schema name must be text`);
-    assert.ok(value.name.trim(), `${label}: empty schema name`);
-  }
-  for (const child of Object.values(value)) assertNoEmptySchemaNames(child, label);
-}
-
-function visibleText(markup) {
-  return markup
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&(?:rsquo|#8217|apos|#39);/g, "'")
-    .replace(/&(?:ndash|#8211);/g, "–")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function normalizedWords(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9£]+/g, " ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function shingles(value, size = 5) {
-  const words = normalizedWords(value);
-  return new Set(words.slice(0, Math.max(0, words.length - size + 1))
-    .map((_, index) => words.slice(index, index + size).join(" ")));
-}
-
-function jaccard(left, right) {
-  let intersection = 0;
-  for (const value of left) if (right.has(value)) intersection += 1;
-  const union = left.size + right.size - intersection;
-  return union === 0 ? 1 : intersection / union;
+  if (Object.hasOwn(value, "name")) assert.ok(typeof value.name === "string" && value.name.trim(), `${label}: empty schema name`);
+  Object.values(value).forEach((child) => assertNoEmptySchemaNames(child, label));
 }
 
 function sitemapEntries(markup) {
-  return [...markup.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>[\s\S]*?<\/url>/g)]
-    .map((match) => ({loc: match[1], lastmod: match[2]}));
+  return [...markup.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>[\s\S]*?<\/url>/g)].map((match) => ({loc: match[1], lastmod: match[2]}));
 }
 
 function markdownInternalRoutes(markup) {
-  return [...markup.matchAll(/\]\((https:\/\/sinceritycupping\.co\.uk[^)\s]*)\)/g)]
-    .map((match) => new URL(match[1]))
-    .filter((url) => url.origin === origin)
-    .map((url) => `${origin}${url.pathname}`);
+  return [...markup.matchAll(/\]\((https:\/\/sinceritycupping\.co\.uk[^)\s]*)\)/g)].map((match) => new URL(match[1])).map((url) => `${url.origin}${url.pathname}`);
 }
 
-function areaDirectionsUrl(name) {
-  const params = new URLSearchParams({
-    api: "1",
-    origin: `${name}, London`,
-    destination: "330 Streatham High Rd, London SW16 6HH",
-    destination_place_id: destinationPlaceId,
-  });
-  return `https://www.google.com/maps/dir/?${params.toString()}`.replaceAll("&", "&amp;");
-}
-
-function escapedHref(value) {
-  return value.replaceAll("&", "&amp;");
-}
-
-function makeCheckerFixture(t) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-checker-full-"));
-  fs.cpSync(builtRoot, directory, {recursive: true});
+/** A copy of the finished site to break on purpose. */
+function brokenCopy(t, change) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-checker-"));
   t.after(() => fs.rmSync(directory, {recursive: true, force: true}));
+  fs.cpSync(builtRoot, directory, {recursive: true});
+  const edit = (file, from, to) => {
+    const before = readFrom(directory, file);
+    const changed = before.replace(from, to);
+    assert.notEqual(changed, before, `the fixture did not change ${file}`);
+    fs.writeFileSync(path.join(directory, file), changed);
+  };
+  change({directory, edit});
   return directory;
 }
-
-function runChecker(directory) {
-  return spawnSync(process.execPath, [path.join(root, "scripts", "check-site.mjs"), directory], {
-    cwd: root,
-    encoding: "utf8",
-  });
+const runChecker = (directory) => spawnSync(process.execPath, [path.join(root, "scripts", "check-site.mjs"), directory], {cwd: root, encoding: "utf8"});
+function assertRefused(t, change, message, label = String(message)) {
+  const result = runChecker(brokenCopy(t, change));
+  assert.equal(result.status, 1, `the checker let this through: ${label}`);
+  assert.match(result.stderr, message, label);
 }
 
-function linkByText(markup, text) {
-  return [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
-    .find((match) => visibleText(match[2]) === text);
-}
+test("the build exposes exactly 16 indexable routes with complete self-consistent metadata", () => {
+  assert.equal(htmlFilesUnder(root).length, 18, "source HTML contract changed");
+  assert.deepEqual(builtPages().map(({relative}) => relative).sort(), [...pageFiles].sort(), "dist HTML contract changed");
+  const indexable = builtPages().filter(({html}) => !noindex(html));
+  assert.deepEqual(indexable.map(({relative}) => routeOf(relative)).sort(), [...routes].sort(), "indexable route contract changed");
 
-test("the build exposes exactly 36 indexable routes with complete self-consistent metadata", () => {
-  assert.equal(walkHtml(root).length, 53, "source HTML contract changed");
-  const builtFiles = walkHtml(builtRoot);
-  assert.equal(builtFiles.length, 52, "dist HTML contract changed");
-
-  const indexable = builtFiles.filter((file) => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(file, "utf8")));
-  assert.equal(indexable.length, 36, "indexable route contract changed");
-
-  for (const file of indexable) {
-    const relative = path.relative(builtRoot, file);
-    const html = fs.readFileSync(file, "utf8");
-    const route = routeForFile(file);
-    const expectedCanonical = `${origin}${route}`;
-    const titleTags = [...html.matchAll(/<title>[\s\S]*?<\/title>/gi)];
-    const descriptions = [...html.matchAll(/<meta\s+name="description"\s+content="[^"]+"\s*\/?\s*>/gi)];
-    const canonicals = [...html.matchAll(/<link\s+rel="canonical"\s+href="[^"]+"\s*\/?\s*>/gi)];
-    const h1s = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)];
-
+  for (const {relative, html} of indexable) {
     assert.match(html, /<html\s+lang="en-GB">/i, `${relative}: wrong or missing language`);
-    assert.equal(titleTags.length, 1, `${relative}: expected one title`);
-    assert.ok(visibleText(titleTags[0][0]).length >= 10, `${relative}: title is not useful`);
-    assert.equal(descriptions.length, 1, `${relative}: expected one meta description`);
-    assert.ok(attribute(descriptions[0][0], "content").length >= 40, `${relative}: description is too short`);
-    assert.equal(canonicals.length, 1, `${relative}: expected one canonical`);
-    assert.equal(attribute(canonicals[0][0], "href"), expectedCanonical, `${relative}: canonical is not self-referential`);
-    assert.equal(h1s.length, 1, `${relative}: expected one H1`);
-
-    const documents = allJsonLd(html, relative);
-    assert.ok(documents.length > 0, `${relative}: missing JSON-LD`);
-    for (const document of documents) assertNoEmptySchemaNames(document, relative);
-    for (const pattern of forbiddenPublishedContent) assert.doesNotMatch(html, pattern, `${relative}: forbidden published content`);
-    for (const href of [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((match) => match[1])) {
-      assert.doesNotMatch(href, /(?:^|\/)index\.html(?:$|[?#])/i, `${relative}: unclean internal href ${href}`);
+    for (const [name, pattern] of [["title", /<title>[\s\S]*?<\/title>/gi], ["description", /<meta\s+name="description"\s+content="[^"]+">/gi], ["canonical", /<link\s+rel="canonical"\s+href="[^"]+">/gi], ["H1", /<h1\b/gi]]) {
+      assert.equal((html.match(pattern) ?? []).length, 1, `${relative}: expected one ${name}`);
     }
+    assert.ok(titleOf(html).length >= 25 && titleOf(html).length <= 70, `${relative}: title length ${titleOf(html).length}`);
+    assert.ok(metaDescription(html).length >= 110 && metaDescription(html).length <= 165, `${relative}: description length ${metaDescription(html).length}`);
+    assert.equal(html.match(/<link rel="canonical" href="([^"]+)">/)[1], canonical(routeOf(relative)), `${relative}: canonical is not self-referential`);
+    const documents = jsonLd(html, relative);
+    assert.equal(documents.length, 1, `${relative}: one linked record`);
+    documents.forEach((document) => assertNoEmptySchemaNames(document, relative));
+    for (const [name, pattern] of claimRules) assert.doesNotMatch(html, pattern, `${relative}: ${name}`);
+    for (const {href} of anchors(html)) assert.doesNotMatch(href, /(?:^|\/)index\.html(?:$|[?#])/i, `${relative}: unclean internal href ${href}`);
   }
 });
 
 test("sitemap, indexable canonicals and built files have exact one-to-one route parity", () => {
-  const entries = sitemapEntries(readFrom(builtRoot, "sitemap.xml"));
-  const locs = entries.map(({loc}) => loc);
-  assert.equal(entries.length, 36);
-  assert.equal(new Set(locs).size, locs.length, "duplicate sitemap URL");
-  assert.deepEqual(new Set(locs), new Set(indexableRoutes.map((route) => `${origin}${route}`)));
-
-  const canonicalUrls = walkHtml(builtRoot)
-    .map((file) => fs.readFileSync(file, "utf8"))
-    .filter((html) => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html))
-    .map((html) => html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1]);
-  assert.deepEqual(new Set(locs), new Set(canonicalUrls));
-  assert.equal(canonicalUrls.length, new Set(canonicalUrls).size, "duplicate canonical URL");
-
-  for (const loc of locs) {
-    const route = new URL(loc).pathname;
-    assert.ok(fs.existsSync(fileForRoute(route)), `${loc}: no built index.html`);
-  }
-
+  const locs = sitemapEntries(readFrom(builtRoot, "sitemap.xml")).map(({loc}) => loc);
+  assert.deepEqual(locs, routes.map(canonical));
+  const canonicals = builtPages().filter(({html}) => !noindex(html)).map(({html}) => html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+  assert.deepEqual([...canonicals].sort(), [...locs].sort());
+  for (const loc of locs) assert.ok(fs.existsSync(targetOf(loc)), `${loc}: no built page`);
   const notFound = readFrom(builtRoot, "404.html");
-  assert.match(notFound, /<meta\s+name="robots"\s+content="[^"]*noindex/i);
-  assert.ok(!locs.includes(`${origin}/404.html`), "404 must stay out of sitemap");
+  assert.ok(noindex(notFound));
+  assert.doesNotMatch(notFound, /rel="canonical"|application\/ld\+json/, "the error page must not claim to be a page of its own");
 });
 
 test("both LLM route catalogues exactly match every canonical sitemap route", () => {
-  const expected = indexableRoutes.map((route) => `${origin}${route}`);
+  for (const filename of ["llms.txt", "llms-full.txt"]) assert.deepEqual(markdownInternalRoutes(readFrom(builtRoot, filename)), routes.map(canonical), `${filename}: route catalogue drift`);
+});
 
-  for (const filename of ["llms.txt", "llms-full.txt"]) {
-    const routes = markdownInternalRoutes(readFrom(builtRoot, filename));
-    assert.equal(routes.length, expected.length, `${filename}: route catalogue size drift`);
-    assert.equal(new Set(routes).size, routes.length, `${filename}: duplicate route catalogue entry`);
-    assert.deepEqual(new Set(routes), new Set(expected), `${filename}: canonical route catalogue drift`);
+test("the text for AI assistants carries every page's own words, in full", () => {
+  const full = readFrom(builtRoot, "llms-full.txt");
+  const plain = full.replace(/ \((?:https?|mailto|tel):[^)\s]*\)/g, "").replace(/[*#]/g, " ").replace(/\s+/g, " ");
+  let checked = 0;
+  for (const route of routes) {
+    assert.ok(plain.includes(headingOf(page(route))), `${route}: heading missing from llms-full.txt`);
+    // The closing booking section is left out there on purpose: the price list at the top of the file has every booking link.
+    const own = mainOf(page(route)).replace(/<section class="night last"[\s\S]*?<\/section>/g, "");
+    for (const [, words] of own.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+      const text = visibleText(words).replace(/ ([.,;:)])/g, "$1").replace(/\( /g, "(");
+      if (!text || /Message us on WhatsApp$|See times with/.test(text)) continue;
+      // A button to download the dates is written out as an address there.
+      if (text === "Add them all to your calendar") { assert.ok(full.includes(`Calendar file with every date: ${origin}/sunnah-days.ics`)); continue; }
+      assert.ok(plain.includes(text), `${route}: missing from llms-full.txt: ${text}`);
+      checked += 1;
+    }
   }
+  assert.ok(checked > 150, `only ${checked} paragraphs were compared`);
 });
 
 test("all published shells use clean global routes and safe generic booking controls", () => {
-  for (const file of walkHtml(builtRoot)) {
-    const relative = path.relative(builtRoot, file);
-    const html = fs.readFileSync(file, "utf8");
-    const siteNav = html.match(/<nav\b[^>]*class="[^"]*site-nav[^"]*"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
-    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0];
-    const mobile = html.match(/<nav\b[^>]*class="[^"]*mobile-bar[^"]*"[^>]*>[\s\S]*?<\/nav>/i)?.[0]
-      || html.match(/<div\b[^>]*class="[^"]*mobile-bar[^"]*"[^>]*>[\s\S]*?<\/div>/i)?.[0];
-
-    assert.ok(siteNav, `${relative}: missing global navigation`);
-    assert.equal(attribute(linkByText(siteNav, "Areas")?.[0] || "", "href"), "/areas/", `${relative}: Areas must link to the hub`);
-    assert.equal(attribute(linkByText(siteNav, "Cupping & prices")?.[0] || "", "href"), "/services/", `${relative}: current service navigation missing`);
-    assert.ok(footer, `${relative}: missing footer`);
-    assert.equal(attribute(linkByText(footer, "Accessibility help")?.[0] || "", "href"), "/contact/", `${relative}: accessibility help link missing`);
-
-    for (const [label, region] of [["header", html.match(/<header\b[\s\S]*?<\/header>/i)?.[0]], ["footer", footer], ["mobile", mobile]]) {
-      assert.ok(region, `${relative}: missing ${label} shell`);
-      assert.doesNotMatch(region, /oiid=sv%3A(?:14524918|15058937)/i, `${relative}: ${label} hardwires a gendered service`);
-    }
+  for (const {relative, html} of builtPages()) {
+    const {header, footer, mobile} = shellOf(html);
+    const hrefFor = (region, text) => anchors(region).find((link) => link.text === text)?.href;
+    assert.equal(hrefFor(header, "Prices"), "/services/", `${relative}: prices`);
+    assert.equal(hrefFor(footer, "Getting here"), "/areas/", `${relative}: getting here`);
+    assert.equal(hrefFor(footer, "Accessibility help"), "/contact/#accessibility", `${relative}: accessibility help`);
+    assert.deepEqual(anchors(mobile).map(({text}) => text), ["Call", "WhatsApp", "Book"], `${relative}: phone bar`);
+    for (const [label, region] of Object.entries({header, footer, mobile})) assert.doesNotMatch(region, /oiid=sv%3A/i, `${relative}: ${label} hardwires one service`);
   }
 });
 
-test("all built internal hrefs resolve and published images declare accessible dimensions", () => {
-  for (const file of walkHtml(builtRoot)) {
-    const relative = path.relative(builtRoot, file);
-    const html = fs.readFileSync(file, "utf8");
-
-    for (const image of [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0])) {
+test("every internal link, picture and script on the finished site opens a real file", () => {
+  for (const {relative, html} of builtPages()) {
+    let links = 0;
+    for (const [image] of html.matchAll(/<img\b[^>]*>/gi)) {
       assert.match(image, /\balt="[^"]*"/i, `${relative}: image missing alt text`);
       assert.match(image, /\bwidth="\d+"/i, `${relative}: image missing intrinsic width`);
       assert.match(image, /\bheight="\d+"/i, `${relative}: image missing intrinsic height`);
-      const src = attribute(image, "src");
-      if (src?.startsWith("/")) {
-        const assetPath = new URL(src.replace(/&amp;/g, "&"), origin).pathname;
-        assert.ok(fs.existsSync(path.join(builtRoot, assetPath.slice(1))), `${relative}: missing image target ${src}`);
-      }
     }
-
-    for (const href of [...html.matchAll(/\bhref="([^"]+)"/gi)].map((match) => match[1])) {
-      if (!href.startsWith("/")) continue;
-      const pathname = new URL(href.replace(/&amp;/g, "&"), origin).pathname;
-      const target = pathname === "/"
-        ? path.join(builtRoot, "index.html")
-        : pathname.endsWith("/")
-          ? path.join(builtRoot, pathname.slice(1), "index.html")
-          : path.join(builtRoot, pathname.slice(1));
-      assert.ok(fs.existsSync(target), `${relative}: unresolved internal href ${href}`);
+    const addresses = [...html.matchAll(/\b(?:href|src|srcset)="(\/[^"]*)"/gi)].map((match) => match[1]);
+    for (const address of addresses) {
+      const target = targetOf(address);
+      assert.ok(fs.existsSync(target), `${relative}: nothing at ${address}`);
+      const id = address.split("#")[1];
+      if (id) assert.ok(fs.readFileSync(target, "utf8").includes(`id="${id}"`), `${relative}: nothing called ${id} on ${address}`);
+      links += 1;
     }
+    assert.ok(links >= 25, `${relative}: only ${links} addresses were checked`);
   }
 });
 
-test("the areas hub clearly describes service areas for one inclusive Streatham clinic", () => {
+test("each page describes one clinic, one address and only things it really describes", () => {
+  const business = data("business");
+  for (const route of routes) {
+    const html = page(route);
+    const [clinic, ...others] = nodesOfType(html, "HealthAndBeautyBusiness");
+    assert.ok(clinic && !others.length, `${route}: one clinic record`);
+    assert.equal(clinic["@id"], clinicId);
+    assert.equal(clinic.name, "Sincerity Cupping Clinic");
+    assert.equal(clinic.telephone, "+447552540000");
+    assert.deepEqual(clinic.address, {"@type": "PostalAddress", streetAddress: "330 Streatham High Rd", addressLocality: "London", postalCode: "SW16 6HH", addressCountry: "GB"});
+    assert.deepEqual(clinic.geo, {"@type": "GeoCoordinates", latitude: business.geo.latitude, longitude: business.geo.longitude});
+    assert.equal(JSON.stringify(jsonLd(html)).match(/"PostalAddress"/g).length, 1, `${route}: one address`);
+  }
+  const offers = nodesOfType(page("/"), "HealthAndBeautyBusiness")[0].hasOfferCatalog.itemListElement;
+  assert.deepEqual(offers.map(({price, priceCurrency, url}) => [`£${price}`, priceCurrency, url]), business.services.map(({price, bookingUrl}) => [price, "GBP", bookingUrl]));
+});
+
+test("breadcrumbs name real pages and end on the page itself", () => {
+  for (const route of routes.filter((item) => item !== "/")) {
+    const [crumbs] = nodesOfType(page(route), "BreadcrumbList");
+    const items = crumbs.itemListElement;
+    assert.deepEqual(items.map(({position}) => position), items.map((_, i) => i + 1), route);
+    assert.equal(items[0].item, canonical("/"));
+    assert.equal(items.at(-1).item, canonical(route));
+    for (const {item} of items) assert.ok(routes.map(canonical).includes(item), `${route}: ${item}`);
+  }
+});
+
+test("Getting here shows one clinic, and exactly the journeys Transport for London gave us", () => {
+  const travel = data("journeys");
   const html = readFrom(builtRoot, "areas/index.html");
-  const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || "";
+  const main = mainOf(html);
   const text = visibleText(main);
-  const title = visibleText(html.match(/<title>[\s\S]*?<\/title>/i)?.[0] || "");
-
-  assert.equal(title, "South London Cupping Areas | Sincerity Cupping Clinic");
-  assert.match(text, /one clinic[^.]*330 Streatham High Rd[^.]*SW16 6HH/i);
-  assert.match(text, /service areas?, not branches/i);
-  assert.match(text, /open daily[^.]*10:00[^.]*19:00[^.]*20:30/i);
-  assert.match(text, /every faith and background/i);
-  assert.ok(text.toLowerCase().indexOf("wet cupping") < text.toLowerCase().indexOf("hijama"), "hub must lead with cupping");
-  assert.match(text, /complementary care[^.]*not a replacement for medical advice, diagnosis or treatment/i);
-  assert.match(html, /nccih\.nih\.gov\/health\/cupping/i);
-  const hubMapHrefs = [...html.matchAll(/<a\b[^>]*href="(https:\/\/www\.google\.com\/maps[^"]+)"/gi)]
-    .map((match) => match[1]);
-  assert.ok(hubMapHrefs.length > 0, "hub is missing directions links");
-  assert.deepEqual(new Set(hubMapHrefs), new Set([hubDirectionsUrl]), "hub directions must use the fixed clinic destination");
-  assert.match(html, /href="\/#book"/i);
-
-  for (const [slug, name] of areas) {
-    const link = linkByText(main, name);
-    assert.ok(link, `hub missing ${name}`);
-    assert.equal(attribute(link[0], "href"), `/areas/${slug}/`);
-  }
-
-  const nodes = schemaNodes(allJsonLd(html, "areas/index.html"));
-  assert.equal(nodes.filter((node) => node["@type"] === "CollectionPage").length, 1);
-  assert.equal(nodes.filter((node) => node["@type"] === "ItemList").length, 1);
-  assert.equal(nodes.filter((node) => node["@type"] === "BreadcrumbList").length, 1);
-  assert.ok(!nodes.some((node) => ["LocalBusiness", "HealthAndBeautyBusiness", "PostalAddress"].includes(node["@type"])), "hub duplicates a clinic/address entity");
+  assert.match(text, /We have one clinic, by Streatham station\./);
+  assert.match(text, /Every appointment is at the clinic\./);
+  const table = main.match(/<table class="trips">[\s\S]*?<\/table>/)[0];
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].slice(1).map(([, row]) => [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(([, cell]) => visibleText(cell)));
+  assert.deepEqual(rows, travel.places.map(({from, how, which, minutes}) => [from, how, which, `${minutes} min`]));
+  assert.equal(rows.length, 20);
+  assert.match(table, /<caption>[^<]+<\/caption>/);
+  assert.match(text, /These times come from the Transport for London journey planner, for a Tuesday in January at about 11:00\./);
+  const maps = anchors(html).map(({href}) => href).filter((href) => href.startsWith("https://www.google.com/maps"));
+  assert.deepEqual(new Set(maps), new Set([data("business").googleMapsUrl]), "directions must lead to the one clinic");
+  assert.ok(anchors(main).some(({href}) => /^https:\/\/tfl\.gov\.uk\/plan-a-journey/.test(href)), "a live planner link is needed");
+  assert.equal(schemaNodes(html).filter((node) => node["@type"] === "BreadcrumbList").length, 1);
 });
 
-test("all 15 locality pages publish the exact service-area copy and schema contract", () => {
-  for (const [slug, name] of areas) {
-    const relative = `areas/${slug}/index.html`;
-    const html = readFrom(builtRoot, relative);
-    const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || "";
-    const text = visibleText(main);
-    const expectedHeading = slug === "streatham" ? "Wet cupping in Streatham" : `Wet cupping near ${name}`;
-    const title = visibleText(html.match(/<title>[\s\S]*?<\/title>/i)?.[0] || "");
-    const h1 = visibleText(html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] || "");
-    const robotsTags = [...html.matchAll(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"[^>]*>/gi)];
-    const canonicalTags = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/gi)];
-
-    assert.equal(robotsTags.length, 1, `${relative}: expected one robots tag`);
-    assert.equal(robotsTags[0][1], "noindex, follow", `${relative}: wrong robots contract`);
-    assert.equal(canonicalTags.length, 1, `${relative}: expected one canonical`);
-    assert.equal(canonicalTags[0][1], `${origin}/areas/${slug}/`, `${relative}: canonical must remain self-referential`);
-    assert.equal(title, `${expectedHeading} | Sincerity Cupping Clinic`, `${relative}: wrong title`);
-    assert.equal(h1, expectedHeading, `${relative}: wrong H1`);
-    assert.match(text, /appointments take place at (?:our|the) (?:one|single) (?:clinic )?(?:in Streatham|Streatham clinic)/i);
-    assert.match(text, /330 Streatham High Rd[^.]*SW16 6HH/i);
-    assert.match(text, /every faith and background/i);
-    assert.ok(text.toLowerCase().indexOf("wet cupping") < text.toLowerCase().indexOf("hijama"), `${relative}: must lead with cupping`);
-    assert.match(text, /women[^.]*£45[^.]*45 minutes/i);
-    assert.match(text, /men[^.]*£45[^.]*40 minutes/i);
-    assert.match(text, /same-sex[^.]*private appointments/i);
-    assert.match(text, /new single-use cups and blades/i);
-    assert.match(text, /complementary care[^.]*not a replacement for medical advice, diagnosis or treatment/i);
-    assert.match(html, /nccih\.nih\.gov\/health\/cupping/i);
-    const mapHrefs = [...html.matchAll(/<a\b[^>]*href="(https:\/\/www\.google\.com\/maps[^"]+)"/gi)]
-      .map((match) => match[1]);
-    assert.ok(mapHrefs.length > 0, `${relative}: missing directions links`);
-    assert.deepEqual(
-      new Set(mapHrefs),
-      new Set([hubDirectionsUrl, areaDirectionsUrl(name)]),
-      `${relative}: directions must use only the fixed clinic destination and locality-origin route`,
-    );
-    const localityDirections = linkByText(main, `Open directions from ${name}`);
-    assert.ok(localityDirections, `${relative}: missing locality directions action`);
-    assert.equal(attribute(localityDirections[0], "href"), areaDirectionsUrl(name));
-    assert.match(html, /href="\/#book"/i);
-    const womenBooking = linkByText(main, "Book women’s wet cupping");
-    const menBooking = linkByText(main, "Book men’s wet cupping");
-    assert.ok(womenBooking, `${relative}: missing direct women’s booking link`);
-    assert.ok(menBooking, `${relative}: missing direct men’s booking link`);
-    assert.equal(attribute(womenBooking[0], "href"), escapedHref(business.femaleBookingUrl));
-    assert.equal(attribute(menBooking[0], "href"), escapedHref(business.maleBookingUrl));
-    assert.equal(html.split("oiid=sv%3A15058937").length - 1, 1, `${relative}: women’s standard service ID must appear exactly once`);
-    assert.equal(html.split("oiid=sv%3A14524918").length - 1, 1, `${relative}: men’s standard service ID must appear exactly once`);
-    assert.doesNotMatch(html, /oiid=sv%3A(?:15623186|15623194)/i, `${relative}: full-spiritual service IDs are not approved for area pages`);
-
-    const documents = allJsonLd(html, relative);
-    const nodes = schemaNodes(documents);
-    const services = nodes.filter((node) => node["@type"] === "Service");
-    const breadcrumbs = nodes.filter((node) => node["@type"] === "BreadcrumbList");
-    assert.equal(nodes.length, 2, `${relative}: expected only Service and BreadcrumbList nodes`);
-    assert.equal(services.length, 1, `${relative}: expected exactly one Service`);
-    assert.equal(breadcrumbs.length, 1, `${relative}: expected exactly one BreadcrumbList`);
-    assert.equal(services[0]["@id"], `${origin}/areas/${slug}/#service`);
-    assert.equal(services[0].serviceType, "Wet cupping");
-    assert.deepEqual(services[0].areaServed, {"@type": "Place", name});
-    assert.deepEqual(services[0].provider, {"@id": `${origin}/#clinic`});
-    assert.deepEqual(
-      breadcrumbs[0].itemListElement.map(({position, name: crumbName, item}) => ({position, name: crumbName, item})),
-      [
-        {position: 1, name: "Home", item: `${origin}/`},
-        {position: 2, name: "Areas", item: `${origin}/areas/`},
-        {position: 3, name, item: `${origin}/areas/${slug}/`},
-      ],
-    );
-    assert.doesNotMatch(JSON.stringify(documents), /"(?:address|geo|aggregateRating)"\s*:/i);
-    assert.doesNotMatch(JSON.stringify(documents), /"@type":"(?:LocalBusiness|HealthAndBeautyBusiness)"/i);
-  }
+test("the site checker passes the finished site", () => {
+  const result = runChecker(builtRoot);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^Checked 17 HTML file\(s\)\./);
 });
 
-test("locality-focused prose stays substantive and below 0.55 normalized similarity", (t) => {
-  const corpora = areas.map(([slug, name]) => {
-    const html = readFrom(builtRoot, `areas/${slug}/index.html`);
-    const block = html.match(/<section\b[^>]*data-area-local-copy[^>]*>([\s\S]*?)<\/section>/i)?.[1];
-    assert.ok(block, `${slug}: missing locality prose marker`);
-    const text = visibleText(block).replace(new RegExp(name, "gi"), "local area");
-    assert.ok(normalizedWords(text).length >= 90, `${slug}: locality prose is too thin`);
-    return {slug, shingles: shingles(text)};
-  });
-
-  let maximum = {left: "", right: "", score: 0};
-  for (let left = 0; left < corpora.length; left += 1) {
-    for (let right = left + 1; right < corpora.length; right += 1) {
-      const score = jaccard(corpora[left].shingles, corpora[right].shingles);
-      if (score > maximum.score) maximum = {left: corpora[left].slug, right: corpora[right].slug, score};
-      assert.ok(score <= 0.55, `${corpora[left].slug} and ${corpora[right].slug} similarity ${score.toFixed(3)} exceeds 0.55`);
-    }
-  }
-  t.diagnostic(`maximum normalized five-word-shingle similarity: ${maximum.score.toFixed(3)} (${maximum.left} / ${maximum.right})`);
+test("the site checker rejects broken page basics", (t) => {
+  assertRefused(t, ({edit}) => edit("about/index.html", 'lang="en-GB"', 'lang="en-US"'), /about\/index\.html: missing lang="en-GB"/);
+  assertRefused(t, ({edit}) => edit("about/index.html", "</main>", "<h1>Second</h1></main>"), /about\/index\.html: expected one H1, found 2/);
+  assertRefused(t, ({edit}) => edit("about/index.html", /<title>[\s\S]*?<\/title>/, "<title>About</title>"), /expected one useful title/);
+  assertRefused(t, ({edit}) => edit("about/index.html", '"name":"Sincerity Cupping Clinic"', '"name":""'), /contains an empty schema name/);
+  assertRefused(t, ({edit}) => edit("about/index.html", '{"@context"', '{"@context'), /invalid JSON-LD block 1/);
+  assertRefused(t, ({edit}) => edit("about/index.html", 'href="/womens-hijama/"', 'href="/womens-hijama/index.html"'), /internal href must be extensionless/);
 });
 
-test("area dates persist while only the indexable hub appears in discovery catalogues", () => {
-  const pageModified = JSON.parse(fs.readFileSync(path.join(root, "data", "page-modified.json"), "utf8"));
-  const sitemap = sitemapEntries(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"));
-  const sitemapDates = new Map(sitemap.map(({loc, lastmod}) => [new URL(loc).pathname, lastmod]));
-
-  for (const route of ["/areas/", ...areaUserRoutes]) {
-    assert.equal(pageModified[route], "2026-07-21", `${route}: stored modified date is stale`);
-  }
-  assert.equal(sitemapDates.get("/areas/"), "2026-07-21", "/areas/: sitemap modified date is stale");
-  for (const route of areaUserRoutes) assert.ok(!sitemapDates.has(route), `${route}: noindex route leaked into sitemap`);
-
-  for (const filename of ["llms.txt", "llms-full.txt"]) {
-    const content = fs.readFileSync(path.join(root, filename), "utf8");
-    assert.match(content, /service areas?[^.\n]*single Streatham clinic|single Streatham clinic[^.\n]*service areas?/i, `${filename}: one-clinic service-area meaning missing`);
-    assert.match(content, new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/areas/`), `${filename}: indexable area hub missing`);
-    for (const route of areaUserRoutes) assert.ok(!content.includes(`${origin}${route}`), `${filename}: noindex route leaked into catalogue`);
-  }
+test("the site checker rejects missing image details and dead links", (t) => {
+  assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<a href="/missing/">Missing</a></main>'), /unresolved root-relative href: \/missing\//);
+  assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<a href="/contact/#nowhere">Missing</a></main>'), /link goes to a missing part of the page: \/contact\/#nowhere/);
+  assertRefused(t, ({edit}) => edit("about/index.html", "</main>", '<img src="/missing.png"></main>'), /image missing alt text[\s\S]*image missing intrinsic width[\s\S]*image missing intrinsic height[\s\S]*unresolved root-relative image: \/missing\.png/);
+  assertRefused(t, ({directory}) => fs.rmSync(path.join(directory, "assets/img/film/wide-36.avif")), /about\/index\.html: unresolved picture or script: \/assets\/img\/film\/wide-36\.avif/);
 });
 
-test("the site checker rejects semantic route, schema and clean-link violations", (t) => {
-  const badRoot = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-checker-bad-"));
-  t.after(() => fs.rmSync(badRoot, {recursive: true, force: true}));
-  const description = "A deliberately long fixture description that satisfies the old shallow metadata-only checker.";
-  fs.writeFileSync(path.join(badRoot, "index.html"), `<!doctype html>
-<html lang="en-US"><head><title>Broken publishing fixture</title>
-<meta name="description" content="${description}">
-<link rel="canonical" href="${origin}/wrong/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":""}</script>
-</head><body><h1>First</h1><h1>Second</h1><a href="/about/index.html">About</a></body></html>`);
-  fs.writeFileSync(path.join(badRoot, "404.html"), `<!doctype html><html lang="en-GB"><head><title>Page not found fixture</title><meta name="description" content="${description}"><meta name="robots" content="noindex, follow"></head><body><h1>Not found</h1></body></html>`);
-  fs.writeFileSync(path.join(badRoot, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-  fs.writeFileSync(path.join(badRoot, "sitemap.xml"), `<?xml version="1.0"?><urlset><url><loc>${origin}/</loc><lastmod>2026-07-21</lastmod></url></urlset>`);
-  fs.writeFileSync(path.join(badRoot, "llms.txt"), "fixture\n");
-
-  const result = spawnSync(process.execPath, [path.join(root, "scripts", "check-site.mjs"), badRoot], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  assert.equal(result.status, 1, result.stdout || result.stderr);
-  assert.match(result.stderr, /lang|H1|canonical|schema|JSON-LD|index\.html|sitemap/i);
+test("the site checker rejects a missing page, an extra page and a hidden page", (t) => {
+  assertRefused(t, ({directory}) => fs.rmSync(path.join(directory, "sunnah-days"), {recursive: true}), /missing exact indexable route: https:\/\/sinceritycupping\.co\.uk\/sunnah-days\/[\s\S]*missing exact published page: \/sunnah-days\//);
+  assertRefused(t, ({directory}) => fs.cpSync(path.join(directory, "areas/index.html"), path.join(directory, "areas/balham/index.html")), /unexpected page outside the exact list: \/areas\/balham\//);
+  assertRefused(t, ({edit}) => edit("sunnah-days/index.html", "index, follow", "noindex, follow"), /sunnah-days\/index\.html: unexpected noindex page/);
 });
 
-test("the site checker rejects missing image attributes and unresolved root-relative links", (t) => {
-  const badRoot = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-checker-assets-"));
-  t.after(() => fs.rmSync(badRoot, {recursive: true, force: true}));
-  const description = "A deliberately complete fixture description that leaves only asset and internal-link faults.";
-  fs.writeFileSync(path.join(badRoot, "index.html"), `<!doctype html>
-<html lang="en-GB"><head><title>Broken asset fixture</title>
-<meta name="description" content="${description}">
-<link rel="canonical" href="${origin}/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fixture"}</script>
-</head><body><h1>Fixture page</h1><a href="/missing/">Missing route</a><img src="/missing.png"></body></html>`);
-  fs.writeFileSync(path.join(badRoot, "404.html"), `<!doctype html><html lang="en-GB"><head><title>Page not found fixture</title><meta name="description" content="${description}"><meta name="robots" content="noindex, follow"></head><body><h1>Not found</h1></body></html>`);
-  fs.writeFileSync(path.join(badRoot, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-  fs.writeFileSync(path.join(badRoot, "sitemap.xml"), `<?xml version="1.0"?><urlset><url><loc>${origin}/</loc><lastmod>2026-07-21</lastmod></url></urlset>`);
-  fs.writeFileSync(path.join(badRoot, "llms.txt"), "fixture\n");
-
-  const result = spawnSync(process.execPath, [path.join(root, "scripts", "check-site.mjs"), badRoot], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  assert.equal(result.status, 1, result.stdout || result.stderr);
-  assert.match(result.stderr, /image|alt|width|height|unresolved|missing\/|missing\.png/i);
+test("the site checker rejects a canonical that points to another page", (t) => {
+  assertRefused(t, ({edit}) => edit("mens-hijama/index.html", `<link rel="canonical" href="${origin}/mens-hijama/">`, `<link rel="canonical" href="${origin}/womens-hijama/">`), /mens-hijama\/index\.html: canonical must be self-referential/);
 });
 
-test("the site checker rejects missing area routes and locality schema entity drift", (t) => {
-  const missingRoute = makeCheckerFixture(t);
-  const removedRoute = "/areas/colliers-wood/";
-  fs.rmSync(path.join(missingRoute, "areas", "colliers-wood"), {recursive: true});
-  for (const file of walkHtml(missingRoute)) {
-    const html = fs.readFileSync(file, "utf8")
-      .replace(new RegExp(`<a\\b[^>]*href="${removedRoute}"[^>]*>[\\s\\S]*?<\\/a>`, "gi"), "");
-    fs.writeFileSync(file, html);
-  }
-  const missingResult = runChecker(missingRoute);
-  assert.equal(missingResult.status, 1, missingResult.stdout || missingResult.stderr);
-  assert.match(missingResult.stderr, /areas\/colliers-wood|exact.*area|missing.*area/i);
-
-  const wrongSchema = makeCheckerFixture(t);
-  const page = path.join(wrongSchema, "areas", "balham", "index.html");
-  const mutated = fs.readFileSync(page, "utf8")
-    .replace(
-      '"@graph":[',
-      '"@graph":[{"@type":"HealthAndBeautyBusiness","@id":"https://sinceritycupping.co.uk/areas/balham/#fake-clinic","name":"Fake Balham clinic","address":{"@type":"PostalAddress","name":"Balham"}},',
-    )
-    .replace(
-      '"provider":{"@id":"https://sinceritycupping.co.uk/#clinic"}',
-      '"provider":{"@id":"https://sinceritycupping.co.uk/areas/balham/#fake-clinic"}',
-    );
-  fs.writeFileSync(page, mutated);
-  const schemaResult = runChecker(wrongSchema);
-  assert.equal(schemaResult.status, 1, schemaResult.stdout || schemaResult.stderr);
-  assert.match(schemaResult.stderr, /balham.*(?:Service|provider|LocalBusiness|address)|(?:Service|provider|LocalBusiness|address).*balham/i);
-
-  const nestedBusiness = makeCheckerFixture(t);
-  const nestedPage = path.join(nestedBusiness, "areas", "balham", "index.html");
-  fs.writeFileSync(
-    nestedPage,
-    fs.readFileSync(nestedPage, "utf8").replace(
-      '"name":"Wet cupping near Balham","serviceType"',
-      '"name":"Wet cupping near Balham","subjectOf":{"@type":"HealthAndBeautyBusiness","name":"Fake nested Balham clinic"},"serviceType"',
-    ),
-  );
-  const nestedResult = runChecker(nestedBusiness);
-  assert.equal(nestedResult.status, 1, nestedResult.stdout || nestedResult.stderr);
-  assert.match(nestedResult.stderr, /balham.*(?:LocalBusiness|HealthAndBeautyBusiness|business entity)/i);
+test("the site checker rejects a second clinic, a second address and loose references", (t) => {
+  const second = '"@graph":[{"@type":"HealthAndBeautyBusiness","@id":"https://sinceritycupping.co.uk/areas/#balham","name":"Balham clinic","address":{"@type":"PostalAddress","name":"Balham"}},';
+  assertRefused(t, ({edit}) => edit("areas/index.html", '"@graph":[', second), /areas\/index\.html: must describe exactly one business entity[\s\S]*must carry the clinic address once/);
+  assertRefused(t, ({edit}) => edit("areas/index.html", '"@type":"WebPage"', '"@type":"WebPage","subjectOf":{"@type":"LocalBusiness","name":"Nested Balham clinic"}'), /must describe exactly one business entity/, "nested business");
+  assertRefused(t, ({edit}) => edit("areas/index.html", '"about":{"@id":"https://sinceritycupping.co.uk/#clinic"}', '"about":{"@id":"https://sinceritycupping.co.uk/#other"}'), /refers to https:\/\/sinceritycupping\.co\.uk\/#other, which this page does not describe/);
 });
 
 test("the site checker validates both LLM catalogues against the canonical route set", (t) => {
   for (const filename of ["llms.txt", "llms-full.txt"]) {
-    const fixtureRoot = makeCheckerFixture(t);
-    const target = path.join(fixtureRoot, filename);
-    fs.writeFileSync(
-      target,
-      fs.readFileSync(target, "utf8")
-        .replace(/^.*https:\/\/sinceritycupping\.co\.uk\/areas\/.*\n?/m, ""),
-    );
-
-    const result = runChecker(fixtureRoot);
-    assert.equal(result.status, 1, `${filename}: ${result.stdout || result.stderr}`);
-    assert.match(result.stderr, new RegExp(`${filename.replace(".", "\\.")}.*(?:areas|route|canonical)|(?:areas|route|canonical).*${filename.replace(".", "\\.")}`, "i"));
+    assertRefused(t, ({edit}) => edit(filename, /^.*\]\(https:\/\/sinceritycupping\.co\.uk\/areas\/\).*$/m, ""), new RegExp(`${filename.replace(".", "\\.")} missing canonical route: https://sinceritycupping\\.co\\.uk/areas/`));
+    assertRefused(t, ({directory}) => fs.appendFileSync(path.join(directory, filename), `\n- [Balham](${origin}/areas/balham/)\n`), new RegExp(`${filename.replace(".", "\\.")} contains a non-canonical internal route: https://sinceritycupping\\.co\\.uk/areas/balham/`));
   }
 });
 
-test("the site checker rejects unsupported homepage claim paraphrases", (t) => {
-  for (const copy of [
-    "Together the practitioners bring over forty years of experience.",
-    "Appointments take place in a private women-only room.",
-    "This clinic space is reserved exclusively for men.",
+test("the site checker rejects unsupported claims on a page and in the text files", (t) => {
+  for (const [copy, rule] of [
+    ["Together the practitioners bring over forty years of experience.", /unsupported practitioner experience claim/],
+    ["Appointments take place in a private women-only room.", /unsupported exclusive setting claim/],
+    ["This clinic space is reserved exclusively for men.", /unsupported exclusive setting claim/],
+    ["Hijama helps your body detox.", /health promise/],
+    ["More than 100+ public reviews.", /rounded review count/],
   ]) {
-    const fixtureRoot = makeCheckerFixture(t);
-    const homepage = path.join(fixtureRoot, "index.html");
-    fs.writeFileSync(homepage, fs.readFileSync(homepage, "utf8").replace("</main>", `<p>${copy}</p></main>`));
-
-    const result = runChecker(fixtureRoot);
-    assert.equal(result.status, 1, `checker accepted unsupported claim: ${copy}`);
-    assert.match(result.stderr, /experience|environment|setting|exclusive|unsupported|forbidden/i);
+    assertRefused(t, ({edit}) => edit("index.html", "</main>", `<p>${copy}</p></main>`), rule, copy);
+    assertRefused(t, ({directory}) => fs.appendFileSync(path.join(directory, "llms.txt"), `\n${copy}\n`), rule, `llms.txt: ${copy}`);
   }
 });
 
-test("the site checker enforces the noindex locality and discovery-catalogue boundary", (t) => {
-  const wrongRobots = makeCheckerFixture(t);
-  const wrongRobotsPage = path.join(wrongRobots, "areas", "balham", "index.html");
-  fs.writeFileSync(wrongRobotsPage, fs.readFileSync(wrongRobotsPage, "utf8").replace("noindex, follow", "noindex, nofollow"));
-  const robotsResult = runChecker(wrongRobots);
-  assert.equal(robotsResult.status, 1, robotsResult.stdout || robotsResult.stderr);
-  assert.match(robotsResult.stderr, /balham.*robots|robots.*balham|noindex, follow/i);
-
-  const wrongCanonical = makeCheckerFixture(t);
-  const wrongCanonicalPage = path.join(wrongCanonical, "areas", "balham", "index.html");
-  fs.writeFileSync(
-    wrongCanonicalPage,
-    fs.readFileSync(wrongCanonicalPage, "utf8").replace(`${origin}/areas/balham/`, `${origin}/areas/brixton/`),
-  );
-  const canonicalResult = runChecker(wrongCanonical);
-  assert.equal(canonicalResult.status, 1, canonicalResult.stdout || canonicalResult.stderr);
-  assert.match(canonicalResult.stderr, /balham.*canonical|canonical.*balham|self-referential/i);
-
-  for (const filename of ["llms.txt", "llms-full.txt"]) {
-    const extraRoute = makeCheckerFixture(t);
-    fs.appendFileSync(path.join(extraRoute, filename), `\n- [Balham endpoint](${origin}/areas/balham/)\n`);
-    const catalogueResult = runChecker(extraRoute);
-    assert.equal(catalogueResult.status, 1, catalogueResult.stdout || catalogueResult.stderr);
-    assert.match(catalogueResult.stderr, /non-canonical internal route|balham/i);
-  }
+test("the site checker rejects redirects that hide a page, lead nowhere or take two steps", (t) => {
+  const add = (line) => ({directory}) => fs.appendFileSync(path.join(directory, "_redirects"), `${line}\n`);
+  assertRefused(t, add("/about/ /contact/ 301"), /_redirects would hide a live page: \/about\//);
+  assertRefused(t, add("/old/ /nowhere/ 301"), /_redirects target is not a live page: \/old\/ to \/nowhere\//);
+  assertRefused(t, add("/older/ /articles/ 301"), /_redirects makes a chain: \/older\/ to \/articles\//);
+  assertRefused(t, add("/old/ /contact/ 302"), /_redirects must use 301 for a moved page: \/old\//);
+  assertRefused(t, add("/home-2/ / 301"), /_redirects lists \/home-2\/ twice/);
+  assertRefused(t, ({edit}) => edit("_redirects", "/data/* /__not-found__ 302", "/data/* /__not-found__ 301"), /_redirects guard must use 302: \/data\/\*/);
 });
 
-test("the manual area renderer is deterministic and refuses unreviewed or symlinked destinations before writing", (t) => {
-  const makeFixture = () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-area-renderer-"));
-    fs.mkdirSync(path.join(directory, "scripts"), {recursive: true});
-    fs.mkdirSync(path.join(directory, "data"), {recursive: true});
-    fs.cpSync(path.join(root, "scripts", "generate-areas.mjs"), path.join(directory, "scripts", "generate-areas.mjs"));
-    fs.cpSync(path.join(root, "data", "area-pages.json"), path.join(directory, "data", "area-pages.json"));
-    fs.cpSync(path.join(root, "data", "business.json"), path.join(directory, "data", "business.json"));
-    t.after(() => fs.rmSync(directory, {recursive: true, force: true}));
-    return directory;
-  };
-  const run = (directory) => spawnSync(process.execPath, ["scripts/generate-areas.mjs"], {cwd: directory, encoding: "utf8"});
-
-  const clean = makeFixture();
-  assert.equal(run(clean).status, 0);
-  const first = walkHtml(path.join(clean, "areas"))
-    .map((file) => [path.relative(clean, file), fs.readFileSync(file, "utf8")]);
-  assert.equal(first.length, 16);
-  assert.equal(run(clean).status, 0);
-  const second = walkHtml(path.join(clean, "areas"))
-    .map((file) => [path.relative(clean, file), fs.readFileSync(file, "utf8")]);
-  assert.deepEqual(second, first, "manual rendering is not deterministic");
-
-  const unreviewed = makeFixture();
-  const records = JSON.parse(fs.readFileSync(path.join(unreviewed, "data", "area-pages.json"), "utf8"));
-  records[0].slug = "unreviewed-place";
-  fs.writeFileSync(path.join(unreviewed, "data", "area-pages.json"), `${JSON.stringify(records)}\n`);
-  fs.mkdirSync(path.join(unreviewed, "areas"));
-  fs.writeFileSync(path.join(unreviewed, "areas", "sentinel.txt"), "UNCHANGED\n");
-  const unknownResult = run(unreviewed);
-  assert.equal(unknownResult.status, 1, unknownResult.stdout || unknownResult.stderr);
-  assert.match(unknownResult.stderr, /allowlist|reviewed/i);
-  assert.equal(fs.readFileSync(path.join(unreviewed, "areas", "sentinel.txt"), "utf8"), "UNCHANGED\n");
-  assert.equal(fs.existsSync(path.join(unreviewed, "areas", "index.html")), false);
-
-  const linked = makeFixture();
-  const outside = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-area-outside-"));
-  t.after(() => fs.rmSync(outside, {recursive: true, force: true}));
-  fs.mkdirSync(path.join(linked, "areas"));
-  fs.writeFileSync(path.join(outside, "sentinel.txt"), "UNCHANGED\n");
-  fs.symlinkSync(outside, path.join(linked, "areas", "streatham"), "dir");
-  const symlinkResult = run(linked);
-  assert.equal(symlinkResult.status, 1, symlinkResult.stdout || symlinkResult.stderr);
-  assert.match(symlinkResult.stderr, /symbolic link/i);
-  assert.equal(fs.readFileSync(path.join(outside, "sentinel.txt"), "utf8"), "UNCHANGED\n");
-  assert.equal(fs.existsSync(path.join(linked, "areas", "index.html")), false);
+test("the site checker rejects a sitemap or robots file that hides pages from Google", (t) => {
+  assertRefused(t, ({edit}) => edit("sitemap.xml", /^.*\/first-visit\/.*\n/m, ""), /canonical missing from sitemap: https:\/\/sinceritycupping\.co\.uk\/first-visit\//);
+  assertRefused(t, ({directory}) => fs.appendFileSync(path.join(directory, "robots.txt"), "\nUser-agent: Googlebot\nDisallow: /\n"), /robots\.txt blocks crawling/);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/sinceritycupping\.co\.uk\/sitemap\.xml/);
 });

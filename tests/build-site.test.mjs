@@ -3,142 +3,65 @@ import {execFileSync, spawnSync} from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {pageFiles, root} from "./helpers.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 
 const publicEntries = [
   "index.html",
   "404.html",
   "about",
+  "aftercare",
   "areas",
   "articles",
   "assets",
   "blog",
   "contact",
+  "first-visit",
+  "full-body-cupping",
+  "is-hijama-safe",
+  "mens-hijama",
   "privacy",
   "services",
+  "sunnah-days",
+  "what-is-hijama",
+  "womens-hijama",
   "apple-touch-icon.png",
   "favicon.ico",
   "favicon.svg",
   "icon.svg",
   "robots.txt",
   "sitemap.xml",
+  "sunnah-days.ics",
   "llms.txt",
   "llms-full.txt",
   "_headers",
   "_redirects",
 ];
 
-const coreRoutes = [
-  "index.html",
-  "about/index.html",
-  "areas/index.html",
-  "blog/index.html",
-  "contact/index.html",
-  "privacy/index.html",
-  "services/index.html",
-];
-
-const areaSlugs = [
-  "balham",
-  "brixton",
-  "clapham",
-  "colliers-wood",
-  "crystal-palace",
-  "dulwich",
-  "herne-hill",
-  "mitcham",
-  "norbury",
-  "streatham",
-  "streatham-common",
-  "streatham-hill",
-  "tooting",
-  "tulse-hill",
-  "west-norwood",
-];
-
-const articleSlugs = [
-  "how-to-prepare-for-hijama",
-  "sunnah-days-for-hijama",
-  "what-happens-during-wet-cupping",
-  "what-to-do-after-hijama",
-  "who-should-not-have-hijama",
-  "can-i-drive-after-hijama",
-  "clean-hijama-clinic-south-london",
-  "cupping-dulwich",
-  "cupping-therapy-clapham",
-  "female-hijama-therapist-south-london",
-  "first-hijama-appointment-streatham",
-  "hijama-aftercare-london",
-  "hijama-brixton",
-  "hijama-cost-london",
-  "hijama-crystal-palace",
-  "hijama-norbury",
-  "hijama-vs-dry-cupping",
-  "hijama-vs-massage",
-  "hijama-west-norwood",
-  "insured-hijama-clinic-streatham",
-  "male-hijama-therapist-south-london",
-  "mens-hijama-south-london",
-  "wet-cupping-balham",
-  "wet-cupping-herne-hill",
-  "wet-cupping-men-women-south-london",
-  "wet-cupping-tooting",
-  "wet-cupping-tulse-hill",
-  "what-to-wear-hijama",
-  "women-only-hijama-south-london",
-];
-
-const baselineRoutes = [
-  ...coreRoutes,
-  ...areaSlugs.map((slug) => `areas/${slug}/index.html`),
-  ...articleSlugs.map((slug) => `articles/${slug}/index.html`),
-];
-
+const numbered = (count, name) => Array.from({length: count}, (_, i) => name(String(i).padStart(2, "0")));
 const assetPaths = [
   "assets/css/style.css",
-  "assets/fonts/OFL-RedHatMono.txt",
-  "assets/fonts/OFL-SchibstedGrotesk.txt",
-  "assets/fonts/red-hat-mono-latin-var.woff2",
-  "assets/fonts/schibsted-grotesk-latin-var.woff2",
-  "assets/img/cupping-cups-box-480.avif",
-  "assets/img/cupping-cups-box-480.jpg",
-  "assets/img/cupping-cups-box-480.webp",
-  "assets/img/cupping-cups-box-800.avif",
-  "assets/img/cupping-cups-box-800.jpg",
-  "assets/img/cupping-cups-box-800.webp",
-  "assets/img/glass-cups-drawer-480.avif",
-  "assets/img/glass-cups-drawer-480.jpg",
-  "assets/img/glass-cups-drawer-480.webp",
-  "assets/img/glass-cups-drawer-800.avif",
-  "assets/img/glass-cups-drawer-800.jpg",
-  "assets/img/glass-cups-drawer-800.webp",
-  "assets/img/wet-cupping-therapy-480.avif",
-  "assets/img/wet-cupping-therapy-480.webp",
-  "assets/img/wet-cupping-therapy-800.avif",
-  "assets/img/wet-cupping-therapy-800.jpg",
-  "assets/img/wet-cupping-therapy-800.webp",
-  "assets/img/back-cupping-glass-1200.avif",
-  "assets/img/back-cupping-glass-1200.jpg",
-  "assets/img/back-cupping-glass-1200.webp",
-  "assets/img/back-cupping-glass-480.avif",
-  "assets/img/back-cupping-glass-480.jpg",
-  "assets/img/back-cupping-glass-480.webp",
-  "assets/img/back-cupping-glass-800.avif",
-  "assets/img/back-cupping-glass-800.jpg",
-  "assets/img/back-cupping-glass-800.webp",
-  "assets/img/favicon.svg",
-  "assets/img/sincerity-cupping-logo.svg",
-  "assets/img/wet-cupping-therapy-1600.jpg",
+  "assets/fonts/OFL-AtkinsonHyperlegibleNext.txt",
+  "assets/fonts/OFL-Newsreader.txt",
+  "assets/fonts/atkinson-next.woff2",
+  "assets/fonts/newsreader-display.woff2",
+  "assets/js/film.js",
   "assets/js/site.js",
+  ...["five-tall", "five-wide", "kit-wide", "night-tall", "night-wide"].flatMap((name) => [`assets/img/${name}.avif`, `assets/img/${name}.webp`]),
+  ...["16", "24", "34", "36", "46", "54"].map((hour) => `assets/img/hour-${hour}.webp`),
+  ...["17", "19", "21"].map((night) => `assets/img/moon-${night}.webp`),
+  ...["00", "11", "14", "27"].map((step) => `assets/img/step-${step}.webp`),
+  "assets/img/mark.svg",
+  "assets/img/share.jpg",
+  "assets/img/sincerity-cupping-logo.svg",
+  ...numbered(55, (n) => `assets/img/film/wide-${n}.avif`),
+  ...numbered(47, (n) => `assets/img/film/tall-${n}.avif`),
 ];
 
 const requiredPublicPaths = [
-  ...baselineRoutes,
-  "404.html",
+  ...pageFiles,
   ...assetPaths,
   "apple-touch-icon.png",
   "favicon.ico",
@@ -146,6 +69,7 @@ const requiredPublicPaths = [
   "icon.svg",
   "robots.txt",
   "sitemap.xml",
+  "sunnah-days.ics",
   "llms.txt",
   "llms-full.txt",
   "_headers",
@@ -188,10 +112,8 @@ test("build creates the exact public site contract", () => {
 
   runBuild();
 
-  assert.equal(coreRoutes.length, 7);
-  assert.equal(areaSlugs.length, 15);
-  assert.equal(articleSlugs.length, 29);
-  assert.equal(baselineRoutes.length, 51);
+  assert.equal(pageFiles.length, 17);
+  assert.equal(requiredPublicPaths.length, 163);
   assert.deepEqual(fs.readdirSync(dist).sort(), [...publicEntries].sort());
   assert.deepEqual(filesUnder(dist).sort(), [...requiredPublicPaths].sort());
 
@@ -282,5 +204,13 @@ test("source check excludes the generated dist directory", () => {
     encoding: "utf8",
   });
 
-  assert.match(output, /^Checked 53 HTML file\(s\)\./);
+  assert.match(output, /^Checked 18 HTML file\(s\)\./);
+});
+
+test("every public asset is used by a page, so no forgotten file goes live", () => {
+  const sources = [...pageFiles, "assets/css/style.css", "assets/js/film.js"].map((file) => fs.readFileSync(path.join(root, file), "utf8")).join("\n");
+  for (const asset of assetPaths) {
+    if (/\/film\/(?:wide|tall)-\d\d\.avif$/.test(asset) || /\/OFL-/.test(asset)) continue; // film.js builds these names; licences travel with the fonts
+    assert.ok(sources.includes(`/${asset}`), `nothing uses ${asset}`);
+  }
 });

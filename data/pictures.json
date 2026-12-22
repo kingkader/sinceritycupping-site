@@ -1,0 +1,32 @@
+{
+ "hour-16": {
+  "wide": "#252849",
+  "tall": "#313249",
+  "sky": "#38448f"
+ },
+ "hour-24": {
+  "wide": "#2a294f",
+  "tall": "#32304c",
+  "sky": "#4f4e9d"
+ },
+ "hour-34": {
+  "wide": "#3f3058",
+  "tall": "#3b2e54",
+  "sky": "#906b9e"
+ },
+ "hour-36": {
+  "wide": "#4b375f",
+  "tall": "#45345c",
+  "sky": "#ad7b99"
+ },
+ "hour-46": {
+  "wide": "#8b7590",
+  "tall": "#85718f",
+  "sky": "#eac0a1"
+ },
+ "hour-54": {
+  "wide": "#9bb2ea",
+  "tall": "#96afea",
+  "sky": "#e4e7ec"
+ }
+}

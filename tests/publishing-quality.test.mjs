@@ -5,26 +5,12 @@ import {createHash} from "node:crypto";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {anchors, clinicId, data, decode, escapeRegExp, fileFor, guides, headingOf, mainOf, metaDescription, nccih, nodesOfType, origin, page, read, root, routes, shellOf, visibleText} from "./helpers.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const generatorPath = path.join(root, "scripts", "generate-articles.mjs");
-const business = JSON.parse(fs.readFileSync(path.join(root, "data", "business.json"), "utf8"));
-const topics = JSON.parse(fs.readFileSync(path.join(root, "data", "article-topics.json"), "utf8"));
-const manifest = JSON.parse(fs.readFileSync(path.join(root, "data", "article-manifest.json"), "utf8"));
+const business = data("business");
 
-const fixedCustomSlugs = new Set([
-  "first-hijama-appointment-streatham",
-  "wet-cupping-men-women-south-london",
-  "hijama-aftercare-london",
-]);
-
-// Owner-approved advice guides (added Nov 2026) carry "guide": true and are counted apart from the July 2026 rewrite set.
-const guideRecords = manifest.filter((record) => record.guide === true);
-const generatedRecords = manifest.filter((record) => !record.guide && !record.custom && !fixedCustomSlugs.has(record.slug));
-const protectedRecords = manifest.filter((record) => !record.guide && (record.custom || fixedCustomSlugs.has(record.slug)));
-const allRecords = manifest;
 const rendererRetired = /automatic article rendering is retired.*direct static edits.*human review/is;
 
 const bannedClaims = [
@@ -47,42 +33,9 @@ const unsupportedTravelClaimPatterns = [
   /\b(?:published (?:local )?(?:route notes|road description)|school-run traffic|roads? can be busier|traffic[^.!?]{0,40}add time|parking is not guaranteed|onsite parking)\b/i,
 ];
 
-const travelPlanningSlugs = new Set([
-  "cupping-dulwich",
-  "cupping-therapy-clapham",
-  "hijama-brixton",
-  "hijama-crystal-palace",
-  "hijama-norbury",
-  "hijama-west-norwood",
-  "wet-cupping-balham",
-  "wet-cupping-herne-hill",
-  "wet-cupping-tooting",
-  "wet-cupping-tulse-hill",
-]);
-
-function read(relativePath) {
-  return fs.readFileSync(path.join(root, relativePath), "utf8");
-}
-
-function visibleText(markup) {
-  return markup
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&(?:rsquo|#8217|apos|#39);/g, "'")
-    .replace(/&(?:ndash|#8211);/g, "–")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function articleBody(relativePath) {
-  const source = read(relativePath);
-  const article = source.match(/<article\b[^>]*class="[^"]*prose[^"]*"[^>]*>([\s\S]*?)<\/article>/i)?.[1];
-  assert.ok(article, `missing prose article in ${relativePath}`);
-  return visibleText(article);
-}
+/** What a page says for itself, without the booking section that closes every page. */
+const ownWords = (route) => visibleText(mainOf(page(route)).replace(/<section class="night last"[\s\S]*?<\/section>/g, ""));
+const recordOf = (route) => nodesOfType(page(route), "Article")[0];
 
 function normalizedWords(value) {
   return value
@@ -108,34 +61,6 @@ function jaccard(left, right) {
   return intersection / (left.size + right.size - intersection);
 }
 
-function jsonLd(markup) {
-  return [...markup.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
-    .map((match) => JSON.parse(match[1]));
-}
-
-function decodeAttribute(value) {
-  return value
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-const fixturePageModified = {
-  "/": "2026-11-11",
-  "/services/": "2026-11-11",
-  "/about/": "2026-09-16",
-  "/contact/": "2026-09-16",
-  "/blog/": "2026-09-16",
-  "/privacy/": "2026-07-21",
-  "/areas/": "2026-07-21",
-  ...Object.fromEntries(business.serviceAreas.map((area) => [
-    `/areas/${area.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/`,
-    "2026-07-21",
-  ])),
-};
-
 function makeGeneratorFixture({fixtureTopics = [], fixtureManifest = []} = {}) {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "sincerity-generator-"));
   fs.mkdirSync(path.join(fixture, "data"), {recursive: true});
@@ -147,7 +72,7 @@ function makeGeneratorFixture({fixtureTopics = [], fixtureManifest = []} = {}) {
   fs.writeFileSync(path.join(fixture, "data", "business.json"), `${JSON.stringify(fixtureBusiness, null, 2)}\n`);
   fs.writeFileSync(path.join(fixture, "data", "article-topics.json"), `${JSON.stringify(fixtureTopics, null, 2)}\n`);
   fs.writeFileSync(path.join(fixture, "data", "article-manifest.json"), `${JSON.stringify(fixtureManifest, null, 2)}\n`);
-  fs.writeFileSync(path.join(fixture, "data", "page-modified.json"), `${JSON.stringify(fixturePageModified, null, 2)}\n`);
+  fs.writeFileSync(path.join(fixture, "data", "page-modified.json"), `${JSON.stringify(data("page-modified"), null, 2)}\n`);
   fs.writeFileSync(path.join(fixture, "blog", "index.html"), "UNCHANGED BLOG");
   return fixture;
 }
@@ -188,152 +113,7 @@ function assertSentinelsUnchanged(fixture, before) {
   }
 }
 
-test("all 29 articles answer their own title and summary promises", () => {
-  assert.equal(allRecords.length, 29);
-  assert.equal(guideRecords.length, 5);
-  const manifestSlugs = allRecords.map((record) => record.slug);
-  const topicSlugs = topics.map((topic) => topic.slug);
-  const articleDirectories = fs.readdirSync(path.join(root, "articles"), {withFileTypes: true})
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-  assert.equal(new Set(manifestSlugs).size, manifestSlugs.length, "duplicate manifest slug");
-  assert.equal(new Set(topicSlugs).size, topicSlugs.length, "duplicate topic slug");
-  for (const slug of topicSlugs) assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `unsafe topic slug: ${slug}`);
-  assert.deepEqual(articleDirectories, [...manifestSlugs].sort(), "missing or orphan committed article directory");
-
-  for (const record of allRecords) {
-    assert.match(record.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `unsafe committed slug: ${record.slug}`);
-    const matchingTopics = topics.filter((item) => item.slug === record.slug);
-    assert.equal(matchingTopics.length, 1, `expected one topic for ${record.slug}`);
-    const [topic] = matchingTopics;
-    assert.ok(topic, `missing topic for ${record.slug}`);
-    assert.ok(topic.content?.answer?.heading, `missing answer heading for ${record.slug}`);
-    assert.ok(topic.content?.answer?.text, `missing answer text for ${record.slug}`);
-    assert.ok(topic.content?.sections?.length >= 2, `missing structured sections for ${record.slug}`);
-    assert.ok(topic.promiseTerms?.length >= 2, `missing promise terms for ${record.slug}`);
-
-    const promise = `${record.title} ${record.summary}`.toLowerCase();
-    const body = articleBody(`articles/${record.slug}/index.html`).toLowerCase();
-    const headings = [
-      topic.content.answer.heading,
-      ...topic.content.sections.map((section) => section.heading),
-    ].join(" ").toLowerCase();
-
-    assert.match(body, new RegExp(topic.content.answer.heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    assert.match(body, new RegExp(topic.content.answer.text.slice(0, 48).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    for (const term of topic.promiseTerms) {
-      assert.ok(promise.includes(term.toLowerCase()), `${record.slug} promise omits ${term}`);
-      assert.ok(`${headings} ${body}`.includes(term.toLowerCase()), `${record.slug} answer omits ${term}`);
-    }
-  }
-});
-
-test("no two article bodies exceed 0.80 five-word-shingle similarity", () => {
-  const corpora = allRecords.map((record) => ({
-    slug: record.slug,
-    shingles: shingles(articleBody(`articles/${record.slug}/index.html`)),
-  }));
-
-  for (let left = 0; left < corpora.length; left += 1) {
-    for (let right = left + 1; right < corpora.length; right += 1) {
-      const score = jaccard(corpora[left].shingles, corpora[right].shingles);
-      assert.ok(
-        score <= 0.80,
-        `${corpora[left].slug} and ${corpora[right].slug} similarity ${score.toFixed(3)} exceeds 0.80`,
-      );
-    }
-  }
-});
-
-test("all committed topic, article, manifest and LLM sources exclude retired claims", () => {
-  const sources = [
-    ["data/article-topics.json", JSON.stringify(topics)],
-    ["data/article-manifest.json", JSON.stringify(manifest)],
-    ["llms.txt", read("llms.txt")],
-    ["llms-full.txt", read("llms-full.txt")],
-    ...allRecords.map((record) => [
-      `articles/${record.slug}/index.html`,
-      read(`articles/${record.slug}/index.html`),
-    ]),
-  ];
-
-  for (const [label, source] of sources) {
-    for (const pattern of bannedClaims) {
-      assert.doesNotMatch(source, pattern, `${label} contains ${pattern}`);
-    }
-  }
-});
-
-test("all published articles keep travel guidance live-planner based and free of unsupported route facts", () => {
-  assert.equal(allRecords.length, 29);
-
-  for (const record of allRecords) {
-    const relativePath = `articles/${record.slug}/index.html`;
-    const source = read(relativePath);
-    const body = articleBody(relativePath);
-
-    for (const pattern of unsupportedTravelClaimPatterns) {
-      assert.doesNotMatch(body, pattern, `${relativePath} contains unsupported route claim ${pattern}`);
-    }
-
-    if (travelPlanningSlugs.has(record.slug)) {
-      const prose = source.match(/<article\b[^>]*class="[^"]*prose[^"]*"[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? "";
-      assert.match(prose, /330 Streatham High Rd, London SW16 6HH/i, `${relativePath} omits the fixed clinic address`);
-      assert.match(prose, /href="https:\/\/www\.google\.com\/maps[^\"]*"/i, `${relativePath} omits live Google Maps planning`);
-      assert.match(prose, /href="https:\/\/tfl\.gov\.uk\/plan-a-journey\/"/i, `${relativePath} omits live TfL planning`);
-    }
-  }
-});
-
-test("all 29 article pages agree with manifest and use the safe article contract", () => {
-  assert.equal(allRecords.length, 29);
-
-  for (const record of allRecords) {
-    const relativePath = `articles/${record.slug}/index.html`;
-    const source = read(relativePath);
-    const description = decodeAttribute(source.match(/<meta name="description" content="([^"]*)">/i)?.[1] ?? "");
-    const pageTitle = visibleText(source.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "");
-    const h1 = visibleText(source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
-    const article = jsonLd(source).find((item) => item["@type"] === "Article");
-    const prose = source.match(/<article\b[^>]*class="[^"]*prose[^"]*"[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? "";
-    const shell = [
-      source.match(/<header\b[\s\S]*?<\/header>/i)?.[0],
-      source.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0],
-      source.match(/<nav\b[^>]*class="[^"]*mobile-bar[^"]*"[^>]*>[\s\S]*?<\/nav>/i)?.[0],
-    ].filter(Boolean).join("\n");
-
-    assert.ok(pageTitle.includes(record.title), `title drift in ${relativePath}`);
-    assert.equal(description, record.summary, `description drift in ${relativePath}`);
-    assert.equal(h1, record.title, `H1 drift in ${relativePath}`);
-    assert.ok(article, `missing Article schema in ${relativePath}`);
-    assert.equal(article.headline, record.title, `schema headline drift in ${relativePath}`);
-    assert.equal(article.description, record.summary, `schema description drift in ${relativePath}`);
-    assert.equal(article.datePublished, record.date, `schema published date drift in ${relativePath}`);
-    assert.equal(article.dateModified, record.modified, `schema modified date drift in ${relativePath}`);
-    assert.deepEqual(article.author, {"@id": `${business.domain}/#clinic`}, `wrong author in ${relativePath}`);
-    assert.equal("contributor" in article, false, `unverified contributor in ${relativePath}`);
-    assert.doesNotMatch(visibleText(source), /\b(?:Clinic review|Reviewed) by\b/i, `unverified review credit in ${relativePath}`);
-    assert.ok(article.citation?.some((item) => item.url === "https://www.nccih.nih.gov/health/cupping"), `missing NCCIH schema citation in ${relativePath}`);
-    assert.match(prose, /href="https:\/\/www\.nccih\.nih\.gov\/health\/cupping"/i, `missing visible NCCIH source in ${relativePath}`);
-    // Owner decision (Nov 2026): the advice guides do not repeat the care-boundary sentence in the body; the footer carries it on every page.
-    if (!record.guide) assert.match(visibleText(prose), /complementary care[^.]{0,120}not a replacement for medical advice/i, `missing care boundary in ${relativePath}`);
-    assert.doesNotMatch(shell, /oiid=sv%3A\d+/i, `service-specific shell booking in ${relativePath}`);
-    assert.match(shell, /href="\/#book"/, `missing generic shell booking in ${relativePath}`);
-  }
-});
-
-test("article sources and retired renderer contain no unverified review attribution fields", () => {
-  for (const [label, records] of [["manifest", manifest], ["topics", topics]]) {
-    for (const record of records) {
-      assert.equal("contributor" in record, false, `${label} contributor field in ${record.slug}`);
-      assert.equal("reviewer" in record, false, `${label} reviewer field in ${record.slug}`);
-      assert.equal("reviewedBy" in record, false, `${label} reviewedBy field in ${record.slug}`);
-    }
-  }
-
-  assert.doesNotMatch(read("scripts/generate-articles.mjs"), /Clinic review by|"contributor"\s*:/i);
-});
+// ---------- The old article writer stays locked: nothing may publish a page by itself ----------
 
 test("automatic new-topic publishing is disabled before any write for harmless and risky inputs", (t) => {
   const cases = [
@@ -705,23 +485,180 @@ test("an empty bespoke flag is still rejected before any write", (t) => {
   assertSentinelsUnchanged(fixture, before);
 });
 
-test("all committed article paths are regular static files rather than links", () => {
-  for (const record of manifest) {
-    const articleDirectory = path.join(root, "articles", record.slug);
-    const articlePath = path.join(articleDirectory, "index.html");
-    assert.ok(fs.lstatSync(articleDirectory).isDirectory(), `non-directory article path: ${record.slug}`);
-    assert.equal(fs.lstatSync(articleDirectory).isSymbolicLink(), false, `linked article directory: ${record.slug}`);
-    assert.ok(fs.lstatSync(articlePath).isFile(), `non-file article page: ${record.slug}`);
-    assert.equal(fs.lstatSync(articlePath).isSymbolicLink(), false, `linked article page: ${record.slug}`);
+// ---------- The six guides ----------
+
+test("each guide's record says what the page says, and nobody is credited with a check they did not make", () => {
+  for (const route of guides) {
+    const html = page(route);
+    const [article, ...others] = nodesOfType(html, "Article");
+    assert.ok(article && !others.length, `${route}: one Article record`);
+    assert.equal(article.headline, headingOf(html), `${route}: headline is not the heading`);
+    assert.equal(article.description, metaDescription(html), `${route}: description drift`);
+    assert.deepEqual(article.author, {"@id": clinicId}, `${route}: author`);
+    assert.deepEqual(article.publisher, {"@id": clinicId}, `${route}: publisher`);
+    assert.equal(article.mainEntityOfPage["@id"], `${origin}${route}#page`, `${route}: main page`);
+    for (const field of ["contributor", "reviewedBy", "reviewer"]) assert.equal(field in article, false, `${route}: unverified ${field}`);
+    assert.doesNotMatch(visibleText(html), /\b(?:(?:Clinic|Medical|Clinical) review|(?:Medically |Clinically )?Reviewed) by\b/i, `${route}: unverified review credit`);
+    assert.match(ownWords(route), /Written by Sincerity Cupping Clinic ?\. Last checked \d{1,2} [A-Z][a-z]+ \d{4} ?\./, `${route}: who wrote it, and when it was last checked`);
+    assert.match(Object.values(shellOf(html)).join("\n"), /href="\/#book"/, `${route}: generic booking link`);
+  }
+  assert.doesNotMatch(read("scripts/generate-articles.mjs"), /Clinic review by|"contributor"\s*:/i);
+});
+
+test("every source a guide claims is a link you can press, and every outside link is a named source", () => {
+  const ours = /^https:\/\/(?:www\.fresha\.com|wa\.me|www\.google\.com\/maps)/;
+  for (const route of guides) {
+    const claimed = new Set((recordOf(route).citation ?? []).map(({url}) => url));
+    const shown = new Set(anchors(mainOf(page(route))).map(({href}) => href).filter((href) => /^https?:/.test(href) && !ours.test(href)));
+    assert.ok(claimed.size >= 1, `${route}: no source`);
+    assert.deepEqual([...shown].sort(), [...claimed].sort(), `${route}: sources shown and sources claimed differ`);
+  }
+  for (const route of ["/is-hijama-safe/", "/what-is-hijama/", "/articles/how-to-prepare-for-hijama/"]) assert.ok((recordOf(route).citation).some(({url}) => url === nccih), `${route}: NCCIH source`);
+});
+
+test("the clinic's own advice stands word for word", () => {
+  const prepare = ownWords("/articles/how-to-prepare-for-hijama/");
+  const aftercare = ownWords("/aftercare/");
+  const days = ownWords("/sunnah-days/");
+  assert.match(prepare, /Nothing to eat for six hours before\. Keep drinking water\. Wear loose clothes\./);
+  assert.match(aftercare, /Keep the cupped places dry for 6 to 12 hours\. Leave hard exercise for two to three days\. The marks usually fade in 3 to 10 days, and some take longer\./);
+  assert.match(aftercare, /No smoking, no alcohol, and no sexual intercourse for 24 hours\./);
+  assert.match(days, /A hadith in Sunan Abi Dawud names the 17th, 19th and 21st for cupping \( ?3861 ?, graded hasan by al-Albani\)\./);
+  assert.match(page("/sunnah-days/"), /<a href="https:\/\/sunnah\.com\/abudawud:3861"[^>]*>3861<\/a>/);
+  // The same facts wherever they are repeated: no page may give another number.
+  for (const route of routes) {
+    const text = visibleText(mainOf(page(route)));
+    for (const [, hours] of text.matchAll(/\b(\w+) hours (?:without food|before[^.]{0,20} (?:eat|food))/gi)) assert.match(hours, /^(?:six|6)$/i, `${route}: ${hours} hours without food`);
+    for (const [found, from, to] of text.matchAll(/\b(\w+) to (\w+) days\b/gi)) assert.match(`${from} to ${to}`, /^(?:two to three|3 to 10)$/i, `${route}: ${found}`);
   }
 });
+
+test("guides leave travel to the Getting here page and give no route facts of their own", () => {
+  for (const route of guides) for (const pattern of unsupportedTravelClaimPatterns) assert.doesNotMatch(ownWords(route), pattern, `${route}: unsupported route claim ${pattern}`);
+});
+
+test("no two pages are near copies of each other", () => {
+  const corpora = routes.map((route) => ({route, shingles: shingles(ownWords(route))}));
+  for (const {route, shingles: own} of corpora) assert.ok(own.size > 100, `${route}: only ${own.size} runs of words to compare`);
+  for (let left = 0; left < corpora.length; left += 1) {
+    for (let right = left + 1; right < corpora.length; right += 1) {
+      const score = jaccard(corpora[left].shingles, corpora[right].shingles);
+      assert.ok(score <= 0.3, `${corpora[left].route} and ${corpora[right].route} share ${Math.round(score * 100)}% of their wording`);
+    }
+  }
+});
+
+test("no page, page source or text file brings back a retired claim", () => {
+  const sources = [
+    ...routes.map((route) => [fileFor(route), page(route)]),
+    ["404.html", read("404.html")], ["llms.txt", read("llms.txt")], ["llms-full.txt", read("llms-full.txt")], ["sunnah-days.ics", read("sunnah-days.ics")],
+    ...["pages", "lib"].flatMap((folder) => fs.readdirSync(path.join(root, "site", folder)).map((name) => [`site/${folder}/${name}`, read(`site/${folder}/${name}`)])),
+  ];
+  assert.ok(sources.length > 36, "sources are missing");
+  for (const [label, source] of sources) for (const pattern of bannedClaims) assert.doesNotMatch(source, pattern, `${label} contains ${pattern}`);
+});
+
+test("the guides page lists every guide once, with its own heading", () => {
+  const list = mainOf(page("/blog/"));
+  for (const route of guides) {
+    const links = anchors(list).filter(({href}) => href === route);
+    assert.equal(links.length, 1, `${route}: listed ${links.length} times`);
+  }
+  for (const {href} of anchors(list)) if (href.startsWith("/articles/")) assert.ok(guides.includes(href), `${href}: not a guide`);
+});
+
+test("all published pages are regular static files rather than links", () => {
+  for (const file of [...routes.map(fileFor), "404.html"]) {
+    let place = root;
+    for (const part of file.split("/")) {
+      place = path.join(place, part);
+      assert.equal(fs.lstatSync(place).isSymbolicLink(), false, `linked path: ${file}`);
+    }
+    assert.ok(fs.lstatSync(place).isFile(), `not a file: ${file}`);
+  }
+});
+
+// ---------- Dates, hours and the files for machines ----------
+
+test("page dates come only from the stored list, and none is in the future", () => {
+  const stored = data("page-modified");
+  assert.deepEqual(Object.keys(stored), routes, "one stored date for every page, in order");
+  const today = new Date(Date.now() + 14 * 36e5).toISOString().slice(0, 10); // the furthest-ahead time zone
+  const sitemap = read("sitemap.xml");
+  assert.equal(sitemap.match(/<lastmod>/g).length, routes.length);
+  for (const [route, modified] of Object.entries(stored)) {
+    assert.match(modified, /^\d{4}-\d{2}-\d{2}$/, route);
+    assert.ok(modified <= today, `${route}: ${modified} has not happened yet`);
+    assert.equal(sitemap.split(`<loc>${origin}${route}</loc><lastmod>${modified}</lastmod>`).length - 1, 1, `${route}: sitemap date drift`);
+    const [record] = ["WebPage", "AboutPage", "ContactPage", "CollectionPage"].flatMap((type) => nodesOfType(page(route), type)).filter((node) => node["@id"] === `${origin}${route}#page`);
+    assert.equal(record?.dateModified, modified, `${route}: record date drift`);
+  }
+  for (const route of guides) {
+    const article = recordOf(route);
+    assert.equal(article.dateModified, stored[route], `${route}: article date drift`);
+    assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(article.datePublished <= article.dateModified, `${route}: published after it was changed`);
+  }
+  assert.equal(recordOf("/articles/how-to-prepare-for-hijama/").datePublished, "2026-11-10", "the older guide keeps its first date");
+});
+
+test("committed hours labels, schema and LLM facts derive from business data", () => {
+  assert.deepEqual(
+    business.openingHours.map((entry) => entry.day),
+    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "business opening hours must contain each weekday once, in order",
+  );
+  const weekday = business.openingHours.slice(0, 5);
+  const weekend = business.openingHours.slice(5);
+  const {opens, closes} = weekday[0];
+  const {opens: weOpens, closes: weCloses} = weekend[0];
+  for (const value of [opens, closes, weOpens, weCloses]) assert.match(value, /^\d{2}:\d{2}$/);
+  assert.ok(weekday.every((entry) => entry.opens === opens && entry.closes === closes), "weekday hours must match");
+  assert.ok(weekend.every((entry) => entry.opens === weOpens && entry.closes === weCloses), "weekend hours must match");
+
+  for (const route of routes) {
+    const footer = visibleText(shellOf(page(route)).footer);
+    assert.match(footer, new RegExp(`${opens}.{1,4}${closes}`), `${route}: weekday hours in the footer`);
+    assert.match(footer, new RegExp(`${weOpens}.{1,4}${weCloses}`), `${route}: weekend hours in the footer`);
+  }
+  for (const route of ["/", "/contact/"]) {
+    const [clinic] = nodesOfType(page(route), "HealthAndBeautyBusiness");
+    const said = clinic.openingHoursSpecification.flatMap((entry) => [entry.dayOfWeek].flat().map((day) => [day.replace("https://schema.org/", ""), entry.opens, entry.closes]));
+    assert.deepEqual(said, business.openingHours.map((entry) => [entry.day, entry.opens, entry.closes]), `${route}: hours in the record`);
+  }
+  const fact = new RegExp(`Opening hours: Monday to Friday ${opens}[–-]${closes}, Saturday and Sunday ${weOpens}[–-]${weCloses}`);
+  assert.match(read("llms.txt").replace(/ to (?=\d)/g, "–"), fact);
+  assert.match(read("llms-full.txt").replace(/ to (?=\d)/g, "–"), fact);
+});
+
+test("LLM files publish exact service facts and the complete safe catalogue", () => {
+  const llms = read("llms.txt");
+  const llmsFull = read("llms-full.txt");
+  for (const fact of [
+    "Women: Women's wet cupping — £45, 45 minutes",
+    "Men: Men's wet cupping — £45, 40 minutes",
+    "Women: Full body cupping — £80, 90 minutes",
+    "Men: Full body cupping — £80, 80 minutes",
+  ]) for (const [name, source] of Object.entries({"llms.txt": llms, "llms-full.txt": llmsFull})) assert.match(source, new RegExp(escapeRegExp(fact)), `${name}: ${fact}`);
+  for (const route of routes) {
+    const description = metaDescription(page(route));
+    assert.ok(llms.includes(`(${origin}${route}): ${description}`), `llms.txt: ${route}`);
+  }
+  for (const source of [llms, llmsFull]) {
+    assert.equal(decode(source), source, "a web code such as &amp; was left in the text");
+    assert.match(source, /not a replacement for medical advice, diagnosis or treatment/);
+    assert.ok(source.includes(nccih));
+  }
+});
+
+// ---------- Privacy, the map link and the error page ----------
 
 test("privacy notice identifies the UK controller and required processing details", () => {
   const privacy = read("privacy/index.html");
   const text = visibleText(privacy);
 
   assert.match(text, /AXONIS LTD trading as Sincerity Cupping Clinic/);
-  assert.match(text, /21 July 2026/);
+  assert.match(text, /22 December 2026/);
   assert.match(text, /contact and booking information/i);
   assert.match(text, /safety and consultation information/i);
   assert.match(text, /technical logs/i);
@@ -865,172 +802,12 @@ test("404 recovery assets and links resolve from a nested missing route", async 
 
   for (const expected of [
     `/assets/css/style.css?v=${createHash("sha256").update(fs.readFileSync(path.join(root, "assets/css/style.css"))).digest("hex").slice(0, 12)}`,
-    "/assets/img/sincerity-cupping-logo.svg",
+    "/assets/img/mark.svg",
     `/assets/js/site.js?v=${createHash("sha256").update(fs.readFileSync(path.join(root, "assets/js/site.js"))).digest("hex").slice(0, 12)}`,
     "/services/",
     "/contact/",
     "/#book",
   ]) {
     assert.ok(localTargets.includes(expected), `missing root recovery target: ${expected}`);
-  }
-});
-
-test("LLM files publish exact service facts and the complete safe catalogue", () => {
-  const llms = read("llms.txt");
-  const llmsFull = read("llms-full.txt");
-  const expectedFacts = [
-    "Women: Women's wet cupping — £45, 45 minutes",
-    "Men: Men's wet cupping — £45, 40 minutes",
-    "Women: Full body cupping — £80, 90 minutes",
-    "Men: Full body cupping — £80, 80 minutes",
-  ];
-
-  for (const fact of expectedFacts) {
-    assert.match(llms, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(llmsFull, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-  for (const record of manifest) {
-    assert.match(llms, new RegExp(`/articles/${record.slug}/`), `llms.txt omits ${record.slug}`);
-  }
-  for (const pattern of bannedClaims) {
-    assert.doesNotMatch(llms, pattern, `llms.txt contains ${pattern}`);
-    assert.doesNotMatch(llmsFull, pattern, `llms-full.txt contains ${pattern}`);
-  }
-});
-
-test("sitemap static and area lastmod values come only from stored page dates", () => {
-  const pageModifiedPath = path.join(root, "data", "page-modified.json");
-  assert.ok(fs.existsSync(pageModifiedPath), "missing data/page-modified.json");
-  const pageModified = JSON.parse(fs.readFileSync(pageModifiedPath, "utf8"));
-  assert.deepEqual(Object.keys(pageModified).sort(), Object.keys(fixturePageModified).sort());
-  for (const [urlPath, expectedDate] of Object.entries(fixturePageModified)) {
-    assert.equal(pageModified[urlPath], expectedDate, `wrong stored modified date for ${urlPath}`);
-  }
-
-  const productionSitemap = read("sitemap.xml");
-  for (const [urlPath, modified] of Object.entries(pageModified)) {
-    if (/^\/areas\/[^/]+\/$/.test(urlPath)) {
-      assert.doesNotMatch(productionSitemap, new RegExp(`<loc>${business.domain}${urlPath}</loc>`));
-      continue;
-    }
-    const url = `${business.domain}${urlPath}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(productionSitemap, new RegExp(`<loc>${url}</loc><lastmod>${modified}</lastmod>`));
-  }
-
-});
-
-test("committed sitemap dates contain no runtime or future-date churn", () => {
-  const sitemap = read("sitemap.xml");
-  assert.doesNotMatch(sitemap, /<lastmod>2099-/);
-  for (const [urlPath, modified] of Object.entries(fixturePageModified)) {
-    if (/^\/areas\/[^/]+\/$/.test(urlPath)) {
-      assert.equal(sitemap.includes(`<loc>${business.domain}${urlPath}</loc>`), false, `noindex route leaked into sitemap: ${urlPath}`);
-      continue;
-    }
-    const expected = `<loc>${business.domain}${urlPath}</loc><lastmod>${modified}</lastmod>`;
-    assert.equal(sitemap.split(expected).length - 1, 1, `stored date drift for ${urlPath}`);
-  }
-});
-
-test("committed catalogue agrees across articles, blog, sitemap and both LLM files", () => {
-  const blog = read("blog/index.html");
-  const sitemap = read("sitemap.xml");
-  const llms = read("llms.txt");
-  const llmsFull = read("llms-full.txt");
-  const blogCards = [...blog.matchAll(/<article\b[^>]*class="[^"]*\bcard\b[^"]*"[^>]*>([\s\S]*?)<\/article>/gi)]
-    .map((match) => match[0]);
-
-  for (const record of manifest) {
-    const relativeUrl = `/articles/${record.slug}/`;
-    const absoluteUrl = `${business.domain}${relativeUrl}`;
-    assert.ok(fs.existsSync(path.join(root, "articles", record.slug, "index.html")), `missing article ${record.slug}`);
-    const matchingCards = blogCards.filter((card) => card.includes(`href="${relativeUrl}"`));
-    assert.equal(matchingCards.length, 1, `blog card drift for ${record.slug}`);
-    const [card] = matchingCards;
-    const cardText = visibleText(card);
-    assert.ok(cardText.includes(record.title), `blog title drift for ${record.slug}`);
-    assert.ok(cardText.includes(record.summary), `blog summary drift for ${record.slug}`);
-    assert.match(card, new RegExp(`<time\\b[^>]*datetime="${record.date}"`), `blog date drift for ${record.slug}`);
-    assert.equal(sitemap.split(`<loc>${absoluteUrl}</loc>`).length - 1, 1, `sitemap drift for ${record.slug}`);
-    const line = `[${record.title}](${absoluteUrl}): ${record.summary}`;
-    assert.equal(llms.split(line).length - 1, 1, `llms.txt drift for ${record.slug}`);
-    assert.equal(llmsFull.split(line).length - 1, 1, `llms-full.txt drift for ${record.slug}`);
-  }
-});
-
-test("committed protected articles retain reviewed structured content and metadata", () => {
-  assert.equal(protectedRecords.length, 8);
-  for (const record of protectedRecords) {
-    const topic = topics.find((item) => item.slug === record.slug);
-    const article = read(`articles/${record.slug}/index.html`);
-    assert.ok(topic, `missing protected topic ${record.slug}`);
-    assert.match(article, new RegExp(topic.content.answer.heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    assert.match(article, new RegExp(topic.content.answer.text.slice(0, 48).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    const schema = jsonLd(article).find((item) => item["@type"] === "Article");
-    assert.equal(schema?.headline, record.title);
-    assert.equal(schema?.description, record.summary);
-  }
-});
-
-test("committed article publication and modification dates remain separate", () => {
-  for (const record of manifest) {
-    assert.match(record.date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(record.modified, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(record.date < record.modified, `publication date was not preserved for ${record.slug}`);
-    const article = read(`articles/${record.slug}/index.html`);
-    const schema = jsonLd(article).find((item) => item["@type"] === "Article");
-    assert.equal(schema?.datePublished, record.date, `published date drift for ${record.slug}`);
-    assert.equal(schema?.dateModified, record.modified, `modified date drift for ${record.slug}`);
-  }
-});
-
-test("committed hours labels, schema and LLM facts derive from business data", () => {
-  assert.deepEqual(
-    business.openingHours.map((entry) => entry.day),
-    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "business opening hours must contain each weekday once, in order",
-  );
-  const weekday = business.openingHours.slice(0, 5);
-  const weekend = business.openingHours.slice(5);
-  const {opens, closes} = weekday[0];
-  const {opens: weOpens, closes: weCloses} = weekend[0];
-  for (const value of [opens, closes, weOpens, weCloses]) assert.match(value, /^\d{2}:\d{2}$/);
-  assert.ok(weekday.every((entry) => entry.opens === opens && entry.closes === closes), "weekday hours must match");
-  assert.ok(weekend.every((entry) => entry.opens === weOpens && entry.closes === weCloses), "weekend hours must match");
-
-  const blog = read("blog/index.html");
-  const llms = read("llms.txt");
-  const llmsFull = read("llms-full.txt");
-  assert.match(visibleText(blog), new RegExp(`Mon–Fri ${opens}–${closes} · Sat–Sun ${weOpens}–${weCloses}`));
-  assert.match(blog, new RegExp(`"openingHours":\\["Mo-Fr ${opens}-${closes}","Sa-Su ${weOpens}-${weCloses}"\\]`));
-  const fact = new RegExp(`Opening hours: Monday to Friday ${opens}–${closes}, Saturday and Sunday ${weOpens}–${weCloses}`);
-  assert.match(llms, fact);
-  assert.match(llmsFull, fact);
-});
-
-test("manifest preserves publication dates and records the attribution rewrite date", () => {
-  assert.equal(generatedRecords.length, 16);
-  assert.equal(protectedRecords.length, 8);
-  const sitemap = read("sitemap.xml");
-
-  for (const record of generatedRecords) {
-    assert.equal(record.modified, "2026-07-21", `wrong modified date for ${record.slug}`);
-    const article = read(`articles/${record.slug}/index.html`);
-    const schema = jsonLd(article).find((item) => item["@type"] === "Article");
-    assert.equal(schema?.datePublished, record.date, `published date drift for ${record.slug}`);
-    assert.equal(schema?.dateModified, record.modified, `modified date drift for ${record.slug}`);
-  }
-  for (const record of protectedRecords) {
-    assert.equal(record.modified, "2026-07-21", `wrong protected rewrite date: ${record.slug}`);
-    assert.notEqual(record.modified, record.date, `protected publication date was not preserved: ${record.slug}`);
-  }
-  for (const record of manifest) {
-    const escapedUrl = `${business.domain}/articles/${record.slug}/`
-      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(
-      sitemap,
-      new RegExp(`<loc>${escapedUrl}</loc><lastmod>${record.modified}</lastmod>`),
-      `sitemap lastmod drift for ${record.slug}`,
-    );
   }
 });
