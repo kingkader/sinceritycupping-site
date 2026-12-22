@@ -17,6 +17,7 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
     setAttribute: (name, value) => { attributes[name] = String(value); },
     getAttribute: (name) => attributes[name] ?? null,
     hasAttribute: (name) => name in attributes,
+    removeAttribute: (name) => { delete attributes[name]; },
     addEventListener: (type, run) => { (heard[type] ??= []).push(run); },
     fire: (type, event = {}) => { for (const run of heard[type] ?? []) run(event); },
     focus: () => { el.focused += 1; },
@@ -142,6 +143,27 @@ test("the film never starts, and loads nothing, for people who asked for less mo
   assert.deepEqual(open({hash: "#book"}), [false, 0], "straight to the booking section");
   assert.deepEqual(open({state: {film: "still"}}), [false, 0], "coming back to a page that was still");
   assert.throws(() => open({}), {message: "the film went on"}, "for everyone else it does start");
+});
+
+test("an opened folding phone gets the still page, where the whole cup can be seen; phones, tablets and computers keep the film", () => {
+  /** Starts the film on a screen of this size. The style sheet makes the picture this tall on upright screens, so the words above the moon have room. */
+  const start = (width, height) => {
+    const upright = width <= height, asked = [], sized = (more) => element({offsetTop: 90, offsetHeight: 300, clientHeight: height, ...more});
+    const parts = {canvas: sized({getContext: () => ({}), offsetHeight: upright ? Math.max(height, 752, 504 + .58 * width) : height}), ".stage": sized({offsetHeight: height}), ".acts": sized(), ".hero": sized(), ".scrim": sized()};
+    const film = sized({offsetHeight: 5 * height, querySelector: (name) => parts[name], querySelectorAll: () => [1, 2, 3, 4].map(() => sized())});
+    vm.runInNewContext(read("assets/js/film.js"), {
+      document: {documentElement: element(), querySelector: (name) => (name === "[data-film]" ? film : null)},
+      window: {matchMedia: true, innerWidth: width, innerHeight: height, scrollY: 0, addEventListener() {}, dispatchEvent() {}},
+      matchMedia: (query) => ({matches: query.includes("aspect-ratio") && upright, addEventListener() {}}), navigator: {}, location: {hash: ""}, history: {state: null, replaceState() {}},
+      performance: {now: () => 0}, requestAnimationFrame() {}, Event: class {}, Image: class { set src(address) { asked.push(address); } },
+    });
+    return {plays: film.classList.contains("run"), asked};
+  };
+  for (const [name, width, height] of [["a phone", 390, 844], ["a small phone", 360, 640], ["a folding phone, shut", 390, 745], ["a small tablet", 600, 800], ["a tablet", 768, 1024], ["a big tablet", 1024, 1366], ["a computer", 1440, 900]]) {
+    const {plays, asked} = start(width, height);
+    assert.deepEqual([plays, asked], [true, [`/assets/img/film/${width > height ? "wide" : "tall"}-00.avif`]], `${name}, ${width} by ${height}: the film plays, and the first picture is asked for alone`);
+  }
+  for (const [width, height] of [[680, 720], [653, 745], [725, 790]]) assert.deepEqual(start(width, height), {plays: false, asked: []}, `${width} by ${height}: the foot of the cup would be under the edge of the screen`);
 });
 
 test("every date in data/ is a real day", () => {

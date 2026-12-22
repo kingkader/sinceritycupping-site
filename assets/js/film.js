@@ -1,5 +1,5 @@
 // The home page film: scrolling moves one clear cup from night to morning. The still page is used when motion or data should be saved, when the words
-// do not fit on one screen (a phone held sideways, a zoomed page), and when someone comes straight to the booking section.
+// or the cup do not fit on one screen (a phone held sideways, a zoomed page, an opened folding phone), and when someone comes straight to the booking section.
 (function () {
   "use strict";
   var film = document.querySelector("[data-film]"), root = document.documentElement, net = navigator.connection || {};
@@ -79,6 +79,8 @@
   function fits() {
     var room = Math.min(stage.clientHeight, window.innerHeight), head = header ? header.offsetHeight : 76, foot = bar && getComputedStyle(bar).display !== "none" ? bar.offsetHeight : 0;
     if (hero.offsetTop + hero.offsetHeight > room) return false;
+    // An opened folding phone is wide but short: the foot of the cup would stand under the edge of the screen. The still page shows all of it.
+    if (tallQuery.matches && window.innerWidth > 480 && canvas.offsetHeight > room * 1.15) return false;
     return acts.every(function (act) { return tallQuery.matches ? act.offsetTop + act.offsetHeight <= room - foot : act.offsetHeight <= room - 2 * Math.max(head, foot); });
   }
   function enter() { playing = true; film.classList.add("run"); list.classList.add("on"); }
