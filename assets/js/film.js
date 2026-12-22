@@ -18,8 +18,8 @@
   var start = 0, length = 1, drawn = -1, shown = -1, target = 0, moved = 0, before = 0, running = false;
   // Scroll position to film position. The moon is pulled into the cup as the cups go on, and the sun rises with no words over it.
   var CUE = [[0, 0], [.13, .07], [.30, .20], [.37, .40], [.52, .46], [.58, .52], [.73, .56], [.85, 1], [1, 1]];
-  // When each step's words show. The gaps are short enough that Space and Page Down stop on every step.
-  var SHOW = [[.15, .315], [.345, .515], [.545, .73], [.83, 2]];
+  // When each step's words show. On a computer, Space and Page Down stop on every step (pressed and checked in Chrome from 1280 to 2560 wide).
+  var SHOW = [[.15, .315], [.345, .515], [.545, .75], [.84, 2]];
 
   function at(p) { for (var i = 1; i < CUE.length; i++) if (p <= CUE[i][0]) { var a = CUE[i - 1], b = CUE[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 1; }
   function nearest(i) { for (var d = 0; d < set.n; d++) { if (frames[i - d] && frames[i - d].ok) return frames[i - d]; if (frames[i + d] && frames[i + d].ok) return frames[i + d]; } return null; }
