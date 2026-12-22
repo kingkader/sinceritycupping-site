@@ -1,336 +1,398 @@
 ---
 name: Sincerity Cupping Clinic
-description: The clinic's appointment card. Mineral ground, white card paper, green-black ink, one teal accent for the act of booking.
+description: First Light. Each page is a sky between night and morning, with one clear cup that holds the moon or the sun.
 colors:
-  ground: "#e7eeec"
-  ground-2: "#dbe6e3"
-  paper: "#fbfcfb"
-  ink: "#10201d"
-  ink-2: "#22332f"
-  muted: "#475752"
-  control: "#6b766f"
-  rule: "#cbd8d4"
-  rule-strong: "#a3b5b0"
-  teal: "#0e5b57"
-  teal-hover: "#127069"
-  teal-press: "#0a4744"
-  teal-ink: "#f2fbfa"
-  teal-tint: "#e2f0ed"
-  open: "#2c7a4f"
-  night: "#10201d"
-  night-2: "#1a2b27"
-  night-text: "#d7dfda"
-  night-muted: "#a6b3ac"
+  ink: "#0e1538"
+  ink-2: "#465078"
+  ink-3: "#3c4570"
+  link: "#2338a6"
+  moon: "#fbeccd"
+  moon-2: "#c6cef3"
+  sun: "#ffb454"
+  sun-2: "#ffc87f"
+  night: "#060817"
+  night-text: "#e9ecff"
+  night-line: "#323f80"
+  evening: "#2b3b98"
+  evening-text: "#eef0ff"
+  day: "#ffffff"
+  haze: "#f1f5ff"
+  line: "#cfd7f0"
+  floor: "#99b1ea"
+  kit-top: "#d0ddef"
+  kit-end: "#91acee"
+  dusk-top: "#a184b1"
+  dusk-end: "#7f6c91"
+  rise-top: "#87aeef"
+  rise-end: "#9dabe8"
+  foot: "#e3e9ff"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 5.4vw, 4.5rem)"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "-0.035em"
+    fontFamily: "Newsreader Display, Display Backup, Georgia, serif"
+    fontSize: "clamp(2.8rem, 1.1rem + 5.4vw, 6rem)"
+    fontWeight: 340
+    lineHeight: 0.98
+    letterSpacing: "-0.022em"
+    fontFeature: "\"lnum\", \"pnum\""
+  display-inner:
+    fontFamily: "Newsreader Display, Display Backup, Georgia, serif"
+    fontSize: "clamp(2.7rem, 1.2rem + 4.6vw, 5.5rem)"
+    fontWeight: 340
+    lineHeight: 0.99
+    letterSpacing: "-0.022em"
+    fontFeature: "\"lnum\", \"pnum\""
   headline:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, system-ui, sans-serif"
-    fontSize: "clamp(1.85rem, 3.3vw, 2.75rem)"
-    fontWeight: 600
+    fontFamily: "Newsreader Display, Display Backup, Georgia, serif"
+    fontSize: "clamp(2.35rem, 1.35rem + 3.9vw, 4.75rem)"
+    fontWeight: 340
+    lineHeight: 1.02
+    letterSpacing: "-0.022em"
+    fontFeature: "\"lnum\", \"pnum\""
+  headline-row:
+    fontFamily: "Newsreader Display, Display Backup, Georgia, serif"
+    fontSize: "clamp(1.95rem, 1.3rem + 2.2vw, 3.1rem)"
+    fontWeight: 340
     lineHeight: 1.06
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.022em"
+  price:
+    fontFamily: "Newsreader Display, Display Backup, Georgia, serif"
+    fontSize: "clamp(3.2rem, 1.4rem + 6vw, 7rem)"
+    fontWeight: 340
+    lineHeight: 0.85
+    letterSpacing: "-0.04em"
+    fontFeature: "\"lnum\", \"tnum\""
   title:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.22
-    letterSpacing: "-0.015em"
+    fontFamily: "Atkinson Next, Text Backup, system-ui, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 650
+    lineHeight: 1.3
+  lead:
+    fontFamily: "Atkinson Next, Text Backup, system-ui, sans-serif"
+    fontSize: "clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem)"
+    fontWeight: 400
+    lineHeight: 1.45
   body:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    fontFamily: "Atkinson Next, Text Backup, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, system-ui, sans-serif"
-    fontSize: "0.82rem"
-    fontWeight: 500
-    lineHeight: 1.3
-  figure:
-    fontFamily: "Red Hat Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "1.6rem"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "-0.03em"
-    fontFeature: "\"tnum\" 1"
-  figure-small:
-    fontFamily: "Red Hat Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "0.85rem"
-    fontWeight: 500
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-    fontFeature: "\"tnum\" 1"
+    fontFamily: "Atkinson Next, Text Backup, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
-  sm: "10px"
-  md: "14px"
-  lg: "20px"
-  band: "24px"
-  pill: "999px"
+  cup: "1.65em 1.65em 0.42em 0.42em"
+  picture: "7rem 7rem 0.6rem 0.6rem"
+  step: "50% 50% 0.9rem 0.9rem / 44% 44% 0.9rem 0.9rem"
+  small: "0.4rem"
+  circle: "50%"
 spacing:
-  "1": "4px"
-  "2": "8px"
-  "3": "12px"
-  "4": "16px"
-  "5": "20px"
-  "6": "24px"
-  slip-row: "1.2rem 1.35rem"
-  card-head: "1rem 1.15rem"
-  section: "clamp(3.5rem, 7vw, 6rem)"
-  gutter: "clamp(1.25rem, 4.5vw, 3rem)"
+  gutter: "clamp(1.15rem, 5vw, 5rem)"
+  section: "clamp(5rem, 11vw, 10rem)"
+  row: "clamp(2.75rem, 5vw, 4.5rem)"
+  columns: "clamp(2rem, 6vw, 6rem)"
+  header: "4.75rem"
+  container: "82rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.teal-ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.md}"
-    padding: "0.85rem 1.4rem"
-    height: "54px"
-  button-primary-hover:
-    backgroundColor: "{colors.teal-hover}"
-    textColor: "{colors.teal-ink}"
-  button-primary-active:
-    backgroundColor: "{colors.teal-press}"
-    textColor: "{colors.teal-ink}"
-  button-outline:
-    backgroundColor: "transparent"
+  button-gold:
+    backgroundColor: "{colors.sun}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "0.85rem 1.4rem"
-    height: "54px"
+    rounded: "{rounded.cup}"
+    padding: "0.95em 1.5em 0.8em"
+    height: "3.25rem"
+  button-gold-hover:
+    backgroundColor: "{colors.sun-2}"
+    textColor: "{colors.ink}"
   button-small:
-    rounded: "{rounded.pill}"
-    padding: "0.55rem 1.1rem"
-    height: "44px"
-  appointment-card:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.sun}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-  appointment-choice:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "12px"
-    padding: "0.75rem 0.8rem"
-  appointment-choice-selected:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.teal-ink}"
-  appointment-bar:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.teal-ink}"
-    rounded: "0"
-    height: "60px"
-  week-day-today:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.night-text}"
-    rounded: "8px"
-  slip:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.slip-row}"
-  row-link:
+    rounded: "{rounded.cup}"
+    padding: "0.7em 1.35em 0.6em"
+    height: "2.75rem"
+  button-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 1rem"
-    height: "44px"
-  row-link-hover:
-    backgroundColor: "{colors.teal-tint}"
-    textColor: "{colors.teal}"
-  pill:
-    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.cup}"
+  phone-bar:
+    backgroundColor: "{colors.day}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.45rem 1rem"
-    height: "44px"
-  input:
-    backgroundColor: "{colors.paper}"
+    padding: "0.5rem 0.9rem"
+  person-row:
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "0.85rem 1rem"
-    height: "52px"
-  nav-link:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.pill}"
-    padding: "0.5rem 0.8rem"
-    height: "44px"
-  nav-link-current:
-    backgroundColor: "{colors.paper}"
+    padding: "1.1rem 0 1rem"
+  price-row:
     textColor: "{colors.ink}"
-  cta-band:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.night-text}"
-    rounded: "{rounded.band}"
-    padding: "clamp(1.8rem, 4.5vw, 3rem)"
+    typography: "{typography.price}"
+    padding: "1.5rem 0 1.2rem"
+  question:
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+    padding: "1.25rem 0"
+  read-next:
+    backgroundColor: "{colors.haze}"
+    textColor: "{colors.ink}"
+    padding: "1.4rem 0"
 ---
 
 # Design System: Sincerity Cupping Clinic
 
 ## Overview
 
-**Creative North Star: "The Appointment Card"**
+**Creative North Star: "First Light"**
 
-The site is the clinic's appointment card, not a brochure. The homepage opens on a working booking slip: treatment and price, practitioner choice, the week's opening hours, and one booking bar. Every page after it keeps that idea. Content sits on white card paper laid over a cool mineral ground. Lists become rows on one slip, split by hairline rules. They are not grids of separate tiles.
+Each page is a sky somewhere between night and morning. On the home page the whole journey happens: night at the top, morning in the middle, dusk, an evening-blue band for the sunnah days, then white and a new sunrise at the end. Inner pages open at one hour of that same day. All but the privacy notice and the error page end with the sun coming up behind the cup, above a pale footer. One object belongs to this sky: a clear, bell-shaped cup, which holds the moon at night and the sun in the morning.
 
-The world is calm and clinical-premium, never spa-pastel and never religious decoration. Colour stays almost silent: green-black ink on bone and white. One teal, taken from a cupping case, appears only where the visitor acts: the booking buttons, the chosen practitioner, focus rings, link hovers. Every figure that answers "when, how long, how much" is set in one tabular mono. The visitor reads it like the printed card a front desk hands you.
+Everything else is quiet. Large, thin serif words speak; a plain, very readable sans carries the facts. Content sits straight on the sky or on white, divided by thin lines. There are no cards. The calm comes from space, from colour that changes slowly, and from one idea told once. The clinic's own shape returns in small places: every button is the cup, a round dome standing on a flat lip, and so is the mark in front of each list line.
 
-Density is moderate. Phones come first, because most visitors arrive from Maps on a phone. On a 390 x 844 screen the whole appointment card, including its teal booking bar, sits in the first viewport.
+The site is made for a phone first. The first screen says what this is, where it is, the price and the minutes, and gives two buttons: Book for women, Book for men.
 
 **Key Characteristics:**
-- Mineral ground, white paper slips, hairline rows.
-- One teal accent, used only for actions and the selected choice.
-- Schibsted Grotesk for words. Red Hat Mono for every time, price, duration and year count.
-- Soft, low, cool-green shadows that lift slips off the ground. No hard edges, no glows.
-- Motion after Emil Kowalski: fast custom ease-out, small press scale, hover only on fine pointers, reduced motion honoured.
+- A sky that moves from night (#060817) through cobalt, violet and rose to white.
+- One clear cup, empty or with the moon or the sun in it. The same cup on every picture.
+- Moon-cream words on night, navy words on day.
+- Every button is gold with navy words, day and night.
+- Pages end in morning light.
+- Buttons with the outline of the cup. Pictures of the steps with a round top.
+- Newsreader for the voice, Atkinson Hyperlegible Next for everything that must be read.
+- Thin lines and space instead of cards and shadows.
+- One film, on the home page only, and a still page that says the same.
+
+### Imagery
+
+All pictures are our own drawings (3D renders) of the cup, the moon and the sun, plus one drawn street map. There are no photos on the site. The pictures are never presented as the clinic, its rooms, its people or its real equipment. The glass has a thin blue edge, so the cup stays clear to see on a light sky too.
+
+- **The film:** 55 wide frames (1600 x 900) and 47 upright frames (960 x 1440), AVIF, in `assets/img/reel/`. Frame 0 is night; the last frame is morning. The tests hold each set under 1.1 MB in total.
+- **First picture:** `night-wide` / `night-tall`, the home page before the film starts. The tests hold each under 60 KB.
+- **Page openings:** each is one frame of the film. The hour number is the wide frame: Men 16, What is hijama 24, Women 34, Our team 36, First visit 46, Prices 54. The upright picture is the frame at the same share of the day (hour / 54 x 46, rounded). `assets/img/sky-NN.webp` is the backup for browsers without AVIF.
+- **Rows of cups:** `cups-wide` (five cups in morning light, for "used once") and `sunset-wide` / `sunset-tall` (five cups at dusk, for full body).
+- **Steps:** `act-00`, `act-11`, `act-14` and `act-27`, 640 x 720, for the four steps of a session.
+- **Moons:** `phase-17`, `phase-19` and `phase-21` show the moon on those nights of the Islamic month. `phase-17` also stands on the error page.
+- **The end of a page:** `dawn-wide` / `dawn-tall`, the cup with the sun coming up behind it.
+- **Edges:** `data/pictures.json` holds the measured colours of each opening picture: its foot, its top line and its sky. Use them so the page carries on from the picture without a seam.
+
+**The New Picture, New Name Rule.** A changed picture gets a new file name. Browsers keep everything in `/assets/` for 7 days, and only the CSS and the scripts carry a version in their address. A picture changed under its old name reaches returning visitors late, or mixed with old frames.
+
+### Motion
+
+The film is the signature. On the home page, scrolling moves the cup from night to morning over 3.8 screen heights (the section is 480svh tall), with the four steps of a session beside it. The last picture is there at 85% of the way. Words follow the scroll at once; the picture glides after them (80 ms time constant) and rests on one whole frame 140 ms after the scroll stops. The first screen's words leave after 11.5% of the way. On upright screens the picture starts lower, just under the words: there the words leave after 5%, and the picture rises to its own place between 5% and 14%. The sun rises with no words over it. The last step's words turn navy only when a morning picture is really on the screen (past 80% of the wide film, 85% of the upright one).
+
+The rest is small: buttons rise 3px and press down 1px, names in the person list and guide titles slide .35 to .4rem, menu lines draw in, the plus beside a question turns 45 degrees. All use one ease-out curve, `cubic-bezier(.16,1,.3,1)`. Apart from the phone bar, nothing appears on scroll outside the film, and nothing loops.
+
+**The Still Page Rule.** The still page is a full version, not a fault. It shows the night picture, then the four steps as a list with pictures. It is used when:
+- the visitor asks for less motion (`prefers-reduced-motion: reduce`);
+- data saver is on, or the line reports 2g or slow-2g;
+- the visitor arrives at an address with a hash, such as `/#book`;
+- the words do not fit: the first words are taller than the screen (48px less on an upright screen, so that some of the moon shows under them), or a step does not fit between the header and the phone bar;
+- the cup does not fit: an upright window wider than 480px where the picture is more than 1.15 times the screen height, such as an opened folding phone;
+- there is no JavaScript, or the first film frame cannot load.
+
+The choice is kept in the browser history, so coming back from the booking page lands on a page of the same length. With reduced motion, all CSS transitions stop too.
 
 ## Colors
 
-A near-monochrome cool mineral palette, with one deep teal held back for the act of booking.
+A night-to-morning sky with two voices: moon-cream on the dark and navy on the light. One more colour means "press here": gold.
 
 ### Primary
-- **Cupping-Case Teal** (teal): primary buttons, the appointment card's booking bar, the selected practitioner choice, focus outlines, text selection, link hover colour and the underline colour on in-prose and CTA links. Hover deepens to **Lit Teal** (teal-hover) and press drops to **Pressed Teal** (teal-press). Text on teal is **Teal Paper** (teal-ink). **Teal Wash** (teal-tint) is the hover fill on row links only.
+- **Moon Cream** (#fbeccd): headings and links on night, and the ground of the logo disc there. It is the light of the moon, so it stays on dark grounds.
+- **Night Navy** (#0e1538): body text, headings and heavy lines by day, and the words on every button.
+
+### Secondary
+- **Cobalt Link** (#2338a6): links, arrows, icons, the next free day, the street number, list marks and the focus ring on light grounds.
 
 ### Tertiary
-- **Open Green** (open): only the small dot before "Open now" on the appointment card. It is a status light, not a brand colour.
+- **First Sun** (#ffb454): the ground of every button, the focus ring on night, and the ground behind selected text. Nothing else. A button under the pointer turns **Lit Sun** (#ffc87f).
 
 ### Neutral
-- **Mineral Bone** (ground): the page ground, the sticky header (at 88% with blur) and the hero.
-- **Shaded Bone** (ground-2): alternate section bands, nav hover fill and image placeholders.
-- **Card Paper** (paper): every slip, card, input, FAQ item and the white fact strip.
-- **Green-Black Ink** (ink): headings, body text and the "today" cell in the week strip.
-- **Soft Ink** (ink-2): secondary body text inside answers, notes and FAQ bodies.
-- **Lichen Grey** (muted): ledes, captions, row numbers, metadata. It meets AA contrast on paper and on ground.
-- **Control Grey** (control): input and radio borders, and the "opens later" status dot.
-- **Hairline** (rule): the 1px row dividers inside slips, section borders and inset outlines.
-- **Strong Hairline** (rule-strong): outline-button borders, link underlines and the FAQ toggle ring.
-- **Night** (night, night-2, night-text, night-muted, plus a 16% night-text rule): the utility bar, the single booking band per page and the footer.
+- **Night** (#060817): the ground of the film, of the night openings and of the open menu.
+- **Star White** (#e9ecff): body text on night openings. The evening band and the night bands use the near twin #eef0ff.
+- **Pale Moon** (#c6cef3): quiet text on night, such as the month names under the moons and the map credit.
+- **Evening Blue** (#2b3b98): the ground of the sunnah days on the home page. It fades to white before the address.
+- **Night Line** (#323f80): thin lines on night.
+- **White Day** (#ffffff): the main reading ground.
+- **Morning Haze** (#f1f5ff): the booking section of the home page, the "read next" band, the lower part of the price band, and the top of a close that follows "read next".
+- **Slate Blue** (#465078): quiet text by day: captions, small facts, dates of checking.
+- **Deep Slate** (#3c4570): quiet text on a blue ground: the legal lines in the footer and the small print in the price rows.
+- **Day Line** (#cfd7f0): thin lines by day. It is decoration and carries no meaning alone.
+- **Morning Floor** (#99b1ea; #93ace9 on upright screens): the blue where a morning picture ends and the page begins.
+- **Kit Sky** (#d0ddef) and **Kit Floor** (#91acee): the colours above and below the row of clean cups.
+- **Dusk** (#a184b1; #7576bc on upright screens): the sky above the five cups at sunset.
+- **Dusk Floor** (#7f6c91; #7b6c90 on upright screens): the colour below them, where the evening band begins.
+- **Sunrise Sky** (#87aeef; #7fa9ee on upright screens) and **Sunrise Floor** (#9dabe8; #93a6e9 on upright screens): the colours above and below the last picture of a page.
+- **Footer Pale** (#e3e9ff): the footer, and the colour behind the page when a thumb pulls past its end.
+
+### Sky bands
+Aftercare and How to prepare pass from night to morning in bands. The night half runs #0a1030, #1b2465, #37398c, #6a5298. The morning half runs #d09197, #f3b793, #fbdcb0, #fdf3e2, #ffffff. Between them is one turn colour, #a06f9a, in an empty strip.
 
 ### Named Rules
-**The Teal-Means-Act Rule.** Teal appears only on something you press, on the choice you have made, or on focus. Never use it for headings, decoration, backgrounds, icons or section fills.
+**The Gold Button Rule.** Gold is the colour you press. One gold, by night and by day, with navy words on it (10 to 1). Never a dark button.
 
-**The One Dark Block Rule.** Night is for chrome (utility bar, footer) and for one booking band per page. Content sections never go dark.
+**The Morning Ending Rule.** A page ends in light: a sunrise or white, then a pale footer. No dark band at the foot of a page and no dark phone bar. The owner decided this on 22 December 2026. Only the short error page goes from night straight to the footer.
+
+**The 4.5 To 1 Rule.** Words have a contrast of at least 4.5 to 1 with what is really behind them. Words from 24px up need at least 3 to 1. The tests check the flat colour pairs and the sky bands. Words over a picture must be measured on the picture itself.
+
+**The Empty Turn Rule.** Light words stand only on night colours and dark words only on morning colours. The change takes 12rem: 7rem at the end of the last night band and 5rem at the start of the first morning band. The night words end before it. On phones the first morning heading starts after 3rem, where navy already has 5.8 to 1.
+
+**The Navy On Blue Rule.** On Morning Floor, Kit Floor, Sunrise Sky, Sunrise Floor and the deep end of Dusk, no small quiet text. Slate Blue reaches only about 3.5 to 1 on the floors and Cobalt Link about 4.3. Put Night Navy there (about 8 to 1), or wait until the sky has faded towards white. On upright screens even Night Navy has only 4.3 to 1 on the deep end of Dusk, so words end higher up.
+
+**The No Green Rule.** No green and no teal in the design. The old look was teal and it is gone. The clinic's logo mark keeps its own colours, which include green, and stays inside its small round disc.
 
 ## Typography
 
-**Display Font:** Schibsted Grotesk (variable 400–900, self-hosted; fallback Helvetica Neue, Arial, system-ui)
-**Body Font:** Schibsted Grotesk
-**Label/Mono Font:** Red Hat Mono (variable 300–700, self-hosted; fallback ui-monospace, SFMono-Regular, Menlo)
+**Display Font:** Newsreader Display (own file, one fixed weight of 340; backup Georgia, resized to 88% so the page does not jump)
+**Body Font:** Atkinson Hyperlegible Next, called "Atkinson Next" in the CSS (own file, variable 400 to 700; backup Arial at 101%, then the system sans)
 
-**Character:** A firm, newsy grotesk with tight negative tracking at large sizes, paired with a soft-cornered mono that makes every number feel printed on a card.
+**Character:** A thin, calm bookish voice at large size, next to a sans made for people who find reading hard. Both fonts load from the site itself, and their licences lie beside them.
 
 ### Hierarchy
-- **Display** (600, clamp 2.6–4.5rem, 1.0, -0.035em): page H1. On the homepage it is held to 14ch and sizes to clamp(2.3rem, 10.6vw, 2.75rem) under 460px. A subline inside the H1 drops to 0.4em, weight 500, muted.
-- **Headline** (600, clamp 1.85–2.75rem, 1.06, -0.03em): section H2s. Answer-block H2s step down to clamp(1.4rem, 2.2vw, 1.8rem).
-- **Title** (600, 1.25rem, 1.22): H3 on cards and rows. Booking-slip names grow to clamp(1.55rem, 2.6vw, 2rem).
-- **Body** (400, 1.0625rem, 1.6; 1rem under 460px): paragraphs capped at 66ch. Long-form prose is 1.1rem / 1.72 in a 44rem column.
-- **Label** (500, ~0.82–0.88rem, sentence case, no tracking): legends, captions, list metadata, FAQ group titles.
-- **Figure** (Red Hat Mono 500, tabular, -0.01 to -0.04em): prices (1.6rem in the card, 2.1rem on booking slips), durations, hours, practitioner years, dates, review ratings and step numbers.
+- **Display** (340, clamp(2.8rem, 1.1rem + 5.4vw, 6rem), .98, -.022em): the home page's first words. Inner pages use clamp(2.7rem, 1.2rem + 4.6vw, 5.5rem) at .99.
+- **Headline** (340, clamp(2.35rem, 1.35rem + 3.9vw, 4.75rem), 1.02): section headings. In heading-and-words rows it is clamp(1.95rem, 1.3rem + 2.2vw, 3.1rem) at 1.06.
+- **Figure** (340, clamp(3.2rem, 1.4rem + 6vw, 7rem), .85, -.04em): prices, with figures of equal width. Names in the person list are clamp(1.75rem, .9rem + 3.6vw, 4.25rem). On Our team a name grows to clamp(4.5rem, 2rem + 10vw, 11.5rem).
+- **Street number** (340, clamp(8rem, 25vw, 23.5rem), .74, -.055em; below 64rem min(52vw, 25rem)): the "330" on the home page. One place only, and hidden from screen readers because the address follows.
+- **Title** (650, 1.3rem, 1.3): questions. Other bold facts are 650 at body size.
+- **Lead** (400, clamp(1.15rem, 1.05rem + .5vw, 1.45rem), 1.45): the lines under a page heading, at most 36 characters wide (44 on plain openings).
+- **Body** (400, 1.125rem, 1.6): all reading text, at most 66 characters wide. Row text is 1.1875rem.
+- **Label** (400, 1rem): legal lines, checked dates, small notes. Outside the drawn map, the smallest text is .95rem, used in buttons, the map credit and phone table labels. Street names on the map are about 10px on a phone.
 
 ### Named Rules
-**The Mono-For-Figures Rule.** Every time, price, duration, opening hour, year count and date is set in Red Hat Mono with tabular numerals. Words never are.
+**The Two Voices Rule.** Newsreader is for headings, names, prices, moon dates, the brand line and short statements such as the review lines. Explanations, facts, lists and buttons are in Atkinson. Never set a paragraph in Newsreader.
 
-**The Heading-Speaks-For-Itself Rule.** No small label, kicker or eyebrow line above a heading. The heading carries the section. Labels sit inside a slip as legends for a control, never as a heading prefix.
+**The One Thin Weight Rule.** The Newsreader file holds one weight, 340. It cannot be made bolder. Emphasis comes from size, or from Atkinson at 650.
+
+**The Whole Words Rule.** Prices, phone numbers, postcodes, hours and "40 minutes" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead.
 
 ## Layout
 
-A single 1200px container with fluid gutters (clamp(1.25rem, 4.5vw, 3rem); 1.1rem under 700px). Vertical rhythm comes from section padding (clamp(3.5rem, 7vw, 6rem); 3.2rem on small phones). Spacing inside components works on a 4px module.
+Content stands in one container of at most 82rem with a side space of clamp(1.15rem, 5vw, 5rem). Skies and pictures run edge to edge. Sections breathe with clamp(5rem, 11vw, 10rem) above and below. The header is 4.75rem high.
 
-- **Homepage hero:** a 7fr / 5fr grid. Copy, a welcome line and a photograph sit on the left. The appointment card sits on the right and is sticky at 92px. At 980px and below it stacks copy, card, welcome, photo, and the card stretches full-width at 800px.
-- **Story sections:** a 5fr / 7fr split, with intro copy on the left and a slip on the right. It collapses to one column at 980px.
-- **Two-column slips** (booking, answers, reviews, direction facts) keep their columns inside one paper surface, split by hairlines. They collapse to one column at 800px or 700px.
-- **Fact strip:** four facts across, split by vertical hairlines. Two across at 800px.
-- **Breakpoints:** 1100px (tighter nav), 980px (stack layouts), 800px (phone chrome: menu toggle, sticky bottom action bar), 700px, 460px.
-- **Phone action bar:** a fixed frosted-paper bar with pill buttons. It tucks away while the appointment card's own booking bar is on screen.
+The common pattern is a heading on the left and words on the right, 5 parts to 7, with a heavy 1.5px navy line above. The heading stays in view while a long part goes by. Women and Men stand side by side as equals. Below 64rem the heading goes on top of the words, and Women stand above Men. Parts of the page overlap by 1px, so no white hair shows on screens at 125% or 150%.
+
+**Openings.** On wide screens the words hold the left side and the cup the right. With a picture, an opening is min(max(44rem, 7.75rem + 33.4vw), 92svh) high there. On upright screens the words are at the top and the picture starts right under them, however many words there are. Its top 4rem fade in, so there is no seam. On an inner page it is 165vw tall on phones and 150vw from 40rem, so an opening may be taller than the screen. On the home page it is also tall enough to reach the foot of the screen.
+
+**Breakpoints, as shipped:**
+
+| Condition | What changes |
+|---|---|
+| up to 19.9rem | very large letters on a small phone: one column, small icons go |
+| up to 22.4rem | headings stop growing with the letters |
+| up to 24rem | tighter header and buttons |
+| from 36rem | rows of four stand two across |
+| up to 40rem | phone: two Book buttons side by side, tables become stacked lines, a step on First visit has its picture beside its heading |
+| from 40rem | each of the three large review lines fills one line |
+| from 40.01rem | names stand two by two, the two emergency lists side by side |
+| up to 50rem | the date table drops the year |
+| up to 63.99rem | Menu button, phone bar, one column, Women above Men |
+| from 64rem | full menu, rows of four stand four across, row headings stay in view |
+| up to 92rem | the date table takes the full width |
+| upright (max-aspect-ratio 1/1) | upright pictures, which start right under the words |
+| upright, from 27.5rem | the still home opening is at least 31.5rem + 58vw |
+| upright, from 40rem | the picture of an inner opening is 150vw tall, not 165vw |
+| wide (min-aspect-ratio 1/1), up to 80rem | words keep to 49vw, smaller headings, a wider veil |
+| wide, up to 30rem high | a phone on its side: smaller words, Book on the first screen, the phone bar waits |
+| 3/1 or wider, from 30rem high | the header gets an almost solid ground (.88) |
+
+### Named Rules
+**The Clear Moon Rule.** Words never lie on the moon or the cup. If they do not fit, make the sky taller, narrow the words or make the heading smaller. On upright screens the words and the buttons stand above the picture, so nothing has to lie on it.
+
+**The Even Rows Rule.** Rows of four stand one, two or four across. Never three and a lonely one.
+
+**The First Screen Rule.** Where an opening has a button, that button is on the first screen, also on a phone held on its side, from 640 x 360. The phone bar on the home page waits until those buttons have gone. On a phone held on its side it waits until the visitor has scrolled 400px, on every page whose opening has a button: on a screen that low it lay on top of them.
 
 ## Elevation & Depth
 
-A light hybrid. Slips are lifted off the mineral ground by one soft, cool-tinted shadow. Inside a slip, depth is flat: hairline rules separate rows. Quieter containers (FAQ closed, notes, contact help) use a 1px inset hairline instead of a shadow. The sticky header and phone bar use frosted translucency (saturate 1.4, blur 12px) rather than shadow.
+There are no drop shadows. Depth comes from the sky, from light in the pictures and from what stands in front of what: words, then a soft veil, then the picture. On wide screens the veil comes from the left and is gone by about two thirds of the width. On upright screens it comes from the top.
+
+The header has only a soft veil while it floats on an open sky. When an opening starts to slide under it, it takes a solid band in the colour of that sky, so words never cross words.
 
 ### Shadow Vocabulary
-- **Card** (`box-shadow: 0 1px 1px rgba(18,26,23,0.04), 0 14px 34px -16px rgba(18,26,23,0.24)`): every slip and card at rest, and an open FAQ item.
-- **Lift** (`box-shadow: 0 1px 2px rgba(18,26,23,0.06), 0 20px 40px -18px rgba(18,26,23,0.3)`): card hover on fine pointers (with a 2px rise), and the opened phone menu.
-- **Inset hairline** (`box-shadow: inset 0 0 0 1px #cbd8d4`): closed FAQ items, the brand mark, the current nav pill, quiet notes.
-- **Focus halo on fields** (`box-shadow: 0 0 0 4px rgba(106,34,69,0.16)`): text inputs on focus, with a teal border.
+- **Outline** (`box-shadow: inset 0 0 0 1.5px currentColor`): the edge of the quiet button. It is a line, not a shadow.
 
 ### Named Rules
-**The Slip-Not-Tiles Rule.** A list of like things is one paper surface with hairline rows, not a grid of separate shadowed tiles. Only an open-ended set of articles may use separate cards.
+**The Violet Veil Rule.** On wide screens the veil over a night opening is violet glass, not grey. It multiplies the picture (`mix-blend-mode: multiply`), so a pink evening turns to deep violet and never to brown. Day openings have a thin white veil. The film has a dark one, because its sky is dark.
+
+**The No Card Rule.** Do not put content in raised or outlined boxes. Use a line, space or a change of sky.
 
 ## Shapes
 
-Gentle, consistent rounding. Slips and the appointment card use 20px. Buttons and FAQ items use 14px. Inputs use 10px. Choices inside the card use 12px. The week cells use 8px, and the dark booking band uses 24px (20px on phones). Anything small and secondary is a full pill: small buttons, nav links, row links, pills and phone-bar buttons. Borders are always 1px hairlines (1.5px for controls). The booking bar is square-cornered because the card clips it. Photographs sit in 20px rounded frames with object-fit cover.
+**The cup.** Round at the top, nearly flat at the foot. Buttons use 1.65em 1.65em .42em .42em. Because it is in em, it grows with the words. The space inside a button is a little larger above the words (.95em) than below (.8em), so they look centred under the dome. List marks are the same outline, 1rem wide, with a 1.75px cobalt line.
+
+**The dome.** Step pictures on the home page have a 7rem round top and a .6rem foot. On First visit they are full domes: 50% / 44% at the top, .9rem at the foot.
+
+**The circle.** The moon, the logo disc and the clinic's place on the map.
+
+**The line.** 1.5px navy opens a section or a table head. 1px Day Line divides rows. Icons are drawn with a 1.6 stroke, round ends, on a 24 grid.
+
+### Named Rules
+**The Cup Is The Button Rule.** The cup outline means "press here", or marks a line in a list. Do not put it on panels or decoration.
 
 ## Components
 
 ### Buttons
-Firm and quiet. Teal is the only filled colour.
-- **Shape:** gently rounded (14px), 54px tall. The small variant is a 44px pill.
-- **Primary:** teal fill with teal-paper text, 600 weight, and an arrow icon that slides 3px on hover.
-- **Hover / Active:** hover deepens to teal-hover, but only under `(hover: hover) and (pointer: fine)`. Press scales to 0.97 and fills teal-press.
-- **Outline:** transparent with a strong-hairline border. On hover the border goes ink and the fill goes paper.
-- **On night:** a ghost button with a 40% night-text border. The booking action stays teal.
-
-### The Appointment Card (signature)
-A paper slip (20px, card shadow) with stacked rows split by hairlines:
-1. **Head row:** treatment name, a mono duration in muted grey, and a mono price on the right.
-2. **Practitioner choice:** a fieldset with two radio cards side by side, each showing name, who it is for, and mono years. The selected card fills teal with teal-paper text. The selection plays a spring scale (0.96 to 1, 360ms, `cubic-bezier(0.34, 1.4, 0.64, 1)`), and the custom radio dot thickens to a 5px ring. Choosing also swaps the duration text.
-3. **Week strip:** seven cells (day initial plus mono hours). Today is marked in solid ink, set from London time. An open-status line below has a green or grey dot.
-4. **Booking bar:** a full-width, 60px teal bar with label and arrow at opposite ends. The two practitioners' booking links share one grid cell. The unchosen one crossfades out with opacity, a 2px blur and a 4px drop (220ms ease-out). It also goes `visibility: hidden`, so only one link is ever focusable. Without `:has()`, both show side by side.
-5. **Note row:** muted small text with a teal-underlined WhatsApp link.
-
-### Slips (lists as rows)
-Trust points, visit steps, commitments, practitioners and guides are each one paper slip with 1.2rem x 1.35rem rows split by hairlines. Practitioner and guide rows end in a pill row link. Its hairline border turns teal with a teal-wash fill on hover. Booking slips put a large mono price under the name and a full-width primary button at the bottom.
-
-### Cards / Containers
-- **Corner Style:** 20px.
-- **Background:** paper on ground or shaded-bone bands.
-- **Shadow Strategy:** card at rest, lift on fine-pointer hover (see Elevation).
-- **Internal Padding:** 1.45rem for cards. Slips and answers use clamp(1.4rem, 3vw, 2rem).
-
-### Inputs / Fields
-- **Style:** paper fill, 1.5px control-grey border, 10px radius (14px for guide search), 52–54px tall.
-- **Focus:** teal border plus a 4px teal halo at 16%.
-- **Error:** a red border on invalid input that has content.
-
-### Chips (pills)
-Paper pills with a hairline border, 44px tall. On hover the border goes ink. Press scales to 0.97.
+Solid, soft and sure: a cup standing on its rim.
+- **Shape:** the cup (1.65em 1.65em .42em .42em), at least 3.25rem high; the small one at least 2.75rem.
+- **Colour:** First Sun ground, navy words, weight 650, day and night. Never a dark one.
+- **Two lines:** the action, then price and minutes (Book) or price and cups (See times) in .95rem, weight 400.
+- **Hover:** rises 3px over .5s and turns #ffc87f. **Press:** 1px down in .08s.
+- **Focus:** a 3px ring, 3px away: cobalt by day, First Sun on night, moon-cream in the open menu and on the full body opening.
+- **Quiet:** no ground, a 1.5px inner line in the colour of the text. For one side action, such as directions or the calendar file. It is used by day only.
 
 ### Navigation
-Pill links in soft ink, 500 weight. Hover fills shaded bone. The current page shows as a paper pill with an inset hairline. The header is sticky and frosted, and gains a hairline bottom border once scrolled. At 800px a "Menu" pill opens a paper panel with a lift shadow, and Escape closes it. A night utility bar sits above the header. The footer is night with white headings.
+- **Header:** logo in a round disc (2.9rem), brand name in Newsreader, six links, one small Book button. A link's line draws in under it on hover and stays under the current page.
+- **Below 64rem:** a Menu button opens a night panel with Newsreader links at 1.75rem. The page behind cannot be scrolled or reached. Escape closes it. Without JavaScript the links are simply shown.
+- **Phone bar:** Call, WhatsApp, Book, fixed at the foot below 64rem, at least 3rem high. White, with navy words, a thin line on top and a gold Book button.
 
-### FAQ
-Paper items with an inset hairline that switch to the card shadow when open. The summary is 56px tall, with a circular ring toggle that rotates 45 degrees on open (240ms ease-out).
+### Person rows
+Name large in Newsreader, then years, reviews and the next free day in small Atkinson, and an arrow. The whole row is the link. From 40.01rem the names stand two by two. The free day shows only while it is true: not in the past, and checked less than 3 days ago.
 
-### Motion
-- **Easing:** ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for movement. Plain `ease` (160–240ms) is used only for colour and border changes. In-out `cubic-bezier(0.77, 0, 0.175, 1)` is defined but held in reserve.
-- **Press:** buttons, pills, row links and the menu toggle scale to 0.97 on `:active`.
-- **Hover:** every hover effect is gated to `(hover: hover) and (pointer: fine)`.
-- **Spring:** used only on the practitioner pick.
-- **Blur crossfade:** used only on the booking bar swap.
-- **Reveal:** sections rise 12px over 600ms ease-out. Text never fades in from transparent, and everything is forced visible after 2.5s.
-- **Reduced motion:** honoured. Smooth scroll is off, reveals are static, and every transition and animation is cut to 0.01ms.
+### Price rows
+A large price, then what it is and how many minutes, then "See times". The whole row is the link.
 
-### Imagery
-All photographs are pre-existing stock photographs already in the repo. None are AI-generated: back-cupping-glass, cupping-cups-box, glass-cups-drawer and wet-cupping-therapy, served as AVIF/WebP/JPEG at several widths. glass-cups-drawer is from Pexels (photographer cottonbro). No photographs of the real clinic or practitioners exist yet. None may be faked, generated or staged to look like the clinic until real ones are supplied.
+### Questions
+Native open-and-close rows, 650 at 1.3rem, thin lines between and a drawn plus that turns 45 degrees when open. No JavaScript.
+
+### Lists
+Each line has the cup mark and a thin line below. The lists of side effects and of when to call for help use a plain dash instead. The privacy notice uses round bullets.
+
+### Tables
+Real tables with a caption. Up to 40rem the date, travel and privacy tables become stacked lines, and each date repeats its own label.
+
+### Read next
+A Morning Haze band with three links: a Newsreader title, one short line, an arrow and a heavy line above.
+
+### The close
+On a morning sky that starts white and turns blue, centred: a short sentence, the gold Book buttons, one line with WhatsApp, then the clear cup with the sun coming up behind it. The mirror image of the cup melts into the floor before the footer begins.
+
+### The footer
+Pale, from Sunrise Floor to Footer Pale, with navy words. It holds the address, the hours with the one closed day, all pages, the care sentence, the note about Fresha and the company line.
+
+### The map
+A drawn night map in blues, with the clinic as a moon with a soft halo. It credits OpenStreetMap contributors, and the credit stays readable. It loads nothing from other sites.
+
+### Forms
+There are none. Booking happens on Fresha, questions on WhatsApp, by phone or by email.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep teal (#0e5b57) for actions, the selected choice and focus only.
-- **Do** set every time, price, duration, hour, year count and date in Red Hat Mono with tabular numerals.
-- **Do** build lists as one paper slip with 1px hairline rows (#cbd8d4).
-- **Do** gate every hover effect behind `(hover: hover) and (pointer: fine)`, and give pressables a 0.97 press scale.
-- **Do** use the ease-out curve `cubic-bezier(0.23, 1, 0.32, 1)` for movement, and honour `prefers-reduced-motion`.
-- **Do** keep touch targets at least 44px tall (48–60px for booking actions).
-- **Do** use only real photographs from the repo, credited where the source requires it.
+- **Do** open a new page at its own hour of the same day, and end it with the sunrise.
+- **Do** keep every word off the moon and the cup, at every screen shape, also with bigger letters.
+- **Do** measure contrast on the real picture and keep at least 4.5 to 1, or 3 to 1 for words from 24px up.
+- **Do** make the still page complete before anything moves.
+- **Do** use the gold button everywhere, never a dark one.
+- **Do** keep rows of four at one, two or four across.
+- **Do** give every new or changed picture a new file name, and add it to the build list.
+- **Do** say "clear cups", "single-use" and "hand pump".
+- **Do** check phones upright and sideways, folding phones, tablets, small laptops and very wide screens.
 
 ### Don't:
-- **Don't** put small labels, kickers or eyebrow lines above headings.
-- **Don't** number things that are not a sequence. Numerals like 01–04 belong only to ordered steps, such as the four stages of a visit.
-- **Don't** use teal for headings, backgrounds, decoration or section fills.
-- **Don't** split a list of like items into separately shadowed tiles.
-- **Don't** add a second dark content block to a page. One night booking band is the limit.
-- **Don't** fade text in from transparent, and don't animate on hover for touch pointers.
-- **Don't** use AI-generated or staged images presented as the clinic, its rooms or its practitioners.
+- **Don't** use green or teal, except inside the clinic's own logo.
+- **Don't** show a photo of the owner, or of any person.
+- **Don't** write about or show glass cups, fire or flame. The only use of these words is to say that we use no fire and no flame.
+- **Don't** present a drawing as the real clinic, its rooms, its people or its equipment.
+- **Don't** add cards, drop shadows or boxes around content.
+- **Don't** put dark words on a night sky, light words on a morning sky, or any words on the turn between them.
+- **Don't** end a page in the dark, and don't bring back a dark button or a dark phone bar.
+- **Don't** add a second film, a loop, or things that appear as you scroll.
+- **Don't** play the film for people who asked for less motion or data, or who came to book.
+- **Don't** set long text in Newsreader or try to make it bold.
+- **Don't** load fonts, pictures or scripts from other sites.

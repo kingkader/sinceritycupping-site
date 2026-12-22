@@ -1,547 +1,756 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T19:19:18+00:00",
+  "generatedAt": "2026-12-22T21:51:03+00:00",
   "title": "Design System: Sincerity Cupping Clinic",
   "extensions": {
     "colorMeta": {
-      "ground": {
-        "role": "neutral",
-        "displayName": "Mineral Bone",
-        "canonical": "#e7eeec",
-        "tonalRamp": [
-          "#464746",
-          "#747674",
-          "#a3a5a2",
-          "#cdd0cc",
-          "#edf0ed",
-          "#f3f5f2",
-          "#f8f9f8",
-          "#fdfdfd"
-        ]
-      },
-      "ground-2": {
-        "role": "neutral",
-        "displayName": "Shaded Bone",
-        "canonical": "#dbe6e3",
-        "tonalRamp": [
-          "#434443",
-          "#70726f",
-          "#9ca09b",
-          "#c4c9c3",
-          "#e5e9e5",
-          "#edf0ed",
-          "#f5f7f5",
-          "#fcfcfc"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Card Paper",
-        "canonical": "#fbfcfb",
-        "tonalRamp": [
-          "#4b4b4a",
-          "#7e7e7c",
-          "#b0b0ae",
-          "#ddddda",
-          "#fcfcf9",
-          "#fdfdfb",
-          "#fefefd",
-          "#fffffe"
-        ]
-      },
       "ink": {
-        "role": "neutral",
-        "displayName": "Green-Black Ink",
-        "canonical": "#10201d",
+        "role": "primary",
+        "displayName": "Night Navy",
+        "canonical": "#0e1538",
         "tonalRamp": [
-          "#050807",
-          "#090d0c",
-          "#0d1210",
-          "#101714",
-          "#414845",
-          "#7d817f",
-          "#b8bab9",
-          "#e7e8e8"
+          "#05091d",
+          "#1a2342",
+          "#354065",
+          "#535f89",
+          "#7380ac",
+          "#95a3d0",
+          "#bac8f1",
+          "#e9eefe"
         ]
       },
       "ink-2": {
         "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "#22332f",
+        "displayName": "Slate Blue",
+        "canonical": "#465078",
         "tonalRamp": [
-          "#0b0e0d",
-          "#131816",
-          "#1b221e",
-          "#212a26",
-          "#515955",
-          "#888d8a",
-          "#bec1bf",
-          "#e9eaea"
+          "#06091d",
+          "#1c2241",
+          "#363f65",
+          "#545f88",
+          "#7480ab",
+          "#97a3cf",
+          "#bcc7f0",
+          "#e9eeff"
         ]
       },
-      "muted": {
+      "ink-3": {
         "role": "neutral",
-        "displayName": "Lichen Grey",
-        "canonical": "#475752",
+        "displayName": "Deep Slate",
+        "canonical": "#3c4570",
         "tonalRamp": [
-          "#161a18",
-          "#252a28",
-          "#343b37",
-          "#414b46",
-          "#6e7772",
-          "#9ba29e",
-          "#c9ccca",
-          "#edeeed"
+          "#06081f",
+          "#1c2244",
+          "#363f68",
+          "#545e8b",
+          "#747faf",
+          "#97a3d3",
+          "#bcc7f4",
+          "#e9eefe"
         ]
       },
-      "control": {
+      "link": {
+        "role": "secondary",
+        "displayName": "Cobalt Link",
+        "canonical": "#2338a6",
+        "tonalRamp": [
+          "#020035",
+          "#0c0f6e",
+          "#1e319b",
+          "#3854c4",
+          "#5678eb",
+          "#80a0fd",
+          "#b3c8fe",
+          "#e8eeff"
+        ]
+      },
+      "moon": {
+        "role": "primary",
+        "displayName": "Moon Cream",
+        "canonical": "#fbeccd",
+        "tonalRamp": [
+          "#100a01",
+          "#2d240e",
+          "#4c4027",
+          "#6d6045",
+          "#8e8165",
+          "#b1a487",
+          "#d4c8ae",
+          "#f7eeda"
+        ]
+      },
+      "moon-2": {
         "role": "neutral",
-        "displayName": "Control Grey",
-        "canonical": "#6b766f",
+        "displayName": "Pale Moon",
+        "canonical": "#c6cef3",
         "tonalRamp": [
-          "#202321",
-          "#363b38",
-          "#4b534e",
-          "#5e6862",
-          "#89918c",
-          "#aeb4b0",
-          "#d3d6d4",
-          "#f0f1f1"
+          "#080a19",
+          "#1f233b",
+          "#3a405d",
+          "#595f7f",
+          "#7980a2",
+          "#9ca3c5",
+          "#c0c7e7",
+          "#eaeeff"
         ]
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#cbd8d4",
-        "tonalRamp": [
-          "#3e403e",
-          "#686a67",
-          "#919590",
-          "#b6bbb5",
-          "#d9ddd8",
-          "#e5e8e4",
-          "#f1f2f0",
-          "#fafbfa"
-        ]
-      },
-      "rule-strong": {
-        "role": "neutral",
-        "displayName": "Strong Hairline",
-        "canonical": "#a3b5b0",
-        "tonalRamp": [
-          "#333533",
-          "#545955",
-          "#767d77",
-          "#959d96",
-          "#bac1bb",
-          "#d0d5d0",
-          "#e5e8e6",
-          "#f6f7f6"
-        ]
-      },
-      "teal": {
-        "role": "primary",
-        "displayName": "Cupping-Case Teal",
-        "canonical": "#0e5b57",
-        "tonalRamp": [
-          "#200a15",
-          "#351122",
-          "#4a1830",
-          "#5d1e3d",
-          "#884e6a",
-          "#ad8599",
-          "#d2bdc7",
-          "#f0e9ec"
-        ]
-      },
-      "teal-hover": {
-        "role": "primary",
-        "displayName": "Lit Teal",
-        "canonical": "#127069",
-        "tonalRamp": [
-          "#260d1a",
-          "#40162a",
-          "#591f3b",
-          "#70274b",
-          "#995677",
-          "#b98ba2",
-          "#d9c0cc",
-          "#f2eaee"
-        ]
-      },
-      "teal-press": {
-        "role": "primary",
-        "displayName": "Pressed Teal",
-        "canonical": "#0a4744",
-        "tonalRamp": [
-          "#1a0811",
-          "#2b0d1c",
-          "#3c1226",
-          "#4c1730",
-          "#78485f",
-          "#a28191",
-          "#ccbac3",
-          "#eee8eb"
-        ]
-      },
-      "teal-ink": {
-        "role": "primary",
-        "displayName": "Teal Paper",
-        "canonical": "#f2fbfa",
-        "tonalRamp": [
-          "#4d4a4b",
-          "#807c7e",
-          "#b2adb0",
-          "#e0d9dd",
-          "#fff9fc",
-          "#fffbfd",
-          "#fffdfe",
-          "#fffeff"
-        ]
-      },
-      "teal-tint": {
-        "role": "primary",
-        "displayName": "Teal Wash",
-        "canonical": "#e2f0ed",
-        "tonalRamp": [
-          "#494648",
-          "#7a7578",
-          "#aba4a7",
-          "#d7ced2",
-          "#f6eef2",
-          "#f9f3f6",
-          "#fcf9fa",
-          "#fefdfd"
-        ]
-      },
-      "open": {
+      "sun": {
         "role": "tertiary",
-        "displayName": "Open Green",
-        "canonical": "#2c7a4f",
+        "displayName": "First Sun",
+        "canonical": "#ffb454",
         "tonalRamp": [
-          "#0d2518",
-          "#163d28",
-          "#1f5537",
-          "#276b46",
-          "#569572",
-          "#8bb69e",
-          "#c0d7ca",
-          "#eaf2ed"
+          "#150700",
+          "#361f00",
+          "#5d3900",
+          "#865508",
+          "#b27310",
+          "#db9434",
+          "#fcbb6b",
+          "#ffebd5"
+        ]
+      },
+      "sun-2": {
+        "role": "tertiary",
+        "displayName": "Lit Sun",
+        "canonical": "#ffc87f",
+        "tonalRamp": [
+          "#130900",
+          "#352000",
+          "#5b3a00",
+          "#845601",
+          "#aa772b",
+          "#ce9a53",
+          "#efc082",
+          "#f8eddf"
         ]
       },
       "night": {
         "role": "neutral",
         "displayName": "Night",
-        "canonical": "#10201d",
+        "canonical": "#060817",
         "tonalRamp": [
-          "#050807",
-          "#090d0c",
-          "#0d1210",
-          "#101714",
-          "#414845",
-          "#7d817f",
-          "#b8bab9",
-          "#e7e8e8"
-        ]
-      },
-      "night-2": {
-        "role": "neutral",
-        "displayName": "Night Raised",
-        "canonical": "#1a2b27",
-        "tonalRamp": [
-          "#080b0a",
-          "#0e1210",
-          "#131a17",
-          "#18211d",
-          "#49514d",
-          "#828785",
-          "#bbbebc",
-          "#e8e9e9"
+          "#080a14",
+          "#212433",
+          "#3d4153",
+          "#5b6074",
+          "#7c8197",
+          "#9fa4ba",
+          "#c3c8dc",
+          "#eaeefd"
         ]
       },
       "night-text": {
         "role": "neutral",
-        "displayName": "Night Text",
-        "canonical": "#d7dfda",
+        "displayName": "Star White",
+        "canonical": "#e9ecff",
         "tonalRamp": [
-          "#414341",
-          "#6c706d",
-          "#969c99",
-          "#bdc4c0",
-          "#dfe5e1",
-          "#e9edeb",
-          "#f3f5f4",
-          "#fbfcfb"
+          "#0a0a12",
+          "#222430",
+          "#3f414f",
+          "#5e6070",
+          "#7f8192",
+          "#a1a4b5",
+          "#c5c8d8",
+          "#eceefa"
         ]
       },
-      "night-muted": {
+      "night-line": {
         "role": "neutral",
-        "displayName": "Night Muted",
-        "canonical": "#a6b3ac",
+        "displayName": "Night Line",
+        "canonical": "#323f80",
         "tonalRamp": [
-          "#323634",
-          "#535a56",
-          "#747d78",
-          "#929e97",
-          "#b8c2bd",
-          "#ced5d1",
-          "#e4e8e6",
-          "#f6f7f7"
+          "#040528",
+          "#161e53",
+          "#2f3b7a",
+          "#4c5c9f",
+          "#6b7dc4",
+          "#8da1e8",
+          "#b7c7fd",
+          "#e9eefe"
+        ]
+      },
+      "evening": {
+        "role": "neutral",
+        "displayName": "Evening Blue",
+        "canonical": "#2b3b98",
+        "tonalRamp": [
+          "#030033",
+          "#111664",
+          "#27368f",
+          "#4257b6",
+          "#607add",
+          "#839fff",
+          "#b5c7ff",
+          "#e9eefe"
+        ]
+      },
+      "evening-text": {
+        "role": "neutral",
+        "displayName": "Evening White",
+        "canonical": "#eef0ff",
+        "tonalRamp": [
+          "#0a0b11",
+          "#23242e",
+          "#40414d",
+          "#5f606d",
+          "#80818f",
+          "#a2a4b2",
+          "#c7c8d5",
+          "#edeef3"
+        ]
+      },
+      "day": {
+        "role": "neutral",
+        "displayName": "White Day",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "haze": {
+        "role": "neutral",
+        "displayName": "Morning Haze",
+        "canonical": "#f1f5ff",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252b",
+          "#3f4249",
+          "#5e6169",
+          "#7f828b",
+          "#a1a5ae",
+          "#c6c9d1",
+          "#eceef5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Day Line",
+        "canonical": "#cfd7f0",
+        "tonalRamp": [
+          "#080b15",
+          "#202434",
+          "#3b4155",
+          "#5a6076",
+          "#7a8298",
+          "#9da4bb",
+          "#c2c9de",
+          "#e9eefe"
+        ]
+      },
+      "floor": {
+        "role": "neutral",
+        "displayName": "Morning Floor",
+        "canonical": "#99b1ea",
+        "tonalRamp": [
+          "#030822",
+          "#142249",
+          "#2e406f",
+          "#4b5f93",
+          "#6b81b7",
+          "#8da4db",
+          "#b3c9fb",
+          "#e8eefe"
+        ]
+      },
+      "kit-top": {
+        "role": "neutral",
+        "displayName": "Kit Sky",
+        "canonical": "#d0ddef",
+        "tonalRamp": [
+          "#070b13",
+          "#1d2631",
+          "#394351",
+          "#576272",
+          "#788394",
+          "#9aa6b7",
+          "#bfcada",
+          "#e7effb"
+        ]
+      },
+      "kit-end": {
+        "role": "neutral",
+        "displayName": "Kit Floor",
+        "canonical": "#91acee",
+        "tonalRamp": [
+          "#020726",
+          "#12214f",
+          "#2b3e75",
+          "#475e9a",
+          "#6780bf",
+          "#89a3e4",
+          "#b1c8ff",
+          "#e8eefe"
+        ]
+      },
+      "dusk-top": {
+        "role": "neutral",
+        "displayName": "Dusk",
+        "canonical": "#a184b1",
+        "tonalRamp": [
+          "#120519",
+          "#301b3b",
+          "#4f365d",
+          "#70557f",
+          "#9275a2",
+          "#b598c5",
+          "#d8bee7",
+          "#f6e9ff"
+        ]
+      },
+      "dusk-end": {
+        "role": "neutral",
+        "displayName": "Dusk Floor",
+        "canonical": "#7f6c91",
+        "tonalRamp": [
+          "#100617",
+          "#2c1d38",
+          "#4b395a",
+          "#6b587c",
+          "#8c799f",
+          "#af9cc2",
+          "#d3c1e4",
+          "#f2ebfa"
+        ]
+      },
+      "rise-top": {
+        "role": "neutral",
+        "displayName": "Sunrise Sky",
+        "canonical": "#87aeef",
+        "tonalRamp": [
+          "#000826",
+          "#072250",
+          "#204077",
+          "#3d609c",
+          "#5d82c0",
+          "#80a6e5",
+          "#abcbff",
+          "#e6effe"
+        ]
+      },
+      "rise-end": {
+        "role": "neutral",
+        "displayName": "Sunrise Floor",
+        "canonical": "#9dabe8",
+        "tonalRamp": [
+          "#060723",
+          "#1a204a",
+          "#343d70",
+          "#525d94",
+          "#727eb8",
+          "#94a1dd",
+          "#b9c6fd",
+          "#eaeefe"
+        ]
+      },
+      "foot": {
+        "role": "neutral",
+        "displayName": "Footer Pale",
+        "canonical": "#e3e9ff",
+        "tonalRamp": [
+          "#090b13",
+          "#212432",
+          "#3d4152",
+          "#5b6073",
+          "#7c8195",
+          "#9fa4b9",
+          "#c3c8db",
+          "#eceef6"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page H1 only."
+        "purpose": "First words of the home page."
+      },
+      "display-inner": {
+        "displayName": "Display inner",
+        "purpose": "Heading of every inner page."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section H2s."
+        "purpose": "Section headings."
+      },
+      "headline-row": {
+        "displayName": "Headline row",
+        "purpose": "Heading on the left of a heading-and-words row."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Prices, with figures of equal width."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "H3 on cards, rows and slips."
+        "purpose": "Questions."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The lines under a page heading, at most 36 characters wide."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Paragraphs, max 66ch."
+        "purpose": "All reading text, at most 66 characters wide."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Legends, captions, metadata; sentence case, never above a heading."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Prices and large figures in Red Hat Mono, tabular."
-      },
-      "figure-small": {
-        "displayName": "Figure small",
-        "purpose": "Hours, durations, years, dates, step numbers in Red Hat Mono."
+        "purpose": "Legal lines, checked dates and small notes."
       }
     },
     "shadows": [
       {
-        "name": "card",
-        "value": "0 1px 1px rgba(18,26,23,0.04), 0 14px 34px -16px rgba(18,26,23,0.24)",
-        "purpose": "Every slip and card at rest; open FAQ."
-      },
-      {
-        "name": "lift",
-        "value": "0 1px 2px rgba(18,26,23,0.06), 0 20px 40px -18px rgba(18,26,23,0.3)",
-        "purpose": "Card hover on fine pointers; open phone menu."
-      },
-      {
-        "name": "inset-hairline",
-        "value": "inset 0 0 0 1px #cbd8d4",
-        "purpose": "Quiet containers: closed FAQ, brand mark, current nav pill, notes."
-      },
-      {
-        "name": "field-focus",
-        "value": "0 0 0 4px rgba(106,34,69,0.16)",
-        "purpose": "Text inputs on focus with teal border."
+        "name": "outline",
+        "value": "inset 0 0 0 1.5px currentColor",
+        "purpose": "The edge of the quiet button, used by day only. A line, not a shadow. There are no drop shadows."
       }
     ],
     "motion": [
       {
-        "name": "ease-out",
-        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "All movement: press, reveal, arrow nudge, crossfade, FAQ toggle."
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "The one ease-out curve for buttons, names, menu and film words."
       },
       {
-        "name": "ease-in-out",
-        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
-        "purpose": "Reserved; defined, not yet used."
+        "name": "button-rise",
+        "value": "transform .5s cubic-bezier(.16,1,.3,1), background-color .2s",
+        "purpose": "Hover lifts a button 3px and turns it #ffc87f. Press puts it 1px down in .08s."
       },
       {
-        "name": "spring",
-        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
-        "purpose": "Only the practitioner pick: scale 0.96 to 1 over 360ms."
+        "name": "row-slide",
+        "value": "transform .6s cubic-bezier(.16,1,.3,1)",
+        "purpose": "A name moves .35rem and a guide title .4rem on hover."
       },
       {
-        "name": "press-scale",
-        "value": "scale(0.97)",
-        "purpose": "Buttons, pills, row links, menu toggle on :active."
+        "name": "menu-open",
+        "value": "opacity .25s, transform .5s cubic-bezier(.16,1,.3,1)",
+        "purpose": "The night menu panel below 64rem."
       },
       {
-        "name": "booking-swap",
-        "value": "opacity + blur(2px) + translateY(4px), 220ms ease-out",
-        "purpose": "Crossfade between the two booking links in the appointment card."
+        "name": "header-sky",
+        "value": "background-color .4s, color .4s",
+        "purpose": "The header takes the colour of the sky behind it."
       },
       {
-        "name": "reveal",
-        "value": "translateY(12px) to none, 600ms ease-out",
-        "purpose": "Section entry; text never fades from transparent."
+        "name": "film-words",
+        "value": "opacity .45s, transform .9s cubic-bezier(.16,1,.3,1), filter .6s",
+        "purpose": "Words come and go beside the film, with an 8px blur when away."
       },
       {
-        "name": "colour-change",
-        "value": "160–240ms ease",
-        "purpose": "Colour, border and background changes only."
+        "name": "film-length",
+        "value": "480svh",
+        "purpose": "Height of the film section. The scroll is one screen less: 3.8 screens. 55 wide or 47 upright frames, and the last one is there at 85% of the way."
       },
       {
-        "name": "hover-gate",
-        "value": "@media (hover: hover) and (pointer: fine)",
-        "purpose": "Every hover effect."
+        "name": "film-glide",
+        "value": "80ms time constant; rests on a whole frame 140ms after the last scroll",
+        "purpose": "How the picture follows the scroll."
       },
       {
-        "name": "reduced-motion",
-        "value": "transitions and animations 0.01ms; reveals static; smooth scroll off",
-        "purpose": "prefers-reduced-motion: reduce."
+        "name": "film-start-upright",
+        "value": "words leave after 5% of the way; the picture rises between 5% and 14%",
+        "purpose": "On upright screens the first picture starts just under the words, then rises to its own place. On wide screens the words leave after 11.5%."
+      },
+      {
+        "name": "film-still",
+        "value": "reduced motion, data saver, 2g, an address with a hash, words or cup that do not fit, no JavaScript, first frame missing",
+        "purpose": "When the still page is used instead of the film."
       }
     ],
     "breakpoints": [
       {
-        "name": "tablet-nav",
-        "value": "1100px"
+        "name": "up to 19.9rem",
+        "value": "(max-width:19.9rem)",
+        "purpose": "very large letters on a small phone: one column, small icons go"
       },
       {
-        "name": "stack",
-        "value": "980px"
+        "name": "up to 22.4rem",
+        "value": "(max-width:22.4rem)",
+        "purpose": "headings stop growing with the letters"
       },
       {
-        "name": "phone-chrome",
-        "value": "800px"
+        "name": "up to 24rem",
+        "value": "(max-width:24rem)",
+        "purpose": "tighter header and buttons"
       },
       {
-        "name": "narrow",
-        "value": "700px"
+        "name": "from 36rem",
+        "value": "(min-width:36rem)",
+        "purpose": "rows of four stand two across"
       },
       {
-        "name": "small-phone",
-        "value": "460px"
+        "name": "up to 40rem",
+        "value": "(max-width:40rem)",
+        "purpose": "phone: two Book buttons side by side, tables become stacked lines, a step on First visit has its picture beside its heading"
+      },
+      {
+        "name": "from 40rem",
+        "value": "(min-width:40rem)",
+        "purpose": "each of the three large review lines fills one line"
+      },
+      {
+        "name": "from 40.01rem",
+        "value": "(min-width:40.01rem)",
+        "purpose": "names stand two by two, the two emergency lists side by side"
+      },
+      {
+        "name": "40.01rem to 63.99rem",
+        "value": "(min-width:40.01rem) and (max-width:63.99rem)",
+        "purpose": "Women above Men, each across the whole width"
+      },
+      {
+        "name": "up to 50rem",
+        "value": "(max-width:50rem)",
+        "purpose": "the date table drops the year"
+      },
+      {
+        "name": "up to 63.99rem",
+        "value": "(max-width:63.99rem)",
+        "purpose": "Menu button, phone bar, one column"
+      },
+      {
+        "name": "from 64rem",
+        "value": "(min-width:64rem)",
+        "purpose": "full menu, rows of four stand four across, row headings stay in view"
+      },
+      {
+        "name": "up to 92rem",
+        "value": "(max-width:92rem)",
+        "purpose": "the date table takes the full width"
+      },
+      {
+        "name": "upright (max-aspect-ratio 1/1)",
+        "value": "(max-aspect-ratio:1/1)",
+        "purpose": "upright pictures, which start right under the words"
+      },
+      {
+        "name": "upright, from 27.5rem",
+        "value": "(max-aspect-ratio:1/1) and (min-width:27.5rem)",
+        "purpose": "the still home opening is at least 31.5rem + 58vw"
+      },
+      {
+        "name": "upright, from 40rem",
+        "value": "(max-aspect-ratio:1/1) and (min-width:40rem)",
+        "purpose": "the picture of an inner opening is 150vw tall, not 165vw"
+      },
+      {
+        "name": "wide (min-aspect-ratio 1/1), up to 80rem",
+        "value": "(min-aspect-ratio:1/1) and (max-width:80rem)",
+        "purpose": "words keep to 49vw, smaller headings, a wider veil"
+      },
+      {
+        "name": "wide, up to 30rem high",
+        "value": "(min-aspect-ratio:1/1) and (max-height:30rem)",
+        "purpose": "a phone on its side: smaller words, Book on the first screen, the phone bar waits"
+      },
+      {
+        "name": "3/1 or wider, from 30rem high",
+        "value": "(min-aspect-ratio:3/1) and (min-height:30rem)",
+        "purpose": "the header gets an almost solid ground (.88)"
       }
-    ],
-    "imagery": {
-      "source": "Pre-existing stock photographs in the repo; none AI-generated.",
-      "files": [
-        "back-cupping-glass",
-        "cupping-cups-box",
-        "glass-cups-drawer (Pexels, cottonbro)",
-        "wet-cupping-therapy"
-      ],
-      "rule": "No photos of the real clinic or practitioners exist yet; none may be faked."
-    }
+    ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Gold Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The booking action. The only filled colour on the site.",
-      "html": "<a class=\"ds-btn\" href=\"#\">See times and book<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:54px;padding:.85rem 1.4rem;border-radius:14px;background:var(--teal);color:var(--teal-ink);font:600 1.02rem/1.2 var(--font);text-decoration:none;border:1.5px solid transparent;transition:background 160ms ease,transform 160ms var(--ease-out)} .ds-btn svg{transition:transform 200ms var(--ease-out)} .ds-btn:active{transform:scale(.97);background:var(--teal-press)} .ds-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-btn:hover{background:var(--teal-hover)} .ds-btn:hover svg{transform:translateX(3px)}}"
+      "refersTo": "button-gold",
+      "description": "The cup in gold with navy words. The one button of the site, by night and by day. Never a dark one. On night the focus ring is gold too.",
+      "html": "<a class=\"ds-btn-gold\" href=\"#\">Book for women<small>£45 · 45 minutes</small></a>",
+      "css": ".ds-btn-gold{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.25rem;min-width:12.5rem;padding:1.15em 1.5em .8em;border-radius:var(--cup,1.65em 1.65em .42em .42em);background:var(--sun,#ffb454);color:var(--ink,#0e1538);font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.15rem;font-weight:650;line-height:1.15;text-align:center;text-decoration:none;transition:transform .5s var(--ease,cubic-bezier(.16,1,.3,1)),background-color .2s}.ds-btn-gold small{font-weight:400;font-size:.95rem}.ds-btn-gold:hover{transform:translateY(-3px);background:var(--sun-2,#ffc87f)}.ds-btn-gold:active{transform:translateY(1px);transition-duration:.08s}.ds-btn-gold:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}@media (prefers-reduced-motion:reduce){.ds-btn-gold{transition:none}}"
     },
     {
-      "name": "Outline Button",
+      "name": "Quiet Button",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary action beside a teal booking button.",
-      "html": "<a class=\"ds-btn-o\" href=\"#\">Ask on WhatsApp</a>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-btn-o{display:inline-flex;align-items:center;min-height:54px;padding:.85rem 1.4rem;border-radius:14px;border:1.5px solid var(--rule-strong);color:var(--ink);font:600 1.02rem/1.2 var(--font);text-decoration:none;transition:border-color 160ms ease,background 160ms ease,transform 160ms var(--ease-out)} .ds-btn-o:active{transform:scale(.97)} .ds-btn-o:focus-visible{outline:2px solid var(--teal);outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-btn-o:hover{border-color:var(--ink);background:var(--paper)}}"
+      "refersTo": "button-line",
+      "description": "Outline of the cup, for one side action such as the calendar file. By day only.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Add them all to your calendar</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.95em 1.5em .8em;border-radius:var(--cup,1.65em 1.65em .42em .42em);background:none;color:var(--ink,#0e1538);box-shadow:inset 0 0 0 1.5px currentColor;font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.125rem;font-weight:650;line-height:1.15;text-decoration:none;transition:transform .5s var(--ease,cubic-bezier(.16,1,.3,1)),background-color .2s}.ds-btn-line:hover{transform:translateY(-3px);background:rgba(35,56,166,.08)}.ds-btn-line:active{transform:translateY(1px)}.ds-btn-line:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
     },
     {
-      "name": "Appointment Card",
-      "kind": "custom",
-      "refersTo": "appointment-card",
-      "description": "Signature slip: mono price, practitioner choice that springs teal, week strip with today in ink, full-width teal booking bar.",
-      "html": "<div class=\"ds-appt\"><p class=\"ds-head\"><span>Wet cupping</span><span class=\"ds-num ds-len\">45 min</span><strong class=\"ds-num\">£45</strong></p><fieldset class=\"ds-who\"><legend>Choose your practitioner</legend><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-p\" checked><span class=\"ds-n\">Sister Aisha</span><span class=\"ds-f\">For women</span><span class=\"ds-num ds-f\">20 years</span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-p\"><span class=\"ds-n\">Brother Abu Layla</span><span class=\"ds-f\">For men</span><span class=\"ds-num ds-f\">10 years</span></label></fieldset><ol class=\"ds-week\"><li><b>M</b><span class=\"ds-num\">10–7</span></li><li class=\"ds-today\"><b>T</b><span class=\"ds-num\">10–7</span></li><li><b>W</b><span class=\"ds-num\">10–7</span></li><li><b>T</b><span class=\"ds-num\">10–7</span></li><li><b>F</b><span class=\"ds-num\">10–7</span></li><li><b>S</b><span class=\"ds-num\">10–8.30</span></li><li><b>S</b><span class=\"ds-num\">10–8.30</span></li></ol><a class=\"ds-bar\" href=\"#\">Book for women<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-appt{max-width:30rem;background:var(--paper);border-radius:20px;box-shadow:var(--shadow-card);overflow:hidden;font-family:var(--font);color:var(--ink)} .ds-num{font-family:var(--mono);font-variant-numeric:tabular-nums} .ds-head{display:flex;align-items:baseline;gap:.6rem;margin:0;padding:1rem 1.15rem;font-weight:600} .ds-len{color:var(--muted);font-weight:400;font-size:.9rem} .ds-head strong{margin-left:auto;font-size:1.6rem;font-weight:500;letter-spacing:-.03em;line-height:1} .ds-who{margin:0;padding:.9rem 1.15rem 1rem;border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:.55rem} .ds-who legend{float:left;width:100%;grid-column:1/-1;font-size:.82rem;color:var(--muted);font-weight:500;padding:0} .ds-opt{display:grid;grid-template-columns:1.1rem 1fr;column-gap:.55rem;padding:.75rem .8rem;border:1px solid var(--rule);border-radius:12px;cursor:pointer;line-height:1.3;transition:border-color 200ms var(--ease-out),background 200ms ease,transform 160ms var(--ease-out)} .ds-opt:active{transform:scale(.98)} .ds-opt input{appearance:none;margin:.15rem 0 0;width:1.1rem;height:1.1rem;border-radius:50%;border:1.5px solid var(--control);grid-row:1/span 3;transition:border-width 220ms var(--ease-out)} .ds-opt:has(input:checked){background:var(--teal);border-color:var(--teal);color:var(--teal-ink);animation:ds-pick 360ms var(--spring)} .ds-opt:has(input:checked) input{border-width:5px;border-color:var(--teal-ink);background:var(--teal)} .ds-opt:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:3px} .ds-n{font-weight:600} .ds-f{font-size:.82rem;opacity:.8} @keyframes ds-pick{from{transform:scale(.96)}to{transform:scale(1)}} .ds-week{list-style:none;margin:0;padding:.9rem 1.15rem 1rem;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center} .ds-week li{padding:.4rem 0;border-radius:8px;color:var(--muted);line-height:1.25} .ds-week b{display:block;font-size:.85rem;color:var(--ink)} .ds-week .ds-num{display:block;font-size:.66rem;white-space:nowrap} .ds-week .ds-today{background:var(--ink);color:#d7dfda} .ds-week .ds-today b{color:#fff} .ds-bar{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 1.15rem;background:var(--teal);color:var(--teal-ink);font-weight:600;text-decoration:none;transition:background 160ms ease,transform 220ms var(--ease-out)} .ds-bar:active{transform:scale(.985)} @media (hover:hover) and (pointer:fine){.ds-bar:hover{background:var(--teal-hover)} .ds-opt:hover{border-color:var(--rule-strong)} .ds-opt:has(input:checked):hover{border-color:var(--teal)}}"
-    },
-    {
-      "name": "Slip with hairline rows",
-      "kind": "card",
-      "refersTo": "slip",
-      "description": "Any list of like things: one paper surface, 1px hairline rows, pill row link that turns teal on hover.",
-      "html": "<div class=\"ds-slip\"><article class=\"ds-row\"><div><h3>Sister Aisha Mejri</h3><p class=\"ds-meta\">For women · <span class=\"ds-num\">20 years</span></p></div><a href=\"#\">Book</a></article><article class=\"ds-row\"><div><h3>Brother Abu Layla</h3><p class=\"ds-meta\">For men · <span class=\"ds-num\">10 years</span></p></div><a href=\"#\">Book</a></article></div>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-slip{background:var(--paper);border-radius:20px;box-shadow:var(--shadow-card);overflow:hidden;font-family:var(--font);color:var(--ink)} .ds-num{font-family:var(--mono);font-variant-numeric:tabular-nums} .ds-row{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.2rem 1.35rem;border-top:1px solid var(--rule)} .ds-row:first-child{border-top:0} .ds-row h3{margin:0 0 .15rem;font-size:1.2rem;font-weight:600;letter-spacing:-.015em} .ds-meta{margin:0;color:var(--muted);font-size:.9rem} .ds-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--rule-strong);border-radius:999px;font-weight:600;font-size:.93rem;color:var(--ink);text-decoration:none;transition:border-color 160ms ease,background 160ms ease,transform 160ms var(--ease-out)} .ds-row a:active{transform:scale(.97)} .ds-row a:focus-visible{outline:2px solid var(--teal);outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-row a:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}}"
-    },
-    {
-      "name": "Text input",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Paper field, control-grey border, teal border and halo on focus.",
-      "html": "<label class=\"ds-field\"><span>Search the guides</span><input type=\"search\" placeholder=\"e.g. aftercare\"></label>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-field{display:flex;flex-direction:column;gap:.4rem;font-family:var(--font);max-width:24rem} .ds-field span{font-weight:600;font-size:.94rem;color:var(--ink)} .ds-field input{font:inherit;color:var(--ink);padding:.85rem 1rem;min-height:52px;border:1.5px solid var(--control);border-radius:10px;background:var(--paper);transition:border-color 160ms ease,box-shadow 160ms ease} .ds-field input::placeholder{color:var(--muted)} .ds-field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(106,34,69,.16)}"
-    },
-    {
-      "name": "Navigation",
+      "name": "Header Links",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Pill links; shaded-bone hover; current page is a paper pill with an inset hairline.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Prices</a><a href=\"#\">About</a><a href=\"#\">Guides</a><a href=\"#\">Contact</a></nav>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-nav{display:flex;gap:.15rem;padding:.5rem;background:var(--ground);font-family:var(--font)} .ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .8rem;border-radius:999px;font-size:.96rem;font-weight:500;color:var(--ink-2);text-decoration:none;transition:background 160ms ease,color 160ms ease} .ds-nav a[aria-current=page]{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)} .ds-nav a:focus-visible{outline:2px solid var(--teal);outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-nav a:hover{background:var(--ground-2);color:var(--ink)}}"
+      "description": "Six links on the open sky. A line draws in on hover and stays under the current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Women</a><a href=\"#\">Men</a><a href=\"#\">Prices</a><a href=\"#\">First visit</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2rem;padding:1rem 1.5rem;background:var(--night,#060817);color:var(--moon,#fbeccd);font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.125rem}.ds-nav a{display:block;padding:.6rem 0;color:inherit;text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .4rem)/0 1.5px no-repeat;transition:background-size .5s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-nav a:hover,.ds-nav a[aria-current]{background-size:100% 1.5px}.ds-nav a:focus-visible{outline:3px solid var(--sun,#ffb454);outline-offset:3px;border-radius:.3rem}"
     },
     {
-      "name": "Pill",
-      "kind": "chip",
-      "refersTo": "pill",
-      "description": "Paper pill link for areas and topics.",
-      "html": "<div class=\"ds-pills\"><a class=\"ds-pill\" href=\"#\">Streatham</a><a class=\"ds-pill\" href=\"#\">Brixton</a><a class=\"ds-pill\" href=\"#\">Tooting</a></div>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-pills{display:flex;flex-wrap:wrap;gap:.5rem;font-family:var(--font)} .ds-pill{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;font-size:.95rem;font-weight:500;color:var(--ink);text-decoration:none;transition:border-color 160ms ease,transform 160ms var(--ease-out)} .ds-pill:active{transform:scale(.97)} .ds-pill:focus-visible{outline:2px solid var(--teal);outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-pill:hover{border-color:var(--ink)}}"
+      "name": "Phone Bar",
+      "kind": "nav",
+      "refersTo": "phone-bar",
+      "description": "Call, WhatsApp and Book, fixed at the foot of the screen below 64rem. White with a line on top, so the foot of the screen stays light. Shown here in place.",
+      "html": "<div class=\"ds-bar\" role=\"navigation\" aria-label=\"Quick contact\"><a href=\"#\">Call</a><a href=\"#\">WhatsApp</a><a class=\"ds-bar-book\" href=\"#\">Book</a></div>",
+      "css": ".ds-bar{display:grid;grid-template-columns:1fr 1.25fr 1.5fr;align-items:center;gap:.25rem;padding:.5rem .9rem;border-top:1px solid var(--line,#cfd7f0);background:var(--day,#fff);color:var(--ink,#0e1538);font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.02rem}.ds-bar a{display:flex;align-items:center;justify-content:center;min-height:3rem;color:inherit;text-decoration:none}.ds-bar .ds-bar-book{border-radius:var(--cup,1.65em 1.65em .42em .42em);background:var(--sun,#ffb454);color:var(--ink,#0e1538);font-weight:650;transition:background-color .2s}.ds-bar .ds-bar-book:hover{background:var(--sun-2,#ffc87f)}.ds-bar a:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
     },
     {
-      "name": "Booking band",
-      "kind": "card",
-      "refersTo": "cta-band",
-      "description": "The one dark block per page; booking action stays teal.",
-      "html": "<div class=\"ds-band\"><div><h2>Ready when you are.</h2><p>Open 7 days, until <span class=\"ds-num\">20:30</span> at weekends.</p></div><a class=\"ds-b\" href=\"#\">Book on Fresha</a></div>",
-      "css": ":host{--ground:#e7eeec;--ground-2:#dbe6e3;--paper:#fbfcfb;--ink:#10201d;--ink-2:#22332f;--muted:#475752;--control:#6b766f;--rule:#cbd8d4;--rule-strong:#a3b5b0;--teal:#0e5b57;--teal-hover:#127069;--teal-press:#0a4744;--teal-ink:#f2fbfa;--teal-tint:#e2f0ed;--open:#2c7a4f;--night:#10201d;--shadow-card:0 1px 1px rgba(18,26,23,0.04),0 14px 34px -16px rgba(18,26,23,0.24);--ease-out:cubic-bezier(0.23,1,0.32,1);--spring:cubic-bezier(0.34,1.4,0.64,1);--font:'Schibsted Grotesk','Helvetica Neue',Arial,system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace} .ds-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;padding:clamp(1.8rem,4.5vw,3rem);background:var(--night);color:#d7dfda;border-radius:24px;font-family:var(--font)} .ds-band h2{color:#fff;margin:0 0 .25em;font-size:1.9rem;letter-spacing:-.03em;font-weight:600} .ds-band p{color:#a6b3ac;margin:0} .ds-num{font-family:var(--mono)} .ds-b{display:inline-flex;align-items:center;min-height:54px;padding:.85rem 1.4rem;border-radius:14px;background:var(--teal);color:var(--teal-ink);font-weight:600;text-decoration:none;transition:background 160ms ease,transform 160ms var(--ease-out)} .ds-b:active{transform:scale(.97)} .ds-b:focus-visible{outline:2px solid #fff;outline-offset:3px} @media (hover:hover) and (pointer:fine){.ds-b:hover{background:var(--teal-hover)}}"
+      "name": "Person Row",
+      "kind": "custom",
+      "refersTo": "person-row",
+      "description": "A practitioner by name, with years and reviews. The whole row is the link. Example facts only.",
+      "html": "<a class=\"ds-person\" href=\"#\"><b>Name</b><span>Years of experience · reviews</span><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-person{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45rem 1rem;padding:1.1rem 0 1rem;border-block:1px solid var(--line,#cfd7f0);color:var(--ink,#0e1538);text-decoration:none;font-family:var(--text,'Atkinson Next',system-ui,sans-serif);}.ds-person b{font-family:var(--display,'Newsreader Display',Georgia,serif);font-weight:340;font-size:clamp(1.75rem,.9rem + 3.6vw,4.25rem);line-height:1;letter-spacing:-.022em;transition:transform .6s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-person:hover b{transform:translateX(.35rem)}.ds-person span{grid-column:1/-1;color:var(--ink-2,#465078);font-size:1.02rem}.ds-person svg{grid-area:1/2;color:var(--link,#2338a6)}.ds-person:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
+    },
+    {
+      "name": "Price Row",
+      "kind": "custom",
+      "refersTo": "price-row",
+      "description": "A large price, what it is, and See times. The whole row is the link.",
+      "html": "<a class=\"ds-price\" href=\"#\"><b>£45</b><span><strong>Wet cupping for women</strong><em>45 minutes, up to 10 cups</em></span><i>See times</i></a>",
+      "css": ".ds-price{display:grid;grid-template-columns:minmax(6.5rem,max-content) 1fr auto;align-items:center;gap:.5rem clamp(1rem,3vw,3rem);padding:1.5rem 0 1.2rem;border-bottom:1px solid rgba(14,21,56,.2);color:var(--ink,#0e1538);text-decoration:none;font-family:var(--text,'Atkinson Next',system-ui,sans-serif);}.ds-price b{font-family:var(--display,'Newsreader Display',Georgia,serif);font-weight:340;font-size:clamp(3.2rem,1.4rem + 6vw,7rem);line-height:.85;letter-spacing:-.04em;font-feature-settings:'lnum','tnum'}.ds-price strong{display:block;font-weight:650;font-size:clamp(1.15rem,1rem + .7vw,1.6rem);line-height:1.25}.ds-price em{font-style:normal;color:var(--ink-3,#3c4570)}.ds-price i{display:inline-flex;align-items:center;min-height:2.75rem;padding:.7em 1.35em .6em;border-radius:var(--cup,1.65em 1.65em .42em .42em);background:var(--sun,#ffb454);color:var(--ink,#0e1538);font-style:normal;font-weight:650;line-height:1.15}.ds-price:hover b{color:var(--link,#2338a6)}.ds-price:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
+    },
+    {
+      "name": "Question",
+      "kind": "custom",
+      "refersTo": "question",
+      "description": "A native open-and-close row. The plus turns 45 degrees.",
+      "html": "<details class=\"ds-question\"><summary>Do I need to be Muslim?</summary><p>No. People of every faith and background are welcome.</p></details>",
+      "css": ".ds-question{border-top:1.5px solid var(--ink,#0e1538);border-bottom:1px solid var(--line,#cfd7f0);color:var(--ink,#0e1538);font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.125rem;line-height:1.6}.ds-question summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.25rem 0;font-size:1.3rem;font-weight:650;line-height:1.3;cursor:pointer;list-style:none}.ds-question summary::-webkit-details-marker{display:none}.ds-question summary::after{content:'';flex:none;width:1.1rem;height:1.1rem;background:linear-gradient(currentColor,currentColor) 50%/100% 1.75px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.75px 100% no-repeat;transition:transform .5s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-question[open] summary::after{transform:rotate(45deg)}.ds-question summary:hover{color:var(--link,#2338a6)}.ds-question p{margin:0;padding:0 2.5rem 1.6rem 0;max-width:66ch}.ds-question summary:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
+    },
+    {
+      "name": "Cup List",
+      "kind": "custom",
+      "description": "Lines with the outline of the cup as their mark.",
+      "html": "<ul class=\"ds-list\"><li>New cups for you. Used once.</li><li>A new blade for you. Used once.</li><li>Gloves on, every time.</li></ul>",
+      "css": ".ds-list{margin:0;padding:0;list-style:none;color:var(--ink,#0e1538);font-family:var(--text,'Atkinson Next',system-ui,sans-serif);font-size:1.1875rem;line-height:1.6}.ds-list li{position:relative;padding:.9rem 0 .9rem 2.1rem;border-bottom:1px solid var(--line,#cfd7f0)}.ds-list li:first-child{border-top:1px solid var(--line,#cfd7f0)}.ds-list li::before{content:'';position:absolute;left:0;top:1.3rem;width:1rem;height:1rem;box-sizing:border-box;border:1.75px solid var(--link,#2338a6);border-radius:.5rem .5rem .1rem .1rem}"
+    },
+    {
+      "name": "Read Next Link",
+      "kind": "nav",
+      "refersTo": "read-next",
+      "description": "One of the three links in the Morning Haze band near the end of a page.",
+      "html": "<div class=\"ds-next\"><a href=\"#\"><b>Your first visit</b><span>Every step of the session</span><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-next{padding:2.5rem 1.5rem;background:var(--haze,#f1f5ff)}.ds-next a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem 1rem;padding:1.4rem 0;border-top:1.5px solid var(--ink,#0e1538);color:var(--ink,#0e1538);text-decoration:none;font-family:var(--text,'Atkinson Next',system-ui,sans-serif);}.ds-next b{font-family:var(--display,'Newsreader Display',Georgia,serif);font-weight:340;font-size:clamp(1.6rem,1rem + 1.7vw,2.5rem);line-height:1.05;letter-spacing:-.02em}.ds-next span{grid-column:1/-1;color:var(--ink-2,#465078)}.ds-next svg{grid-area:1/2;color:var(--link,#2338a6)}.ds-next a:hover b{color:var(--link,#2338a6)}.ds-next a:focus-visible{outline:3px solid var(--link,#2338a6);outline-offset:3px;border-radius:.3rem}"
     }
   ],
   "narrative": {
-    "northStar": "The Appointment Card",
-    "overview": "The site is the clinic's appointment card, not a brochure. The homepage opens on a working booking slip: treatment and price, practitioner choice, the week's opening hours, and one booking bar. Every page after it keeps that idea. Content sits on white card paper laid over a cool mineral ground. Lists become rows on one slip, split by hairline rules. They are not grids of separate tiles.\n\nThe world is calm and clinical-premium, never spa-pastel and never religious decoration. Colour stays almost silent: green-black ink on bone and white. One teal, taken from a cupping case, appears only where the visitor acts: the booking buttons, the chosen practitioner, focus rings, link hovers. Every figure that answers \"when, how long, how much\" is set in one tabular mono. The visitor reads it like the printed card a front desk hands you.\n\nDensity is moderate. Phones come first, because most visitors arrive from Maps on a phone. On a 390 x 844 screen the whole appointment card, including its teal booking bar, sits in the first viewport.",
+    "northStar": "First Light",
+    "overview": "Each page is a sky somewhere between night and morning. On the home page the whole journey happens: night at the top, morning in the middle, dusk, an evening-blue band for the sunnah days, then white and a new sunrise at the end. Inner pages open at one hour of that same day. All but the privacy notice and the error page end with the sun coming up behind the cup, above a pale footer. One object belongs to this sky: a clear, bell-shaped cup, which holds the moon at night and the sun in the morning.\n\nEverything else is quiet. Large, thin serif words speak; a plain, very readable sans carries the facts. Content sits straight on the sky or on white, divided by thin lines. There are no cards. The calm comes from space, from colour that changes slowly, and from one idea told once. The clinic's own shape returns in small places: every button is the cup, a round dome standing on a flat lip, and so is the mark in front of each list line.\n\nThe site is made for a phone first. The first screen says what this is, where it is, the price and the minutes, and gives two buttons: Book for women, Book for men.",
     "keyCharacteristics": [
-      "Mineral ground, white paper slips, hairline rows.",
-      "One teal accent, used only for actions and the selected choice.",
-      "Schibsted Grotesk for words. Red Hat Mono for every time, price, duration and year count.",
-      "Soft, low, cool-green shadows that lift slips off the ground. No hard edges, no glows.",
-      "Motion after Emil Kowalski: fast custom ease-out, small press scale, hover only on fine pointers, reduced motion honoured."
+      "A sky that moves from night (#060817) through cobalt, violet and rose to white.",
+      "One clear cup, empty or with the moon or the sun in it. The same cup on every picture.",
+      "Moon-cream words on night, navy words on day.",
+      "Every button is gold with navy words, day and night.",
+      "Pages end in morning light.",
+      "Buttons with the outline of the cup. Pictures of the steps with a round top.",
+      "Newsreader for the voice, Atkinson Hyperlegible Next for everything that must be read.",
+      "Thin lines and space instead of cards and shadows.",
+      "One film, on the home page only, and a still page that says the same."
     ],
     "rules": [
       {
-        "name": "The Teal-Means-Act Rule",
-        "body": "Teal appears only on something you press, on the choice you have made, or on focus. Never use it for headings, decoration, backgrounds, icons or section fills.",
+        "name": "The New Picture, New Name Rule",
+        "body": "A changed picture gets a new file name. Browsers keep everything in `/assets/` for 7 days, and only the CSS and the scripts carry a version in their address. A picture changed under its old name reaches returning visitors late, or mixed with old frames.",
+        "section": "overview"
+      },
+      {
+        "name": "The Still Page Rule",
+        "body": "The still page is a full version, not a fault. It shows the night picture, then the four steps as a list with pictures. It is used when: the visitor asks for less motion (`prefers-reduced-motion: reduce`); data saver is on, or the line reports 2g or slow-2g; the visitor arrives at an address with a hash, such as `/#book`; the words do not fit: the first words are taller than the screen (48px less on an upright screen, so that some of the moon shows under them), or a step does not fit between the header and the phone bar; the cup does not fit: an upright window wider than 480px where the picture is more than 1.15 times the screen height, such as an opened folding phone; there is no JavaScript, or the first film frame cannot load. The choice is kept in the browser history, so coming back from the booking page lands on a page of the same length. With reduced motion, all CSS transitions stop too.",
+        "section": "overview"
+      },
+      {
+        "name": "The Gold Button Rule",
+        "body": "Gold is the colour you press. One gold, by night and by day, with navy words on it (10 to 1). Never a dark button.",
         "section": "colors"
       },
       {
-        "name": "The One Dark Block Rule",
-        "body": "Night is for chrome (utility bar, footer) and for one booking band per page. Content sections never go dark.",
+        "name": "The Morning Ending Rule",
+        "body": "A page ends in light: a sunrise or white, then a pale footer. No dark band at the foot of a page and no dark phone bar. The owner decided this on 22 December 2026. Only the short error page goes from night straight to the footer.",
         "section": "colors"
       },
       {
-        "name": "The Mono-For-Figures Rule",
-        "body": "Every time, price, duration, opening hour, year count and date is set in Red Hat Mono with tabular numerals. Words never are.",
+        "name": "The 4.5 To 1 Rule",
+        "body": "Words have a contrast of at least 4.5 to 1 with what is really behind them. Words from 24px up need at least 3 to 1. The tests check the flat colour pairs and the sky bands. Words over a picture must be measured on the picture itself.",
+        "section": "colors"
+      },
+      {
+        "name": "The Empty Turn Rule",
+        "body": "Light words stand only on night colours and dark words only on morning colours. The change takes 12rem: 7rem at the end of the last night band and 5rem at the start of the first morning band. The night words end before it. On phones the first morning heading starts after 3rem, where navy already has 5.8 to 1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy On Blue Rule",
+        "body": "On Morning Floor, Kit Floor, Sunrise Sky, Sunrise Floor and the deep end of Dusk, no small quiet text. Slate Blue reaches only about 3.5 to 1 on the floors and Cobalt Link about 4.3. Put Night Navy there (about 8 to 1), or wait until the sky has faded towards white. On upright screens even Night Navy has only 4.3 to 1 on the deep end of Dusk, so words end higher up.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Green Rule",
+        "body": "No green and no teal in the design. The old look was teal and it is gone. The clinic's logo mark keeps its own colours, which include green, and stays inside its small round disc.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Newsreader is for headings, names, prices, moon dates, the brand line and short statements such as the review lines. Explanations, facts, lists and buttons are in Atkinson. Never set a paragraph in Newsreader.",
         "section": "typography"
       },
       {
-        "name": "The Heading-Speaks-For-Itself Rule",
-        "body": "No small label, kicker or eyebrow line above a heading. The heading carries the section. Labels sit inside a slip as legends for a control, never as a heading prefix.",
+        "name": "The One Thin Weight Rule",
+        "body": "The Newsreader file holds one weight, 340. It cannot be made bolder. Emphasis comes from size, or from Atkinson at 650.",
         "section": "typography"
       },
       {
-        "name": "The Slip-Not-Tiles Rule",
-        "body": "A list of like things is one paper surface with hairline rows, not a grid of separate shadowed tiles. Only an open-ended set of articles may use separate cards.",
+        "name": "The Whole Words Rule",
+        "body": "Prices, phone numbers, postcodes, hours and \"40 minutes\" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clear Moon Rule",
+        "body": "Words never lie on the moon or the cup. If they do not fit, make the sky taller, narrow the words or make the heading smaller. On upright screens the words and the buttons stand above the picture, so nothing has to lie on it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Even Rows Rule",
+        "body": "Rows of four stand one, two or four across. Never three and a lonely one.",
+        "section": "layout"
+      },
+      {
+        "name": "The First Screen Rule",
+        "body": "Where an opening has a button, that button is on the first screen, also on a phone held on its side, from 640 x 360. The phone bar on the home page waits until those buttons have gone. On a phone held on its side it waits until the visitor has scrolled 400px, on every page whose opening has a button: on a screen that low it lay on top of them.",
+        "section": "layout"
+      },
+      {
+        "name": "The Violet Veil Rule",
+        "body": "On wide screens the veil over a night opening is violet glass, not grey. It multiplies the picture (`mix-blend-mode: multiply`), so a pink evening turns to deep violet and never to brown. Day openings have a thin white veil. The film has a dark one, because its sky is dark.",
         "section": "elevation"
+      },
+      {
+        "name": "The No Card Rule",
+        "body": "Do not put content in raised or outlined boxes. Use a line, space or a change of sky.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Cup Is The Button Rule",
+        "body": "The cup outline means \"press here\", or marks a line in a list. Do not put it on panels or decoration.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do keep teal (#0e5b57) for actions, the selected choice and focus only.",
-      "Do set every time, price, duration, hour, year count and date in Red Hat Mono with tabular numerals.",
-      "Do build lists as one paper slip with 1px hairline rows (#cbd8d4).",
-      "Do gate every hover effect behind `(hover: hover) and (pointer: fine)`, and give pressables a 0.97 press scale.",
-      "Do use the ease-out curve `cubic-bezier(0.23, 1, 0.32, 1)` for movement, and honour `prefers-reduced-motion`.",
-      "Do keep touch targets at least 44px tall (48–60px for booking actions).",
-      "Do use only real photographs from the repo, credited where the source requires it."
+      "Do open a new page at its own hour of the same day, and end it with the sunrise.",
+      "Do keep every word off the moon and the cup, at every screen shape, also with bigger letters.",
+      "Do measure contrast on the real picture and keep at least 4.5 to 1, or 3 to 1 for words from 24px up.",
+      "Do make the still page complete before anything moves.",
+      "Do use the gold button everywhere, never a dark one.",
+      "Do keep rows of four at one, two or four across.",
+      "Do give every new or changed picture a new file name, and add it to the build list.",
+      "Do say \"clear cups\", \"single-use\" and \"hand pump\".",
+      "Do check phones upright and sideways, folding phones, tablets, small laptops and very wide screens."
     ],
     "donts": [
-      "Don't put small labels, kickers or eyebrow lines above headings.",
-      "Don't number things that are not a sequence. Numerals like 01–04 belong only to ordered steps, such as the four stages of a visit.",
-      "Don't use teal for headings, backgrounds, decoration or section fills.",
-      "Don't split a list of like items into separately shadowed tiles.",
-      "Don't add a second dark content block to a page. One night booking band is the limit.",
-      "Don't fade text in from transparent, and don't animate on hover for touch pointers.",
-      "Don't use AI-generated or staged images presented as the clinic, its rooms or its practitioners."
+      "Don't use green or teal, except inside the clinic's own logo.",
+      "Don't show a photo of the owner, or of any person.",
+      "Don't write about or show glass cups, fire or flame. The only use of these words is to say that we use no fire and no flame.",
+      "Don't present a drawing as the real clinic, its rooms, its people or its equipment.",
+      "Don't add cards, drop shadows or boxes around content.",
+      "Don't put dark words on a night sky, light words on a morning sky, or any words on the turn between them.",
+      "Don't end a page in the dark, and don't bring back a dark button or a dark phone bar.",
+      "Don't add a second film, a loop, or things that appear as you scroll.",
+      "Don't play the film for people who asked for less motion or data, or who came to book.",
+      "Don't set long text in Newsreader or try to make it bold.",
+      "Don't load fonts, pictures or scripts from other sites."
     ]
   }
 }

@@ -1,8 +1,45 @@
 # Privacy provider verification note
 
-Last reviewed: 21 July 2026.
+This note belongs to the privacy notice in `site/pages/privacy.mjs`. It says what the notice is based on.
 
-The public privacy material linked from the clinic notice was checked for Fresha, Cloudflare, Google and WhatsApp. The notice reports those providers' published arrangements and does not claim that one transfer mechanism applies to every service or destination.
+- **Providers last reviewed: 21 July 2026.** The public privacy material linked from the clinic notice was checked for Fresha, Cloudflare, Google and WhatsApp.
+- **Compared with our own notice: 22 December 2026.** No provider's page was read again on that day.
+- **Brevo** came into the notice on 22 December 2026. Read its privacy page at the next review.
+
+The notice reports those providers' published arrangements and does not claim that one transfer mechanism applies to every service or destination.
+
+## Before you change the notice
+
+- Ask the owner before the controller or a retention time changes.
+- The notice gives no number of years. Do not add one without the owner.
+- Change these together:
+  - `data/business.json`. `company` also feeds the footer, the team page and the schema. `centre` feeds only the privacy notice.
+  - the words and the "Last updated" date in `site/pages/privacy.mjs`
+  - the privacy tests in `tests/publishing-quality.test.mjs`
+  - this note
+- The centre's name is typed in many sentences too. Search `site/` for "Sincerity Ruqyah".
+
+## What the notice says now
+
+| Question | What the notice says |
+|---|---|
+| Who is the controller? | AXONIS LTD trading as Sincerity Cupping Clinic, 330 Streatham High Rd, London SW16 6HH |
+| Who runs the centre? | Sincerity Ruqyah Ltd, company number 14557083 |
+| Where do bookings go? | Into the Fresha account of Sincerity Ruqyah Centre. A copy is kept in the centre's own booking system and office records |
+| Who sends offers and news? | Sincerity Ruqyah Centre, by email or text, to people who said yes to marketing on Fresha. Brevo sends the messages |
+
+| What | Kept until |
+|---|---|
+| Email, WhatsApp and phone enquiries, and call notes | the enquiry is answered and any follow-up is complete |
+| Bookings, on Fresha and in our own copy | the client asks us to delete it, or we no longer need it |
+| Offers and news | the client unsubscribes or tells us to stop. The address or number then stays on a stop list |
+| Health information from the consultation | the appointment and any safety follow-up are complete |
+| Financial records | the legal period for financial records has ended |
+| Complaints | the answer and any agreed follow-up are complete |
+| Legal claims and advice | the record is no longer needed for advice, a case or legal rights, and any legal period has ended |
+| Cloudflare security logs | the security event is closed and the log is no longer needed |
+
+Provider backups can finish later, on the provider's own schedule.
 
 ## Operational facts not established in this repository
 
