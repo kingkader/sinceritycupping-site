@@ -1,6 +1,6 @@
 import {biz, ext} from "../lib/kit.mjs";
 import {UNTIL} from "./sunnah-days.mjs";
-import {row, list, skyline, closing, next, qa, checkedLine} from "../lib/parts.mjs";
+import {row, calls, skyline, closing, next, qa, checkedLine} from "../lib/parts.mjs";
 
 export default {
   route: "/aftercare/", file: "aftercare/index.html", crumb: "Aftercare", sky: "night", theme: "#0a1030",
@@ -18,7 +18,7 @@ ${skyline([
     ["The first ten days", "<p>Round marks, a little like bruises, fade. This usually takes 3 to 10 days. Some marks last longer.</p>"],
   ])}
 <div class="wrap rows">
-${row("When to get help", `<p class="call">Call 999 if</p>${list(["you are bleeding and it will not stop", "you collapse", "you cannot breathe properly"], "list risk")}<p class="call">Call NHS 111 or your GP if</p>${list(["redness spreads", "swelling or heat gets worse", "there is pus", "you have a fever, or you feel unwell"], "list risk")}<p>Tell them you have had wet cupping. For anything else, call us on ${ext(`tel:${biz.telephone}`, biz.phone)}.</p>`, "help")}
+${row("When to get help", `${calls(["Call 999 if", ["you are bleeding and it will not stop", "you collapse", "you cannot breathe properly"]], ["Call NHS 111 or your GP if", ["redness spreads", "swelling or heat gets worse", "there is pus", "you have a fever, or you feel unwell"]])}<p>Tell them you have had wet cupping. For anything else, call us on ${ext(`tel:${biz.telephone}`, biz.phone)}.</p>`, "help")}
 ${row("People also ask", qa([
     ["Can I shower after hijama?", ["Yes, but keep the cupped areas out of the water for the first 6 to 12 hours."]],
     ["How long do hijama marks last?", ["Usually 3 to 10 days. Some can last longer. They are round and look a little like bruises."]],

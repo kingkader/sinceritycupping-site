@@ -71,7 +71,7 @@ export const plainText = (html) => {
   const text = html
     .replace(/<(picture|svg|canvas|script|style|caption)\b[\s\S]*?<\/\1>/g, "")
     .replace(/<img\b[^>]*>/g, "")
-    .replace(/<section class="night last"[\s\S]*?<\/section>/g, "")
+    .replace(/<section class="last"[\s\S]*?<\/section>/g, "")
     .replace(/<nav class="next"[\s\S]*?<\/nav>/g, "")
     .replace(/<p class="(?:or|sign)"[\s\S]*?<\/p>/g, "")
     .replace(/<figcaption>(?=Map data)[\s\S]*?<\/figcaption>/g, "").replace(/<figcaption>/g, "— ")

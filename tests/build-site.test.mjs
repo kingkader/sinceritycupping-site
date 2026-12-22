@@ -49,9 +49,9 @@ const assetPaths = [
   "assets/fonts/newsreader-display.woff2",
   "assets/js/film.js",
   "assets/js/site.js",
-  ...["five-tall", "five-wide", "kit-wide", "night-tall", "night-wide"].flatMap((name) => [`assets/img/${name}.avif`, `assets/img/${name}.webp`]),
+  ...["five-tall", "five-wide", "kit-wide", "night-tall", "night-wide", "sunrise-tall", "sunrise-wide"].flatMap((name) => [`assets/img/${name}.avif`, `assets/img/${name}.webp`]),
   ...["16", "24", "34", "36", "46", "54"].map((hour) => `assets/img/hour-${hour}.webp`),
-  ...["17", "19", "21"].map((night) => `assets/img/moon-${night}.webp`),
+  ...["17", "19", "21"].map((night) => `assets/img/phase-${night}.webp`),
   ...["00", "11", "14", "27"].map((step) => `assets/img/step-${step}.webp`),
   "assets/img/mark.svg",
   "assets/img/share.jpg",
@@ -113,7 +113,7 @@ test("build creates the exact public site contract", () => {
   runBuild();
 
   assert.equal(pageFiles.length, 17);
-  assert.equal(requiredPublicPaths.length, 163);
+  assert.equal(requiredPublicPaths.length, 167);
   assert.deepEqual(fs.readdirSync(dist).sort(), [...publicEntries].sort());
   assert.deepEqual(filesUnder(dist).sort(), [...requiredPublicPaths].sort());
 

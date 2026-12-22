@@ -152,7 +152,7 @@ test("the safety page names the risks and who should ask a doctor first, with it
 test("the team page and every booking list match the team data", () => {
   const about = page("/about/");
   const lists = {Women: ["/", "/womens-hijama/"], Men: ["/", "/mens-hijama/"]};
-  assert.deepEqual(business.practitioners.map(({short, years, servesAudience}) => [short, years, servesAudience]), [["Aisha", 20, "Women"], ["Leah", 15, "Women"], ["Fatuma", 5, "Women"], ["Abu Layla", 10, "Men"]]);
+  assert.deepEqual(business.practitioners.map(({short, years, servesAudience}) => [short, years, servesAudience]), [["Mona", 20, "Women"], ["Aisha", 20, "Women"], ["Leah", 15, "Women"], ["Fatuma", 5, "Women"], ["Abu Layla", 10, "Men"]]);
   for (const person of business.practitioners) {
     const block = about.match(new RegExp(`<section class="one" id="${person.id}">[\\s\\S]*?</section>`))?.[0];
     assert.ok(block, `${person.name}: missing on the team page`);
@@ -228,7 +228,7 @@ test("generic booking actions route to a selector", () => {
     const selector = file === "full-body-cupping/index.html" ? "/full-body-cupping/#book" : "/#book";
     for (const {href} of generic) assert.equal(href, selector, `unsafe generic booking route in ${file}`);
   }
-  const own = page("/full-body-cupping/").match(/<section class="night last" id="book"[\s\S]*?<\/section>/)?.[0];
+  const own = page("/full-body-cupping/").match(/<section class="last" id="book"[\s\S]*?<\/section>/)?.[0];
   assert.ok(own, "the full body page has no booking section of its own");
   const service = (id) => business.services.find((item) => item.id === id);
   assert.deepEqual(anchors(own).filter(({href}) => /fresha\.com/.test(href)).map(({text, href}) => [text, href]), [
@@ -303,7 +303,7 @@ test("headings step down one level at a time on every page", () => {
 test("the owner's standing decisions hold: no Medina line, no photo of a person, and only our own drawings", () => {
   for (const {file, source} of everyPage()) {
     assert.doesNotMatch(source, /\bMad(?:i|ee)nah?\b|\bMedinah?\b/i, `${file}: Medina line`);
-    for (const [image] of source.matchAll(/<img\b[^>]*>/gi)) assert.match(image, /src="\/assets\/img\/(?:mark\.svg|(?:night|five|kit)-wide\.webp|(?:hour|moon|step)-\d\d\.webp)"/, `${file}: picture outside our own drawings: ${image}`);
+    for (const [image] of source.matchAll(/<img\b[^>]*>/gi)) assert.match(image, /src="\/assets\/img\/(?:mark\.svg|(?:night|five|kit|sunrise)-wide\.webp|(?:hour|phase|step)-\d\d\.webp)"/, `${file}: picture outside our own drawings: ${image}`);
   }
   assert.equal(fs.readdirSync(new URL("../assets/img/", import.meta.url)).some((name) => /\.(?:jpe?g|png)$/i.test(name) && name !== "share.jpg"), false);
 });

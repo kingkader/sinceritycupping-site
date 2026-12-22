@@ -1,8 +1,9 @@
 import {companyLine} from "../lib/layout.mjs";
-import {biz, reviews, book, ext, link, freeFrom} from "../lib/kit.mjs";
+import {biz, reviews, names, book, ext, link, freeFrom} from "../lib/kit.mjs";
 import {opening, row, list, reviewsRead, closing, next} from "../lib/parts.mjs";
 
 const words = {
+  mona: ["Mona sees women five days a week, for wet cupping and full body cupping."],
   "aisha-mejri": ["Aisha explains each stage before it begins, and follows our hygiene steps throughout.", `Women have left ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].count} reviews for her on Fresha`)}. The average is ${reviews["aisha-mejri"].score} out of 5.`],
   leah: ["Leah sees women for wet cupping and full body cupping."],
   fatuma: ["Fatuma sees women. Fresha may show her name as Fatimah.", `She has ${ext(reviews.fatuma.url, `${reviews.fatuma.count} reviews on Fresha`)}, with an average of ${reviews.fatuma.score} out of 5.`],
@@ -15,9 +16,9 @@ ${words[p.id].map((t) => `<p>${t}</p>`).join("")}
 export default {
   route: "/about/", file: "about/index.html", crumb: "Our team", sky: "night", theme: "#2f2b6b", schemaType: "AboutPage",
   title: "Our Hijama Practitioners in Streatham | Women and men",
-  description: "Aisha, Leah and Fatuma see women. Abu Layla sees men. Their years of experience, their reviews, and direct links to each person’s times at our Streatham clinic.",
+  description: `${names("Women")} see women. ${names("Men")} sees men. Years of experience, reviews, and direct links to each person’s times at our Streatham clinic.`,
   main: `
-${opening({hour: 36, h1: "You choose who does your hijama", lead: "Aisha, Leah and Fatuma see women. Abu Layla sees men."})}
+${opening({hour: 36, h1: "You choose who does your hijama", lead: `${names("Women")} see women. ${names("Men")} sees men.`})}
 <div class="wrap team">
 ${biz.practitioners.map(one).join("\n")}
 <p class="checked">${reviewsRead} Follow each link to read every review yourself.</p>

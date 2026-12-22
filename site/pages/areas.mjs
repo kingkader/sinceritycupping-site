@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import {biz, root, travel, buses, ext, link} from "../lib/kit.mjs";
+import {biz, root, names, travel, buses, ext, link} from "../lib/kit.mjs";
 import {row, table, closing, next, checkedLine} from "../lib/parts.mjs";
 
 const map = fs.readFileSync(path.join(root, "site/lib/map.svg"), "utf8");
@@ -30,6 +30,6 @@ ${trips("30 minutes or more", 30, 1000)}
 ${row("Where the times come from", `<p>The Transport for London journey planner, for a Tuesday in January at about 11:00. They include the walk at each end. ${ext("https://tfl.gov.uk/plan-a-journey/", "Check your own journey")} on the day.</p>`)}
 ${row("Not on the list?", `<p>Look for a train to Streatham, or any of these buses: ${buses()}. They all stop at Streatham Station. ${link("/contact/", "See the map")}.</p><p>Every appointment is at the clinic.</p>${checkedLine("2026-12-22")}`)}
 </div>
-${next([["/contact/", "Find us", "Map, hours and phone"], ["/womens-hijama/", "Women", "Aisha, Leah and Fatuma"], ["/mens-hijama/", "Men", "Abu Layla"]])}
+${next([["/contact/", "Find us", "Map, hours and phone"], ["/womens-hijama/", "Women", names("Women")], ["/mens-hijama/", "Men", names("Men")]])}
 ${closing()}`,
 };

@@ -16,7 +16,7 @@ export default {
   title: "Hijama Guides | Preparing, aftercare, safety and sunnah days",
   description: "Short, plain answers about hijama from our Streatham clinic: your first visit, how to prepare, aftercare, sunnah days, safety, and wet or dry cupping.",
   main: `
-${plainOpening({h1: "Short answers before you book", lead: "Written by the clinic, in plain words."})}
+${plainOpening({h1: `Short answers <span class="nb-up">before you book</span>`, lead: "Written by the clinic, in plain words."})}
 <div class="wrap guides"><ul>${GUIDES.map(([href, title, text]) => `<li>${link(href, `<h2>${title}</h2><p>${text}</p>${icon("arrow")}`)}</li>`).join("\n")}</ul></div>
 ${closing()}`,
 };

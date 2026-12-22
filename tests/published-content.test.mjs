@@ -115,7 +115,7 @@ test("the text for AI assistants carries every page's own words, in full", () =>
   for (const route of routes) {
     assert.ok(plain.includes(headingOf(page(route))), `${route}: heading missing from llms-full.txt`);
     // The closing booking section is left out there on purpose: the price list at the top of the file has every booking link.
-    const own = mainOf(page(route)).replace(/<section class="night last"[\s\S]*?<\/section>/g, "");
+    const own = mainOf(page(route)).replace(/<section class="last"[\s\S]*?<\/section>/g, "");
     for (const [, words] of own.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
       const text = visibleText(words).replace(/ ([.,;:)])/g, "$1").replace(/\( /g, "(");
       if (!text || /Message us on WhatsApp$|See times with/.test(text)) continue;

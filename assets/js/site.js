@@ -34,6 +34,8 @@
     top.dataset.sky = sky.dataset.sky || "day";
     top.classList.toggle("solid", !clear);
     if (!clear && tint) top.style.setProperty("--tint", tint); else top.style.removeProperty("--tint");
+    // The colour behind the page shows when a thumb pulls past its end: night above the first screen, morning below the last one.
+    root.classList.toggle("far", window.scrollY > 400);
     // The phone bar waits until the Book buttons of the first screen have gone. While the film plays, film.js does this.
     if (bar && hero && !playing) bar.classList.toggle("away", hero.getBoundingClientRect().bottom > 76);
   };

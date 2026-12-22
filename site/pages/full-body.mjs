@@ -1,4 +1,4 @@
-import {biz, wet, full, ext, link, wa} from "../lib/kit.mjs";
+import {biz, wet, full, names, ext, link, wa} from "../lib/kit.mjs";
 import {offers} from "../lib/schema.mjs";
 import {row, list, table, pick, opensFresha, whatHappens, picture, closing, next, qa} from "../lib/parts.mjs";
 
@@ -41,6 +41,6 @@ ${row("Worth knowing", qa([
     ["Who should ask a doctor first?", [`The same people as for any wet cupping, and it matters more here because the session is longer. ${link("/is-hijama-safe/", "See the list")}.`]],
   ]))}
 </div>
-${next([["/womens-hijama/", "Women", "Aisha, Leah and Fatuma"], ["/mens-hijama/", "Men", "Abu Layla"], ["/services/", "All prices", "Four sessions, two prices"]])}
+${next([["/womens-hijama/", "Women", names("Women")], ["/mens-hijama/", "Men", names("Men")], ["/services/", "All prices", "Four sessions, two prices"]])}
 ${closing({title: "Book a full body session.", id: "book", buttons: pick("women-full", "men-full")})}`,
 };

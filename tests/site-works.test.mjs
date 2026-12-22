@@ -33,7 +33,7 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
 
 /** Opens a page with site.js on a chosen day. `one` and `all` answer querySelector and querySelectorAll. */
 const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
-  const html = element(), keys = element(), view = element(), frames = [];
+  const html = element(), keys = element(), view = element(), frames = [], win = {addEventListener: view.addEventListener, scrollY: 0};
   class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T12:00:00`])); } }
   vm.runInNewContext(read("assets/js/site.js"), {
     document: {
@@ -41,9 +41,9 @@ const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
       querySelector: (selector) => one[selector] ?? null,
       querySelectorAll: (selector) => (selector.startsWith("main >") ? skies : all[selector] ?? []),
     },
-    window: {addEventListener: view.addEventListener}, getComputedStyle: () => ({display: "flex"}), requestAnimationFrame: (run) => frames.push(run), Date: Clock,
+    window: win, getComputedStyle: () => ({display: "flex"}), requestAnimationFrame: (run) => frames.push(run), Date: Clock,
   });
-  return {html, keys, view, frames, draw: () => frames.splice(0).forEach((run) => run())};
+  return {html, keys, view, win, frames, draw: () => frames.splice(0).forEach((run) => run())};
 };
 
 test("both scripts are free of spelling mistakes that would stop them", () => {
@@ -77,11 +77,12 @@ test("the header follows the sky behind it, and only measures the page inside a 
   const top = element({dataset: {sky: "night", tint: "#060817"}});
   const opening = element({attributes: {"data-clear": ""}, dataset: {sky: "night"}, box: {top: 0, bottom: 700}});
   const words = element({dataset: {sky: "day"}, box: {top: 700, bottom: 2000}});
-  const {view, frames, draw} = visit({one: {".top": top}, skies: [opening, words]});
+  const {html, view, win, frames, draw} = visit({one: {".top": top}, skies: [opening, words]});
   assert.equal(opening.measured + words.measured, 0, "the page was measured while it was still opening");
   assert.equal(frames.length, 1);
   draw();
   assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["night", false], "at the top it is clear");
+  assert.equal(html.classList.contains("far"), false, "above the first screen the sky is night");
   opening.box = {top: -200, bottom: 500}; words.box = {top: 500, bottom: 1800};
   for (let i = 0; i < 5; i += 1) view.fire("scroll");
   assert.equal(frames.length, 1, "many scroll events share one frame");
@@ -89,8 +90,10 @@ test("the header follows the sky behind it, and only measures the page inside a 
   assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["night", true], "once the opening slides under it, it needs a plain band");
   assert.equal(top.style["--tint"], "#060817");
   opening.box = {top: -800, bottom: -100}; words.box = {top: -100, bottom: 1200};
+  win.scrollY = 800;
   view.fire("scroll"); draw();
   assert.deepEqual([top.dataset.sky, top.classList.contains("solid")], ["day", true]);
+  assert.equal(html.classList.contains("far"), true, "below the last screen it is morning, never black");
   assert.equal(top.style["--tint"], undefined, "the night colour may not stay behind on a white page");
 });
 

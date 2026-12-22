@@ -80,7 +80,9 @@ test("homepage keeps claims about people and place to what is proven", () => {
 test("every pair of text and background colours is easy to read", () => {
   const pairs = [
     ["ink", "day"], ["ink", "haze"], ["ink", "floor"], ["ink", "kit-top"], ["ink", "moon"], ["ink-2", "day"], ["ink-2", "haze"], ["link", "day"], ["link", "haze"],
-    ["moon", "night"], ["moon", "night-2"], ["moon-2", "night"], ["day", "ink"], ["day", "night"], ["ink", "sun"],
+    ["moon", "night"], ["moon-2", "night"], ["moon", "evening"], ["moon-2", "evening"], ["day", "ink"], ["day", "night"],
+    // Every button: dark words on gold. And the end of every page: dark words on the morning sky, down to the last line of the footer.
+    ["ink", "sun"], ["ink", "sun-2"], ["ink", "rise-top"], ["ink", "rise-end"], ["ink", "foot"], ["ink-3", "foot"],
   ];
   for (const [text, ground] of pairs) {
     assert.ok(tokens[text] && tokens[ground], `missing colour ${text} or ${ground}`);

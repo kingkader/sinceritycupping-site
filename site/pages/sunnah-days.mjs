@@ -1,4 +1,4 @@
-import {sunnah, shortDate, plainDate, ext, link} from "../lib/kit.mjs";
+import {sunnah, names, shortDate, plainDate, ext, link} from "../lib/kit.mjs";
 import {row, table, moons, closing, next, qa, checkedLine} from "../lib/parts.mjs";
 
 const [now] = sunnah.months;
@@ -32,6 +32,6 @@ ${row("People also ask", qa([
     ["I am not Muslim. Do these days matter for me?", ["No. Book any day you like."]],
   ]) + checkedLine("2026-12-22"))}
 </div>
-${next([["/articles/how-to-prepare-for-hijama/", "How to prepare", "Food, water and what to wear"], ["/womens-hijama/", "Women", "Aisha, Leah and Fatuma"], ["/mens-hijama/", "Men", "Abu Layla"]])}
+${next([["/articles/how-to-prepare-for-hijama/", "How to prepare", "Food, water and what to wear"], ["/womens-hijama/", "Women", names("Women")], ["/mens-hijama/", "Men", names("Men")]])}
 ${closing({title: "Choose your day."})}`,
 };

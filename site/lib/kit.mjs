@@ -30,6 +30,8 @@ export const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "
 const service = (id) => biz.services.find((item) => item.id === id);
 export const person = (id) => biz.practitioners.find((item) => item.id === id);
 export const service_ = service;
+/** "Mona, Aisha, Leah and Fatuma": everyone who sees women (or men), in the order of data/business.json. */
+export const names = (audience, join = "and") => { const all = biz.practitioners.filter((p) => p.servesAudience === audience).map((p) => p.short); return all.length > 1 ? `${all.slice(0, -1).join(", ")} ${join} ${all.at(-1)}` : all[0]; };
 /** Prices, minutes and cups for use inside a sentence. Women and men pay the same; if that ever changes, stop here, because many sentences say so. */
 const session = (kind) => {
   const women = service(`women-${kind}`), men = service(`men-${kind}`);

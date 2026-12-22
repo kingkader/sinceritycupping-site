@@ -55,7 +55,7 @@ const header = (page) => `<a class="skip" href="#main">Skip to the page</a>
 const {legalName, number, registeredIn, registeredOffice} = biz.company;
 export const companyLine = `${biz.name} is a trading name of ${legalName}, registered in ${registeredIn}, company number ${number}. Registered office: ${registeredOffice}.`;
 
-const footer = (page) => `<footer class="foot night" data-sky="night">
+const footer = (page) => `<footer class="foot" data-sky="day" data-tint="#e3e9ff">
 <div class="wrap foot-in">
 <div><p class="foot-name">Sincerity Cupping Clinic</p>
 <address>${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}<br><a href="tel:${biz.telephone}">${biz.phone}</a> · <a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">WhatsApp</a></address>
@@ -73,7 +73,8 @@ const footer = (page) => `<footer class="foot night" data-sky="night">
     link or the facts for machines. A postcode and the hours keep their plain characters, so a copied address stays clean. */
 export const together = (html) => html.replace(/>[^<]+/g, (words) => words
   .replace(/\b(\d+) (?=(?:minutes|hours|days|cups|reviews)\b)/g, "$1\u00a0").replace(/\b(Ab[ui]) (?=[A-Z])/g, "$1\u00a0")
-  .replace(/\b[A-Z]{1,2}\d{1,2} \d[A-Z]{2}\b|(?<=\w )\d\d:\d\d–\d\d:\d\d\b/g, '<span class="nb">$&</span>'));
+  .replace(/\b[A-Z]{1,2}\d{1,2} \d[A-Z]{2}\b|(?<=\w )\d\d:\d\d–\d\d:\d\d\b|\bArticle \d+(?:\(\w+\))+[.,:;]?/g, '<span class="nb">$&</span>')
+  .replace(/ ﷺ/g, '\u00a0<span class="saw">ﷺ</span>'));
 
 export const render = (page) => `${head(page)}
 <body class="${page.body || "inner"}">

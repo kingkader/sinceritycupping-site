@@ -39,12 +39,12 @@ ${steps.map(([title, text, frame], i) => `<li class="act${i === 3 ? " light" : "
 
 <section class="day first" id="book" data-sky="day">
 <div class="wrap">
-<h2>Women see women. Men see men.</h2>
+<h2><span class="nb-up">Women see women.</span> <span class="nb-up">Men see men.</span></h2>
 <div class="quick">${soonest("Women")}${soonest("Men")}</div>
 <p class="or">Or choose who you see</p>
 <div class="pair">
 ${side("Women", `<p>${link("/womens-hijama/", "Hijama for women: what to know")}</p>`)}
-${side("Men", `<p>${link("/mens-hijama/", "Hijama for men: what to know")}</p>`)}
+${side("Men", `<p>Fresha calls him “Imam”, because he also serves the centre. You are booking cupping.</p><p>${link("/mens-hijama/", "Hijama for men: what to know")}</p>`)}
 </div>
 ${bothPrices()}
 ${freshaNote()}
@@ -90,7 +90,7 @@ ${qa([
 <div class="scene" data-sky="day" data-clear>${picture({name: "five-wide", tall: "five-tall", w: 2400, h: 1100, tw: 1080, th: 1350, alt: "Five clear cups at sunset, with the sun behind the middle one"})}</div>
 </section>
 
-<section class="night sunnah" data-sky="night">
+<section class="evening" data-sky="night" data-tint="#2b3b98">
 <div class="wrap">
 <h2>The 17th, 19th and 21st.</h2>
 <p>Many Muslims choose these three days of the Islamic month for hijama. This is how the moon looks on each. Any other day is allowed too.</p>
@@ -99,7 +99,7 @@ ${moons()}
 </div>
 </section>
 
-<section class="night place" data-sky="night">
+<section class="day place" data-sky="day">
 <div class="wrap place-in">
 <div><p class="sign" aria-hidden="true">330</p><h2>330 Streatham High Road, by Streatham station</h2><p class="near">Our hijama clinic is one direct bus or train from Balham, Brixton, Tooting, Norbury, Clapham and Croydon. ${link("/areas/", "See journey times")}.</p></div>
 <div><dl class="facts">

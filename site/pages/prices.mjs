@@ -1,4 +1,4 @@
-import {biz, wet, full, ext, link, wa, plainDate} from "../lib/kit.mjs";
+import {biz, wet, full, names, ext, link, wa, plainDate} from "../lib/kit.mjs";
 import {opening, row, list, prices, whatHappens, beforeYouBook, closing, next, qa} from "../lib/parts.mjs";
 import {offers} from "../lib/schema.mjs";
 
@@ -31,6 +31,6 @@ ${row("Which one is for me?", qa([
     ["Do you offer dry cupping?", [`The sessions you book here are wet cupping, which is hijama. If you would like dry cupping, message us and ask. ${link("/what-is-hijama/", "See the difference")}.`]],
   ]))}
 </div>
-${next([["/womens-hijama/", "Women", "Aisha, Leah and Fatuma"], ["/mens-hijama/", "Men", "Abu Layla"], ["/first-visit/", "Your first visit", "Every step, before you come"]])}
+${next([["/womens-hijama/", "Women", names("Women")], ["/mens-hijama/", "Men", names("Men")], ["/first-visit/", "Your first visit", "Every step, before you come"]])}
 ${closing()}`,
 };

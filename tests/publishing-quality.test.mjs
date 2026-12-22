@@ -34,7 +34,7 @@ const unsupportedTravelClaimPatterns = [
 ];
 
 /** What a page says for itself, without the booking section that closes every page. */
-const ownWords = (route) => visibleText(mainOf(page(route)).replace(/<section class="night last"[\s\S]*?<\/section>/g, ""));
+const ownWords = (route) => visibleText(mainOf(page(route)).replace(/<section class="last"[\s\S]*?<\/section>/g, ""));
 const recordOf = (route) => nodesOfType(page(route), "Article")[0];
 
 function normalizedWords(value) {

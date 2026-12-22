@@ -129,6 +129,22 @@
   ],
   "practitioners": [
     {
+      "id": "mona",
+      "short": "Mona",
+      "name": "Mona",
+      "givenName": "Mona",
+      "jobTitle": "Women's cupping practitioner",
+      "gender": "https://schema.org/Female",
+      "servesAudience": "Women",
+      "years": 20,
+      "freshaId": "5849633",
+      "knowsAbout": [
+        "Wet cupping",
+        "Cupping",
+        "Hijama"
+      ]
+    },
+    {
       "id": "aisha-mejri",
       "short": "Aisha",
       "name": "Sister Aisha Mejri",

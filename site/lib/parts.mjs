@@ -28,23 +28,23 @@ export const cost = (id, label) => { const s = service_(id); return ext(book(id)
 /** Both prices once, for women and men together. */
 export const bothPrices = () => `<div class="cost both">${link("/services/", `<b>${wet.price}</b><span><strong>Up to ${wet.cups} cups</strong><em>${wet.women} minutes for women, ${wet.men} for men</em></span>${icon("arrow")}`)}${link("/full-body-cupping/", `<b>${full.price}</b><span><strong>Full body cupping</strong><em>${full.women} minutes for women, ${full.men} for men</em></span>${icon("arrow")}`)}</div>`;
 export const costs = (audience) => { const key = audience === "Women" ? "women" : "men"; return `<div class="cost">${cost(`${key}-10`, "Up to 10 cups")}${cost(`${key}-full`, "Full body cupping")}</div>`; };
-export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `See times for ${key}${note ? `<small>${s.price} · ${s.cups.toLowerCase()}</small>` : ""}`, "btn soon"); };
+export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `See times for ${key}${note ? `<small>${s.price} · <span class="nb">${s.cups.toLowerCase()}</span></small>` : ""}`, "btn soon"); };
 
 export const side = (audience, more) => `<div class="side" id="book-${audience.toLowerCase()}"><h3>${audience}</h3>
 ${people(audience)}
 ${more}</div>`;
-export const freshaNote = (men = true) => `<div class="note"><p><strong>Next you see live times on Fresha.</strong> The page says Sincerity Ruqyah Centre. That is us, at the same address.${men ? " It calls our men “Imam” because they also serve the centre. You are booking cupping." : ""}</p></div>`;
+export const freshaNote = () => `<div class="note"><p><strong>Next you see live times on Fresha.</strong> The page says Sincerity Ruqyah Centre. That is us, at the same address.</p></div>`;
 
-/** The one client quote we use, word for word from Google (read on 22 December 2026). Her sentence goes on, so ours ends with "…". */
+/** The one client quote we use, word for word from Google (read on 22 December 2026). The sentence goes on there, so ours ends with "…". */
 export const quote = () => `<figure><blockquote>“The room was clean with a lock on the door. I found it to be a relaxing experience…”</blockquote><figcaption>NudratB, on ${ext(reviews.google.url, "Google")}</figcaption></figure>`;
 /** The date behind every review number on a page. */
-export const reviewsRead = `Review numbers checked on ${plainDate(reviews.checked)}.`;
+export const reviewsRead = `Review numbers checked on <span class="nb">${plainDate(reviews.checked)}.</span>`;
 
 const DAYNAMES = ["17th", "19th", "21st"];
 export const moons = ({lazy = true} = {}) => {
   const [name, ...days] = sunnah.months[0];
   return `<div class="moons" data-sunnah='${esc(JSON.stringify(sunnah.months)).replace(/&quot;/g, '"').replace(/'/g, "&#39;")}'>
-${days.map((iso, i) => `<div><img src="/assets/img/moon-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span><em data-gone hidden>This one has passed</em></div>`).join("\n")}
+${days.map((iso, i) => `<div><img src="/assets/img/phase-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span><em data-gone hidden>This one has passed</em></div>`).join("\n")}
 </div>`;
 };
 export const qa = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><div>${a.map((t) => `<p>${t}</p>`).join("")}</div></details>`).join("\n");
@@ -89,12 +89,15 @@ ${steps.map(([when, body], i) => {
 };
 export const table = ({caption, head, rows, cls = ""}) => `<div class="scroll"><table${cls ? ` class="${cls}"` : ""}><caption>${caption}</caption><thead><tr>${head.map((t) => `<th scope="col">${t}</th>`).join("")}</tr></thead>
 <tbody>${rows.map((r) => { const cells = Array.isArray(r) ? r : r.cells; return `<tr${r.attrs ? ` ${r.attrs}` : ""}>${cells.map((c, i) => (i ? `<td data-label="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`; }).join("\n")}</tbody></table></div>`;
-/** The last thing on every page: book, or ask. */
-export const closing = ({title = "Book when you are ready.", buttons = pick(), id = "", line = `A question first? ${ext(wa("Hello, I have a question about cupping."), "Message us on WhatsApp")}`} = {}) => `<section class="night last"${id ? ` id="${id}"` : ""} data-sky="night"><div class="wrap">
+/** The last thing on every page: book, or ask, while the sun comes up. */
+export const closing = ({title = "Book when you are ready.", buttons = pick(), id = "", line = `A question first? ${ext(wa("Hello, I have a question about cupping."), "Message us on WhatsApp")}`} = {}) => `<section class="last"${id ? ` id="${id}"` : ""} data-sky="day"><div class="band"><div class="wrap">
 <h2>${title}</h2>
 ${buttons}
 <p>${line}</p>
-</div><img class="lastmoon" src="/assets/img/moon-17.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></section>`;
+</div></div>
+<div class="scene" data-sky="day" data-clear>${picture({name: "sunrise-wide", tall: "sunrise-tall", w: 2400, h: 1000, tw: 1080, th: 1200})}</div></section>`;
+/** What to do when something goes wrong: two lists side by side, so both are on the screen at once. */
+export const calls = (...lists) => `<div class="calls">${lists.map(([title, items]) => `<div><p class="call">${title}</p>${list(items, "list risk")}</div>`).join("")}</div>`;
 /** What a session is, in four short sentences. On every page where someone can book. */
 export const whatHappens = () => row("What happens", `<p>You lie down. Clear cups go on your skin, and a small hand pump draws the air out.</p><p>Then we make small, shallow cuts with a new blade, and a small amount of blood is drawn. You do not have to look.</p><p>${link("/first-visit/", "See every step")}</p>`);
 /** What to know before paying. On every page where someone can book. */
