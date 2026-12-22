@@ -1,16 +1,25 @@
-// The home page film: scrolling moves one clear cup from night to morning. Still pictures are used when motion or data should be saved.
+// The home page film: scrolling moves one clear cup from night to morning. The still page is used when motion or data should be saved, when the words
+// do not fit on one screen (a phone held sideways, a zoomed page), and when someone comes straight to the booking section.
 (function () {
   "use strict";
-  var film = document.querySelector("[data-film]"), root = document.documentElement;
-  var net = navigator.connection || {};
+  var film = document.querySelector("[data-film]"), root = document.documentElement, net = navigator.connection || {};
   if (!film || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g/.test(net.effectiveType || "")) return;
-  var canvas = film.querySelector("canvas"), ctx = canvas.getContext("2d", {alpha: false});
+  // The choice is kept with the browser's history, so coming back from Fresha lands on a page of the same length and in the same place.
+  var past = history.state && history.state.film, still = past ? past === "still" : location.hash.length > 1;
+  var keep = function () { try { history.replaceState({film: still ? "still" : "play"}, ""); } catch (error) { /* the page works without it */ } };
+  keep(); window.addEventListener("hashchange", keep);
+  if (still) return;
+
+  var canvas = film.querySelector("canvas"), ctx = canvas.getContext("2d", {alpha: false}), stage = film.querySelector(".stage"), list = film.querySelector(".acts");
   var hero = film.querySelector(".hero"), scrim = film.querySelector(".scrim"), acts = [].slice.call(film.querySelectorAll(".act")), header = document.querySelector(".top"), bar = document.querySelector(".mobile-bar");
   var tallQuery = matchMedia("(max-aspect-ratio: 1/1)");
-  var sets = {wide: {n: 55, w: 1600, h: 900, dawn: .8}, tall: {n: 47, w: 960, h: 1440, dawn: .85}}, set, frames, start, length, drawn = -1, shown = -1, target = 0, moved = 0, before = 0, running = false;
+  var sets = {wide: {n: 55, w: 1600, h: 900, dawn: .8}, tall: {n: 47, w: 960, h: 1440, dawn: .85}}, FIRST = 7;
+  var set, frames = [], release = null, begun = false, playing = false, broken = false, seen = [0, 0];
+  var start = 0, length = 1, drawn = -1, shown = -1, target = 0, moved = 0, before = 0, running = false;
   // Scroll position to film position. The moon is pulled into the cup as the cups go on, and the sun rises with no words over it.
-  var CUE = [[0, 0], [.13, .07], [.30, .20], [.37, .40], [.52, .46], [.58, .52], [.70, .56], [.89, 1], [1, 1]];
-  var SHOW = [[.15, .315], [.345, .515], [.545, .705], [.905, 2]];
+  var CUE = [[0, 0], [.13, .07], [.30, .20], [.37, .40], [.52, .46], [.58, .52], [.73, .56], [.85, 1], [1, 1]];
+  // When each step's words show. The gaps are short enough that Space and Page Down stop on every step.
+  var SHOW = [[.15, .315], [.345, .515], [.545, .73], [.83, 2]];
 
   function at(p) { for (var i = 1; i < CUE.length; i++) if (p <= CUE[i][0]) { var a = CUE[i - 1], b = CUE[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 1; }
   function nearest(i) { for (var d = 0; d < set.n; d++) { if (frames[i - d] && frames[i - d].ok) return frames[i - d]; if (frames[i + d] && frames[i + d].ok) return frames[i + d]; } return null; }
@@ -22,7 +31,7 @@
   function words(p) {
     hero.classList.toggle("off", p > .115);
     acts.forEach(function (act, n) { act.classList.toggle("on", p >= SHOW[n][0] && p < SHOW[n][1]); act.classList.toggle("off", p >= SHOW[n][1]); });
-    scrim.classList.toggle("off", p > .705);
+    scrim.classList.toggle("off", p > SHOW[2][1]);
     root.classList.toggle("moved", p > .115);
     if (bar) bar.classList.toggle("away", p <= .115);
   }
@@ -30,47 +39,76 @@
     var i = Math.floor(f), part = f - i, a = nearest(i), b = part > .01 ? nearest(Math.min(i + 1, set.n - 1)) : a;
     if (!a) return;
     paint(a, 1); if (b && b !== a) paint(b, part); ctx.globalAlpha = 1; canvas.style.visibility = "visible";
-    var light = f / (set.n - 1) > set.dawn ? "day" : "night";
+    // The words turn dark only when a morning picture is really on the screen.
+    var light = a.n / (set.n - 1) > set.dawn ? "day" : "night";
     if (film.dataset.light !== light) { film.dataset.light = film.dataset.sky = light; if (header && !header.classList.contains("solid")) header.dataset.sky = light; }
   }
   function tick(now) {
-    var still = now - moved > 140, goal = still ? Math.round(target) : target;
+    if (!playing) { running = false; return; }
+    var resting = now - moved > 140, goal = resting ? Math.round(target) : target;
     shown = shown < 0 ? goal : shown + (goal - shown) * (1 - Math.exp(-Math.min(50, now - before) / 80));
     before = now;
     if (Math.abs(goal - shown) < .006) shown = goal;
     if (shown !== drawn) { show(shown); drawn = shown; }
-    if (!still || shown !== goal) requestAnimationFrame(tick); else running = false;
+    if (!resting || shown !== goal) requestAnimationFrame(tick); else running = false;
   }
   function wake() { if (!running) { running = true; before = performance.now(); requestAnimationFrame(tick); } }
   function ask() {
+    if (!playing) return;
     var p = Math.min(1, Math.max(0, (window.scrollY - start) / length));
+    if (!begun && p > .004) { begun = true; if (release) release(); }
     target = at(p) * (set.n - 1); moved = performance.now(); words(p); wake();
   }
-  function measure() {
-    var ratio = Math.min(window.devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect();
-    canvas.width = Math.round(box.width * ratio); canvas.height = Math.round(box.height * ratio);
-    start = film.getBoundingClientRect().top + window.scrollY; length = film.offsetHeight - window.innerHeight; drawn = -1; ask();
-  }
+  // The night picture comes first and alone. A few more follow, and the rest wait for the first scroll.
   function load() {
-    var kind = tallQuery.matches ? "tall" : "wide"; set = sets[kind]; frames = new Array(set.n); drawn = shown = -1; canvas.style.visibility = "hidden";
-    var mine = frames, order = [], i, step;
+    var kind = tallQuery.matches ? "tall" : "wide", mine = frames = [], order = [], sent = 0, parked = 0, i, step;
+    set = sets[kind]; drawn = shown = -1; canvas.style.visibility = "hidden";
     for (step = 16; step >= 1; step = step / 2) for (i = 0; i < set.n; i += step) if (order.indexOf(i) < 0) order.push(i);
     if (order.indexOf(set.n - 1) > 1) { order.splice(order.indexOf(set.n - 1), 1); order.splice(1, 0, set.n - 1); }
     var next = function () {
       if (!order.length || mine !== frames) return;
-      var n = order.shift(), image = new Image(); image.decoding = "async";
-      image.onload = function () { image.ok = true; mine[n] = image; drawn = -1; wake(); next(); };
-      image.onerror = function () { if (n === 0) stop(); else next(); };
+      if (!begun && sent >= FIRST) { parked++; return; }
+      var n = order.shift(), image = new Image(); sent++; image.n = n; image.decoding = "async";
+      image.onload = function () { image.ok = true; mine[n] = image; drawn = -1; if (mine !== frames) return; wake(); next(); if (n === 0) { next(); next(); next(); } };
+      image.onerror = function () { if (n === 0) { broken = true; leave(); } else next(); };
       image.src = "/assets/img/film/" + kind + "-" + (n < 10 ? "0" : "") + n + ".avif";
     };
-    next(); next(); next(); next();
+    release = function () { var waiting = parked; parked = 0; while (waiting-- > 0) next(); };
+    next();
   }
-  function stop() { film.classList.remove("run"); film.querySelector(".acts").classList.remove("on"); }
-  function begin() {
-    film.classList.add("run"); film.querySelector(".acts").classList.add("on"); load(); measure();
-    window.addEventListener("scroll", ask, {passive: true}); window.addEventListener("resize", measure);
-    tallQuery.addEventListener("change", function () { load(); measure(); });
-    hero.addEventListener("focusin", function () { if (hero.classList.contains("off")) window.scrollTo(0, start); });
+  function fits() {
+    var room = Math.min(stage.clientHeight, window.innerHeight), head = header ? header.offsetHeight : 76, foot = bar && getComputedStyle(bar).display !== "none" ? bar.offsetHeight : 0;
+    if (hero.offsetTop + hero.offsetHeight > room) return false;
+    return acts.every(function (act) { return tallQuery.matches ? act.offsetTop + act.offsetHeight <= room - foot : act.offsetHeight <= room - 2 * Math.max(head, foot); });
   }
-  begin();
+  function enter() { playing = true; film.classList.add("run"); list.classList.add("on"); }
+  function leave() {
+    playing = false; frames = []; film.classList.remove("run"); list.classList.remove("on"); root.classList.remove("moved");
+    [hero, scrim].concat(acts).forEach(function (part) { part.classList.remove("on", "off"); });
+    film.removeAttribute("data-light"); film.dataset.sky = "night";
+    window.dispatchEvent(new Event("scroll"));
+  }
+  function size() {
+    var ratio = Math.min(window.devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect(), W = Math.round(box.width * ratio), H = Math.round(box.height * ratio);
+    if (canvas.width !== W) canvas.width = W; if (canvas.height !== H) canvas.height = H;
+    start = film.getBoundingClientRect().top + window.scrollY; length = Math.max(1, film.offsetHeight - stage.offsetHeight); drawn = -1; ask();
+  }
+  // A phone's toolbar folding away only changes the height a little: then the layout stays as it is and nothing jumps.
+  function measure(always) {
+    if (broken) return;
+    var changed = always === true || window.innerWidth !== seen[0] || Math.abs(window.innerHeight - seen[1]) > 150;
+    if (changed) {
+      seen = [window.innerWidth, window.innerHeight];
+      if (!playing) enter();
+      if (!fits()) { leave(); return; }
+      if (!frames.length) load();
+    }
+    if (playing) size();
+  }
+  measure(true);
+  window.addEventListener("scroll", ask, {passive: true}); window.addEventListener("resize", measure);
+  tallQuery.addEventListener("change", function () { frames = []; measure(true); });
+  hero.addEventListener("focusin", function () { if (hero.classList.contains("off")) window.scrollTo(0, start); });
+  // Bigger letters or wider spacing, set by the reader, can make the words too tall for one screen.
+  if (window.ResizeObserver) { var tall = 0; new ResizeObserver(function () { var h = hero.offsetHeight; if (tall && h !== tall) measure(true); tall = h; }).observe(hero); }
 })();

@@ -1,32 +1,44 @@
 (function () {
   "use strict";
+  var root = document.documentElement;
   var one = function (s) { return document.querySelector(s); };
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var top = one(".top"), bar = one(".mobile-bar"), hero = one(".hero"), film = one("[data-film]");
 
-  // Phone menu
+  // Phone menu. While it is open, the page behind it cannot be scrolled, tapped or reached with the keyboard.
   var button = one(".menu-btn"), menu = one("#menu");
   if (button && menu) {
-    var setMenu = function (open) { button.setAttribute("aria-expanded", String(open)); menu.classList.toggle("open", open); };
-    button.addEventListener("click", function () { setMenu(button.getAttribute("aria-expanded") !== "true"); });
-    document.addEventListener("keydown", function (event) { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") { setMenu(false); button.focus(); } });
+    var behind = all("main, footer, .mobile-bar");
+    var isOpen = function () { return button.getAttribute("aria-expanded") === "true"; };
+    var setMenu = function (open) {
+      button.setAttribute("aria-expanded", String(open)); menu.classList.toggle("open", open); root.classList.toggle("menu-open", open);
+      behind.forEach(function (part) { part.inert = open; });
+    };
+    button.addEventListener("click", function () { setMenu(!isOpen()); });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape" && isOpen()) { setMenu(false); button.focus(); } });
     menu.addEventListener("click", function (event) { if (event.target.closest("a")) setMenu(false); });
+    window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });
   }
 
-  // The header takes the colour of the sky behind it, and the phone bar waits until the first screen has passed.
-  var top = one(".top"), bar = one(".mobile-bar"), hero = one(".hero"), skies = all("main > :not(.skyline), .skyline > li, .acts, .scene[data-clear], footer"), under = [];
-  if (top && skies.length && window.IntersectionObserver) {
-    var watch = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { under[skies.indexOf(entry.target)] = entry.isIntersecting; });
-      var sky = skies[under.lastIndexOf(true)];
-      if (sky && sky.matches(".acts.on")) sky = sky.closest(".film");
-      if (!sky) return;
-      top.dataset.sky = sky.dataset.sky || "day";
-      top.classList.toggle("solid", !sky.hasAttribute("data-clear"));
-      if (sky.dataset.tint) top.style.setProperty("--tint", sky.dataset.tint); else top.style.removeProperty("--tint");
-    }, {rootMargin: "-38px 0px -95% 0px"});
-    skies.forEach(function (section) { watch.observe(section); });
-    if (bar && hero) new IntersectionObserver(function (entries) { bar.classList.toggle("away", entries[0].isIntersecting && !document.documentElement.classList.contains("moved")); }).observe(hero);
-  }
+  // The header takes the colour of the sky behind it. Once a page opening starts to slide under it, it gets a plain band, so words never cross words.
+  var skies = all("main > :not(.skyline), .skyline > li, .acts, .scene[data-clear], footer"), LINE = 38, waiting = false;
+  var look = function () {
+    var sky = null, box = null, i;
+    waiting = false;
+    for (i = skies.length - 1; i >= 0; i--) { box = skies[i].getBoundingClientRect(); if (box.top <= LINE && box.bottom > LINE) { sky = skies[i]; break; } }
+    if (!sky) return;
+    var playing = !!film && film.classList.contains("run"), open = sky.hasAttribute("data-clear"), tint = sky.dataset.tint || "";
+    if (playing && film.contains(sky)) { sky = film; open = true; box = film.querySelector(".stage").getBoundingClientRect(); tint = film.dataset.light === "day" ? film.dataset.end : ""; }
+    else if (open && !tint) tint = top.dataset.tint || "";
+    var clear = open && (box.top > -8 || sky.classList.contains("scene"));
+    top.dataset.sky = sky.dataset.sky || "day";
+    top.classList.toggle("solid", !clear);
+    if (!clear && tint) top.style.setProperty("--tint", tint); else top.style.removeProperty("--tint");
+    // The phone bar waits until the Book buttons of the first screen have gone. While the film plays, film.js does this.
+    if (bar && hero && !playing) bar.classList.toggle("away", hero.getBoundingClientRect().bottom > 76);
+  };
+  var soon = function () { if (!waiting) { waiting = true; requestAnimationFrame(look); } };
+  if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); look(); }
 
   // Dates: show a first free day only while it is true, and move the sunnah days forward by themselves.
   var now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -39,7 +51,11 @@
   all("[data-sunnah]").forEach(function (box) {
     var next = JSON.parse(box.dataset.sunnah).filter(function (row) { return row[3] >= today; })[0];
     if (!next) { box.hidden = true; return; }
-    Array.prototype.forEach.call(box.querySelectorAll("time"), function (el, i) { el.dateTime = next[i + 1]; el.textContent = say(next[i + 1]); });
+    Array.prototype.forEach.call(box.querySelectorAll("time"), function (el, i) {
+      el.dateTime = next[i + 1]; el.textContent = say(next[i + 1]);
+      var moon = el.closest("div"), gone = moon.querySelector("[data-gone]");
+      moon.classList.toggle("gone", next[i + 1] < today); if (gone) gone.hidden = next[i + 1] >= today;
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-month]"), function (el) { el.textContent = next[0]; });
   });
   all("tr[data-last]").forEach(function (row) { if (row.dataset.last < today) row.hidden = true; });
