@@ -1,5 +1,11 @@
 {
   "name": "Sincerity Cupping Clinic",
+  "company": {
+    "legalName": "AXONIS LTD",
+    "number": "16436487",
+    "registeredIn": "England and Wales",
+    "registeredOffice": "330 Streatham High Road, London SW16 6HH"
+  },
   "domain": "https://sinceritycupping.co.uk",
   "bookingUrl": "/#book",
   "email": "",
@@ -25,7 +31,6 @@
     "women"
   ],
   "googleMapsUrl": "https://www.google.com/maps?q=place_id:ChIJ6-vLLJQHdkgRPrnWnRsH6_Q&place_id=ChIJ6-vLLJQHdkgRPrnWnRsH6_Q",
-  "birdeyeUrl": "https://reviews.birdeye.com/sincerity-cupping-clinic-171612344902935",
   "openingHours": [
     {
       "day": "Monday",
@@ -78,7 +83,8 @@
     "Dulwich",
     "Crystal Palace",
     "Mitcham",
-    "Colliers Wood"
+    "Colliers Wood",
+    "Croydon"
   ],
   "services": [
     {
@@ -188,8 +194,7 @@
     }
   ],
   "sameAs": [
-    "https://www.google.com/maps?cid=17648207379975027006",
-    "https://reviews.birdeye.com/sincerity-cupping-clinic-171612344902935"
+    "https://www.google.com/maps?cid=17648207379975027006"
   ],
   "googleBusinessProfileUrl": "https://www.google.com/maps?cid=17648207379975027006",
   "femaleBookingUrl": "https://www.fresha.com/book-now/sincerity-ruqyah-centre-en3ghpfz/services?lid=1080569&oiid=sv%3A15058937&share=true&pId=1024551",

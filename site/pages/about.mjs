@@ -1,3 +1,4 @@
+import {companyLine} from "../lib/layout.mjs";
 import {biz, reviews, book, ext, link, freeFrom, plainDate} from "../lib/kit.mjs";
 import {opening, row, list, closing, next} from "../lib/parts.mjs";
 
@@ -19,7 +20,7 @@ export default {
 ${opening({hour: 36, h1: "You choose who does your hijama", lead: "Aisha, Leah and Fatuma see women. Abu Layla sees men."})}
 <div class="wrap team">
 ${biz.practitioners.map(one).join("\n")}
-<p class="checked">We read the review numbers on ${plainDate(reviews.checked)}. Follow each link to read every review yourself.</p>
+<p class="checked">Review numbers checked on ${plainDate(reviews.checked)}. Follow each link to read every review yourself.</p>
 </div>
 <div class="wrap rows">
 ${row("What you can expect from us", list([
@@ -30,7 +31,7 @@ ${row("What you can expect from us", list([
     "No medical promises. Cupping does not replace your doctor.",
   ]))}
 ${row("Part of Sincerity Ruqyah Centre", `<p>Sincerity Cupping Clinic is inside Sincerity Ruqyah Centre, at ${biz.address.street}, ${biz.address.postcode}. It has its own phone line, ${ext(`tel:${biz.telephone}`, biz.phone)}.</p><p>When you book, Fresha shows the centre’s name, because both take bookings through one page. It is the right place.</p><p>People of every faith and background are welcome. You do not need a religious reason to come.</p>`)}
-${row("Who runs it", `<p>The clinic is run by AXONIS LTD, trading as Sincerity Cupping Clinic. ${link("/privacy/", "How we look after your information")}.</p>`)}
+${row("Who runs it", `<p>${companyLine}</p><p>${link("/privacy/", "How we look after your information")}.</p>`)}
 </div>
 ${next([["/womens-hijama/", "Women", "What to know before you book"], ["/mens-hijama/", "Men", "What to know before you book"], ["/is-hijama-safe/", "Is hijama safe?", "Risks, and who should ask first"]])}
 ${closing({title: "Who would you like to see?"})}`,

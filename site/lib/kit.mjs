@@ -13,14 +13,34 @@ export const sunnah = json("sunnah-days.json");
 export const travel = json("journeys.json");
 export const buses = (list = travel.buses) => `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;
 export const ORIGIN = biz.domain;
-/** Opening hours from data/business.json: one line for Monday to Friday, one for the weekend. */
-const [monday, , , , , saturday] = biz.openingHours;
-export const hours = {weekCloses: monday.closes, weekendCloses: saturday.closes, week: `${monday.opens}–${monday.closes}`, weekend: `${saturday.opens}–${saturday.closes}`};
+/** Opening hours from data/business.json. Days next to each other with the same hours share one line. */
+const groups = [];
+for (const {day, opens, closes} of biz.openingHours) {
+  const last = groups.at(-1);
+  if (last && last.opens === opens && last.closes === closes) last.days.push(day); else groups.push({days: [day], opens, closes});
+}
+export const hours = groups.map((g) => ({...g, label: g.days.length > 2 ? `${g.days[0]} to ${g.days.at(-1)}` : g.days.join(" and "), time: `${g.opens}–${g.closes}`}));
+export const hoursLines = hours.map((g) => `${g.label} ${g.time}`).join("<br>");
+/** "until 19:00 from Monday to Friday, and until 20:30 on Saturday and Sunday" */
+export const closingTimes = hours.map((g) => `until ${g.closes} ${g.days.length > 2 ? "from" : "on"} ${g.label}`).join(", and ");
+const weekdays = hours.find((g) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].every((day) => g.days.includes(day)));
+export const lateWeekdays = weekdays ? `Open until ${weekdays.closes} on weekdays. ` : "";
 
 export const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const service = (id) => biz.services.find((item) => item.id === id);
 export const person = (id) => biz.practitioners.find((item) => item.id === id);
 export const service_ = service;
+/** Prices, minutes and cups for use inside a sentence. Women and men pay the same; if that ever changes, stop here, because many sentences say so. */
+const session = (kind) => {
+  const women = service(`women-${kind}`), men = service(`men-${kind}`);
+  if (women.price !== men.price || women.cups !== men.cups) throw new Error("Women and men no longer pay the same. Rewrite the sentences that say one price before you render.");
+  const [from, to] = [women.durationMinutes, men.durationMinutes].sort((a, b) => a - b);
+  return {price: women.price, women: women.durationMinutes, men: men.durationMinutes, range: from === to ? `${from}` : `${from} to ${to}`};
+};
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
+const cups = Number(/\d+/.exec(service("women-10").cups)[0]);
+export const wet = {...session("10"), cups, cupsWord: WORDS[cups] || String(cups)};
+export const full = session("full");
 
 /** Fresha link for one service, straight to one person when an id is given. */
 export const book = (serviceId, personId) => {
@@ -39,7 +59,7 @@ export const plainDate = (iso) => { const p = parts(iso); return `${p.d} ${MONTH
 
 /** Hidden until the script confirms the date is still ahead and the check is fresh. */
 export const freeFrom = (id) => (free.firstFree[id]
-  ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" hidden>Free from <span class="nb">${shortDate(free.firstFree[id])}</span></span>`
+  ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" hidden>Next available: <span class="nb">${shortDate(free.firstFree[id])}</span></span>`
   : "");
 
 const PATHS = {

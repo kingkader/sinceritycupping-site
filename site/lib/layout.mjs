@@ -2,7 +2,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {biz, root, hours, ORIGIN, esc, wa, icon} from "./kit.mjs";
+import {biz, root, hoursLines, ORIGIN, esc, wa, icon} from "./kit.mjs";
 import {graph} from "./schema.mjs";
 
 export const INLINE = 'document.documentElement.classList.add("js")';
@@ -44,25 +44,30 @@ ${page.noindex ? "" : `<link rel="canonical" href="${ORIGIN}${page.route}">\n`}<
 ${page.film ? `<script src="${asset("assets/js/film.js")}" defer></script>\n` : ""}${page.noindex ? "" : `<script type="application/ld+json">${JSON.stringify(graph(page)).replace(/</g, "\\u003c")}</script>\n`}</head>`;
 
 const header = (page) => `<a class="skip" href="#main">Skip to the page</a>
-<header class="top" data-sky="${page.sky || "night"}">
+<header class="top" data-sky="${page.sky || "night"}" data-tint="${page.theme || "#060817"}">
 <a class="brand" href="/"><span class="disc"><img src="/assets/img/mark.svg" alt="" width="34" height="34"></span><span>Sincerity Cupping</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="lines" aria-hidden="true"></span>Menu</button>
 <nav class="menu" id="menu" aria-label="Main"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
-<a class="btn small" href="/#book">Book</a>
+<a class="btn small" href="${page.book || "/#book"}">Book</a>
 </header>`;
+
+/** UK law asks a company's website for its number, where it is registered and its registered office (read at Companies House, 22 December 2026). */
+const {legalName, number, registeredIn, registeredOffice} = biz.company;
+export const companyLine = `${biz.name} is a trading name of ${legalName}, registered in ${registeredIn}, company number ${number}. Registered office: ${registeredOffice}.`;
 
 const footer = (page) => `<footer class="foot night" data-sky="night">
 <div class="wrap foot-in">
 <div><p class="foot-name">Sincerity Cupping Clinic</p>
 <address>${biz.address.street}, ${biz.address.locality} ${biz.address.postcode}<br><a href="tel:${biz.telephone}">${biz.phone}</a> · <a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">WhatsApp</a></address>
-<p>Monday to Friday ${hours.week}<br>Saturday and Sunday ${hours.weekend}</p></div>
+<p>${hoursLines}</p></div>
 <nav aria-label="Appointments"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
 <nav aria-label="More pages"><ul>${MORE.map(item(page.route)).join("")}</ul></nav>
 </div>
 <div class="wrap foot-small"><p>People of every faith and background are welcome. Cupping is complementary care and is not a replacement for medical advice, diagnosis or treatment. If you have a health condition, speak to your doctor first. <a href="https://www.nccih.nih.gov/health/cupping" rel="noopener">Independent safety information</a></p>
-<p>AXONIS LTD trading as Sincerity Cupping Clinic. Bookings run on Fresha under Sincerity Ruqyah Centre, at the same address. <a href="/contact/#accessibility">Accessibility help</a></p></div>
+<p>Bookings run on Fresha under Sincerity Ruqyah Centre, at the same address. <a href="/contact/#accessibility">Accessibility help</a></p>
+<p>${companyLine}</p></div>
 </footer>
-<div class="mobile-bar" role="navigation" aria-label="Quick contact"><a href="tel:${biz.telephone}">${icon("phone")}Call</a><a href="${wa("Hello, I would like to book cupping.")}" rel="noopener">${icon("chat")}WhatsApp</a><a class="btn" href="/#book">Book</a></div>`;
+<div class="mobile-bar${page.film ? " away" : ""}" role="navigation" aria-label="Quick contact"><a href="tel:${biz.telephone}">${icon("phone")}Call</a><a href="${wa("Hello, I would like to book cupping.")}" rel="noopener">${icon("chat")}WhatsApp</a><a class="btn" href="${page.book || "/#book"}">Book</a></div>`;
 
 export const render = (page) => `${head(page)}
 <body class="${page.body || "inner"}">

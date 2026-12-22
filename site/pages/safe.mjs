@@ -28,18 +28,18 @@ ${row("Speak to a doctor first if", `${list([
     "you gave blood recently",
     "you are booking for someone very old or very young",
   ], "list two")}<p>We do not decide this for you. Your doctor knows you. If something you tell us on the day means we should not go ahead, we stop or move the appointment.</p>`, "ask-first")}
-${row("What can go wrong", `<p>The US National Center for Complementary and Integrative Health (${ext(NCCIH, "NCCIH")}) lists these possible side effects:</p>${list(["marks on the skin that last", "scars", "burns", "infection", "eczema or psoriasis getting worse"])}<p>It also describes rare, serious cases: bleeding inside the skull after cupping on the scalp, and anaemia after repeated wet cupping.</p><p>And it warns that hepatitis B and C can spread when equipment is used on more than one person without being sterilised between them. That is why everything that touches your blood here is used once.</p>`)}
+${row("What can go wrong", `<p>The US National Center for Complementary and Integrative Health (${ext(NCCIH, "NCCIH")}) lists these possible side effects:</p>${list(["marks on the skin that last", "scars", "burns", "infection", "eczema or psoriasis getting worse"], "list risk")}<p>It also describes rare, serious cases: bleeding inside the skull after cupping on the scalp, and anaemia after repeated wet cupping.</p><p>And it warns that hepatitis B and C can spread when equipment is used on more than one person without being sterilised between them. That is why our cups and blades are used once.</p>`)}
 ${row("How we work", list([
     "New cups for you. Used once.",
     "A new blade for you. Used once.",
     "A new cover on the bed.",
     "Gloves on, every time.",
     "A hand pump draws the air out. No fire, so no flame near your skin.",
-    "Each place is cleaned and dressed before you leave.",
-    "Used cups and blades are disposed of safely.",
+    "Each area is cleaned and covered before you leave.",
+    "We throw used cups and blades away safely.",
   ]))}
 ${row("People also ask", qa([
-    ["Does cupping work?", [`Research is limited, and much of it is low quality. So we make no medical promises. ${ext(NCCIH, "Read the NCCIH summary")} and decide for yourself.`]],
+    ["Does cupping work?", [`Research is limited, and most of it is low quality. So we make no medical promises. ${ext(NCCIH, "Read the NCCIH summary")} and decide for yourself.`]],
     ["Can I give blood after hijama?", [`Not straight away. ${ext("https://www.jpac.org.uk/guidelines/wb/index/complementary-and-alternative-medicine/", "UK blood services")} ask you to wait four months after wet cupping, unless the NHS or a registered health professional did it.`]],
     ["Can hijama replace my treatment?", ["No. Do not stop or change any treatment or medicine because of cupping."]],
     ["What are the signs of infection?", [`Redness that spreads, swelling, pus or a fever. ${link("/aftercare/#help", "When to get help")}.`]],

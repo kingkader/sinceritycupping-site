@@ -1,11 +1,11 @@
 // One linked description of the clinic. Home and Find us carry the full record; every other page carries a short one with the same @id.
-import {biz, ORIGIN, book} from "./kit.mjs";
+import {biz, hours, wet, ORIGIN, book} from "./kit.mjs";
 
 export const CLINIC = `${ORIGIN}/#clinic`;
 export const SITE = `${ORIGIN}/#website`;
 const plain = (url) => url.replace(/&amp;/g, "&");
 
-const hours = [biz.openingHours.slice(0, 5), biz.openingHours.slice(5)].map((days) => ({"@type": "OpeningHoursSpecification", dayOfWeek: days.map((entry) => entry.day), opens: days[0].opens, closes: days[0].closes}));
+const open = hours.map(({days, opens, closes}) => ({"@type": "OpeningHoursSpecification", dayOfWeek: days, opens, closes}));
 
 export const personNode = (p) => ({
   "@type": "Person",
@@ -44,17 +44,19 @@ export const clinicNode = () => ({
   "@id": CLINIC,
   name: biz.name,
   alternateName: "Sincerity Cupping",
-  description: "Hijama (wet cupping) clinic in Streatham, South London. Women see women and men see men. From £45.",
+  description: `Hijama (wet cupping) clinic in Streatham, South London. Women see women and men see men. From ${wet.price}.`,
   url: `${ORIGIN}/`,
   logo: {"@type": "ImageObject", url: `${ORIGIN}/assets/img/sincerity-cupping-logo.svg`},
   image: [`${ORIGIN}/assets/img/share.jpg`],
+  legalName: biz.company.legalName,
   telephone: biz.telephone,
   priceRange: biz.priceRange,
   currenciesAccepted: "GBP",
   address: {"@type": "PostalAddress", streetAddress: biz.address.street, addressLocality: biz.address.locality, postalCode: biz.address.postcode, addressCountry: biz.address.country},
+  containedInPlace: {"@type": "Place", name: "Sincerity Ruqyah Centre", url: "https://sincerityruqyah.co.uk/"},
   geo: {"@type": "GeoCoordinates", latitude: biz.geo.latitude, longitude: biz.geo.longitude},
   hasMap: biz.googleMapsUrl,
-  openingHoursSpecification: hours,
+  openingHoursSpecification: open,
   areaServed: biz.serviceAreas.map((name) => ({"@type": "Place", name: `${name}, London`})),
   knowsAbout: ["Hijama", "Wet cupping", "Cupping therapy", "Sunnah days for hijama"],
   employee: biz.practitioners.map((p) => ({"@id": `${ORIGIN}/about/#${p.id}`})),

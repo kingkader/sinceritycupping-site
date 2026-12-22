@@ -1,7 +1,7 @@
 // Building blocks shared by several pages.
 import fs from "node:fs";
 import path from "node:path";
-import {biz, reviews, sunnah, person, service_, book, freeFrom, shortDate, fullDate, plainDate, esc, icon, ext, link, wa, root} from "./kit.mjs";
+import {biz, wet, full, reviews, sunnah, person, service_, book, freeFrom, shortDate, fullDate, plainDate, esc, icon, ext, link, wa, root} from "./kit.mjs";
 
 export const picture = ({name, tall, alt = "", w, h, tw, th, lazy = true, cls = "", sizes = "100vw"}) => `<picture${cls ? ` class="${cls}"` : ""}>
 ${tall ? `<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/${tall}.avif" width="${tw}" height="${th}">
@@ -14,30 +14,32 @@ export const pick = (serviceA = "women-10", serviceB = "men-10") => {
   const button = (id) => { const s = service_(id); return ext(book(id), `Book for ${s.audience.toLowerCase()}<small>${s.price} · ${s.durationMinutes} minutes</small>`, "btn"); };
   return `<div class="pick">${button(serviceA)}${button(serviceB)}</div>`;
 };
+/** Said beside the first Book buttons of a page, so nobody thinks they have landed in the wrong place. */
+export const opensFresha = `<p class="opens">Opens Fresha, our booking page. It says Sincerity Ruqyah Centre. That is us.</p>`;
 
 export const stars = (id) => (reviews[id] ? `${reviews[id].score} from ${reviews[id].count} reviews` : "");
 const who = (id, serviceId) => {
   const p = person(id);
-  return `<li><a href="${book(serviceId, id)}" rel="noopener" aria-label="See times with ${p.name}"><b>${p.short}</b><span class="bits"><span>${p.years} years’ experience</span>${stars(id) ? `<span>${stars(id)}</span>` : ""}${freeFrom(id)}</span>${icon("arrow")}</a></li>`;
+  return `<li><a href="${book(serviceId, id)}" rel="noopener"><b><span class="sr">See times with </span>${p.short}</b><span class="bits"><span>${p.years} years’ experience</span>${stars(id) ? `<span>${stars(id)}</span>` : ""}${freeFrom(id)}</span>${icon("arrow")}</a></li>`;
 };
 const team = (audience) => biz.practitioners.filter((p) => p.servesAudience === audience).map((p) => p.id);
 export const people = (audience) => `<ul class="who">${team(audience).map((id) => who(id, `${audience === "Women" ? "women" : "men"}-10`)).join("")}</ul>`;
 export const cost = (id, label) => { const s = service_(id); return ext(book(id), `<b>${s.price}</b><span><strong>${label}</strong><em>${s.durationMinutes} minutes${s.cups ? "" : ", more areas"}</em></span>${icon("arrow")}`); };
+/** Both prices once, for women and men together. */
+export const bothPrices = () => `<div class="cost both">${link("/services/", `<b>${wet.price}</b><span><strong>Up to ${wet.cups} cups</strong><em>${wet.women} minutes for women, ${wet.men} for men</em></span>${icon("arrow")}`)}${link("/full-body-cupping/", `<b>${full.price}</b><span><strong>Full body cupping</strong><em>${full.women} minutes for women, ${full.men} for men</em></span>${icon("arrow")}`)}</div>`;
 export const costs = (audience) => { const key = audience === "Women" ? "women" : "men"; return `<div class="cost">${cost(`${key}-10`, "Up to 10 cups")}${cost(`${key}-full`, "Full body cupping")}</div>`; };
-export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `Soonest time for ${key}${note ? `<small>${s.price} · ${s.cups.toLowerCase()}</small>` : ""}`, "btn soon"); };
+export const soonest = (audience, note = true) => { const key = audience === "Women" ? "women" : "men"; const s = service_(`${key}-10`); return ext(book(`${key}-10`), `See times for ${key}${note ? `<small>${s.price} · ${s.cups.toLowerCase()}</small>` : ""}`, "btn soon"); };
 
-export const side = (audience) => `<div class="side" id="book-${audience.toLowerCase()}"><h3>${audience}</h3>
-${soonest(audience)}
-<p class="or">Or choose who you see</p>
+export const side = (audience, more) => `<div class="side" id="book-${audience.toLowerCase()}"><h3>${audience}</h3>
 ${people(audience)}
-${costs(audience)}</div>`;
+${more}</div>`;
 export const freshaNote = (men = true) => `<div class="note"><p><strong>Next you see live times on Fresha.</strong> The page says Sincerity Ruqyah Centre. That is us, at the same address.${men ? " It calls our men “Imam” because they also serve the centre. You are booking cupping." : ""}</p></div>`;
 
 const DAYNAMES = ["17th", "19th", "21st"];
 export const moons = ({lazy = true} = {}) => {
   const [name, ...days] = sunnah.months[0];
   return `<div class="moons" data-sunnah='${esc(JSON.stringify(sunnah.months)).replace(/&quot;/g, '"').replace(/'/g, "&#39;")}'>
-${days.map((iso, i) => `<div><img src="/assets/img/moon-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span></div>`).join("\n")}
+${days.map((iso, i) => `<div><img src="/assets/img/moon-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span><em data-gone hidden>This one has passed</em></div>`).join("\n")}
 </div>`;
 };
 export const qa = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><div>${a.map((t) => `<p>${t}</p>`).join("")}</div></details>`).join("\n");
@@ -83,11 +85,27 @@ ${steps.map(([when, body], i) => {
 export const table = ({caption, head, rows, cls = ""}) => `<div class="scroll"><table${cls ? ` class="${cls}"` : ""}><caption>${caption}</caption><thead><tr>${head.map((t) => `<th scope="col">${t}</th>`).join("")}</tr></thead>
 <tbody>${rows.map((r) => { const cells = Array.isArray(r) ? r : r.cells; return `<tr${r.attrs ? ` ${r.attrs}` : ""}>${cells.map((c, i) => (i ? `<td data-label="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`; }).join("\n")}</tbody></table></div>`;
 /** The last thing on every page: book, or ask. */
-export const closing = ({title = "Put it down for a while.", buttons = pick(), line = `A question first? ${ext(wa("Hello, I have a question about cupping."), "Message us on WhatsApp")}`} = {}) => `<section class="night last" data-sky="night"><div class="wrap">
+export const closing = ({title = "Book when you are ready.", buttons = pick(), id = "", line = `A question first? ${ext(wa("Hello, I have a question about cupping."), "Message us on WhatsApp")}`} = {}) => `<section class="night last"${id ? ` id="${id}"` : ""} data-sky="night"><div class="wrap">
 <h2>${title}</h2>
 ${buttons}
 <p>${line}</p>
-</div></section>`;
+</div><img class="lastmoon" src="/assets/img/moon-17.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></section>`;
+/** What a session is, in four short sentences. On every page where someone can book. */
+export const whatHappens = () => row("What happens", `<p>You lie down. Clear cups go on your skin, and a small hand pump draws the air out.</p><p>Then we make small, shallow cuts with a new blade, and a small amount of blood is drawn. You do not have to look.</p><p>${link("/first-visit/", "See every step")}</p>`);
+/** What to know before paying. On every page where someone can book. */
+export const beforeYouBook = (extra = []) => row("Before you book", list([
+  `<strong>Nothing to eat for six hours before.</strong> Booked for 6pm? Finish eating by 12 noon. Keep drinking water.`,
+  `<strong>Diabetes, or insulin?</strong> Ask your doctor before you go without food.`,
+  `<strong>Blood thinners, such as warfarin?</strong> Speak to your doctor first.`,
+  ...extra,
+  `<strong>Anything else?</strong> ${link("/is-hijama-safe/", "See who should ask a doctor first")}.`,
+]));
+const priceLine = (s) => `<li id="${s.id}">${ext(book(s.id), `<b>${s.price}</b><span><strong>${s.cups ? "Wet cupping" : "Full body cupping"} for ${s.audience.toLowerCase()}</strong><em>${s.durationMinutes} minutes${s.cups ? `, ${s.cups.toLowerCase()}` : ""}</em></span><i class="btn small">See times</i>`)}</li>`;
+export const prices = (audience) => `<ul class="prices">${biz.services.filter((s) => !audience || s.audience === audience).map(priceLine).join("\n")}</ul>`;
+/** The clean equipment, then the price, across the whole page. */
+export const kitThenCost = (audience) => `<section class="kit" data-sky="day"><div class="band"><div class="wrap"><h2>New cups. New blade. Every time.</h2></div></div>
+<div class="scene" data-sky="day" data-clear>${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div></section>
+<section class="costband" data-sky="day"><div class="wrap"><h2>What it costs</h2>${prices(audience)}</div></section>`;
 export const checkedLine = (iso, extra = "") => `<p class="checked">Written by Sincerity Cupping Clinic. Last checked <time datetime="${iso}">${plainDate(iso)}</time>.${extra ? ` ${extra}` : ""}</p>`;
 export const next = (items) => `<nav class="next" aria-label="Read next"><ul>${items.map(([href, title, text]) => `<li>${link(href, `<b>${title}</b><span>${text}</span>${icon("arrow")}`)}</li>`).join("")}</ul></nav>`;
 export {fullDate};
