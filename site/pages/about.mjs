@@ -8,7 +8,7 @@ const words = {
   fatuma: ["Fatuma sees women. Fresha may show her name as Fatimah.", `She has ${ext(reviews.fatuma.url, `${reviews.fatuma.count} reviews on Fresha`)}, with an average of ${reviews.fatuma.score} out of 5.`],
   "abu-layla": ["Abu Layla sees men. He explains each stage before it begins, and follows our hygiene steps throughout.", "Fresha calls him “Imam”, because he also serves the centre. You are booking cupping."],
 };
-const one = (p) => `<section class="one" id="${p.id}"><h2>${p.name.replace(/^(Sister|Brother) /, "")}</h2><div>
+const one = (p) => `<section class="one" id="${p.id}"><h2>${p.name.replace(/^(Sister|Brother) /, "").replace(" ", " <wbr>")}</h2><div>
 <p class="years"><b>${p.years}</b> years’ experience. For ${p.servesAudience.toLowerCase()}.</p>
 ${words[p.id].map((t) => `<p>${t}</p>`).join("")}
 <p>${ext(book(p.servesAudience === "Women" ? "women-10" : "men-10", p.id), `See times with ${p.short}`, "btn")}${freeFrom(p.id)}</p></div></section>`;

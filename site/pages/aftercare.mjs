@@ -8,7 +8,7 @@ export default {
   description: "After hijama: rest, drink water, and keep the cupped areas dry for 6 to 12 hours. No hard exercise for two to three days. When marks fade, and when to get help.",
   guide: {headline: "After hijama: rest, drink water, keep the area dry", published: "2026-12-22", sources: [["UK blood services: Complementary and alternative medicine", "https://www.jpac.org.uk/guidelines/wb/index/complementary-and-alternative-medicine/"]]},
   main: `
-<section class="head plain nightplain" data-sky="night" data-clear><div class="head-in"><h1>After hijama: rest, drink water, keep the area dry</h1>
+<section class="head plain nightplain" data-sky="night" data-clear><div class="head-in"><h1>After hijama: <span class="nb">rest, drink water,</span> <span class="nb-up">keep the area dry</span></h1>
 <p class="lead">Keep the cupped areas dry for 6 to 12 hours. Leave hard exercise for two to three days. The marks usually fade in 3 to 10 days, and some take longer.</p></div></section>
 ${skyline([
     ["The first hour", "<p>Drink some water. Eat something light, like honey or dates.</p><p>Feel light-headed? Sit or lie down, and tell us before you leave.</p>"],

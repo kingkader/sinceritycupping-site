@@ -13,7 +13,7 @@ export default {
   main: `
 <section class="head maphead" data-sky="night" data-clear>
 ${map}
-<div class="head-in"><h1>330 Streatham High Road, by the station</h1>
+<div class="head-in"><h1>330 Streatham <span class="nb">High Road,</span> <span class="nb">by the station</span></h1>
 <p class="lead">${biz.name}, London ${biz.address.postcode}. We are inside Sincerity Ruqyah Centre.</p>
 <div class="go">${ext(biz.googleMapsUrl, "Open directions in Google Maps", "btn")}</div></div>
 <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a></p>

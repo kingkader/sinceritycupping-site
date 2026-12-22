@@ -108,7 +108,7 @@ export const beforeYouBook = (extra = []) => row("Before you book", list([
 const priceLine = (s) => `<li id="${s.id}">${ext(book(s.id), `<b>${s.price}</b><span><strong>${s.cups ? "Wet cupping" : "Full body cupping"} for ${s.audience.toLowerCase()}</strong><em>${s.durationMinutes} minutes${s.cups ? `, ${s.cups.toLowerCase()}` : ""}</em></span><i class="btn small">See times</i>`)}</li>`;
 export const prices = (audience) => `<ul class="prices">${biz.services.filter((s) => !audience || s.audience === audience).map(priceLine).join("\n")}</ul>`;
 /** The clean equipment, then the price, across the whole page. */
-export const kitThenCost = (audience) => `<section class="kit" data-sky="day"><div class="band"><div class="wrap"><h2>New cups. New blade. Every time.</h2></div></div>
+export const kitThenCost = (audience) => `<section class="kit" data-sky="day"><div class="band"><div class="wrap"><h2><span class="nb">New cups.</span> <span class="nb">New blade.</span> <span class="nb">Every time.</span></h2></div></div>
 <div class="scene" data-sky="day" data-clear>${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div></section>
 <section class="costband" data-sky="day"><div class="wrap"><h2>What it costs</h2>${prices(audience)}</div></section>`;
 export const checkedLine = (iso, extra = "") => `<p class="checked">Written by Sincerity Cupping Clinic. Last checked <time datetime="${iso}">${plainDate(iso)}</time>.${extra ? ` ${extra}` : ""}</p>`;

@@ -25,7 +25,7 @@ ${picture({name: "night-wide", tall: "night-tall", w: 1920, h: 1080, tw: 960, th
 <canvas aria-hidden="true"></canvas>
 <div class="scrim"></div>
 <div class="hero">
-<h1><span class="big">You carry a lot. Put it down for forty minutes.</span> <span class="sub">Hijama (wet cupping) in Streatham, South London</span></h1>
+<h1><span class="big">You carry a lot. <span class="nb">Put it down</span> for forty minutes.</span> <span class="sub">Hijama (wet cupping) in Streatham, South London</span></h1>
 <p class="proof">Aisha, for women: ${ext(reviews["aisha-mejri"].url, `${reviews["aisha-mejri"].score} from ${reviews["aisha-mejri"].count} reviews`)}</p>
 ${pick()}
 ${opensFresha}
@@ -62,7 +62,7 @@ ${freshaNote()}
 </section>
 
 <section class="kit" data-sky="day">
-<div class="band"><div class="wrap"><h2>Your cups are used once. On you.</h2><p>You get new cups and a new blade. We throw them away safely afterwards.</p></div></div>
+<div class="band"><div class="wrap"><h2>Your cups are <span class="nb">used once.</span> <span class="nb">On you.</span></h2><p>You get new cups and a new blade. We throw them away safely afterwards.</p></div></div>
 <div class="scene" data-sky="day" data-clear>${picture({name: "kit-wide", w: 2000, h: 1100, alt: "Five clear cups standing in a row in morning light"})}</div>
 </section>
 <section class="day under" data-sky="day">
