@@ -113,7 +113,7 @@ test("the menu works without JavaScript, and only folds away when the script is 
   assert.match(css, /\.js \.menu\.open\{[^}]*visibility:visible/);
   assert.match(css, /html:not\(\.js\) \.menu-btn\{display:none\}/);
   assert.match(css, /html:not\(\.js\) \.top\{height:auto;flex-wrap:wrap/);
-  assert.match(home, /<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">/);
+  assert.match(home, /<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="lines" aria-hidden="true"><\/span><span class="word">Menu<\/span><\/button>/);
   assert.match(home, /<nav class="menu" id="menu" aria-label="Main">/);
 });
 

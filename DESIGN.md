@@ -259,13 +259,13 @@ Aftercare and How to prepare pass from night to morning in bands. The night half
 
 **The One Thin Weight Rule.** The Newsreader file holds one weight, 340. It cannot be made bolder. Emphasis comes from size, or from Atkinson at 650.
 
-**The Whole Words Rule.** Prices, phone numbers, postcodes, hours and "40 minutes" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead.
+**The Whole Words Rule.** Prices, phone numbers, postcodes, hours and "40 minutes" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead. At twice the size on a phone, the clinic's name, the Menu button and the big phone number stop at the width of the screen, and the two prices stand under each other.
 
 ## Layout
 
 Content stands in one container of at most 82rem with a side space of clamp(1.15rem, 5vw, 5rem). Skies and pictures run edge to edge. Sections breathe with clamp(5rem, 11vw, 10rem) above and below. The header is 4.75rem high.
 
-The common pattern is a heading on the left and words on the right, 5 parts to 7, with a heavy 1.5px navy line above. The heading stays in view while a long part goes by. Women and Men stand side by side as equals. Below 64rem the heading goes on top of the words, and Women stand above Men. Parts of the page overlap by 1px, so no white hair shows on screens at 125% or 150%.
+The common pattern is a heading on the left and words on the right, 5 parts to 7, with a heavy 1.5px navy line above. The heading stays in view while a long part goes by, but only where it stands beside the words. Above the table of dates (up to 92rem) and below 64rem it scrolls away, because a heading that stayed would lie over the words. Women and Men stand side by side as equals. Below 64rem the heading goes on top of the words, and Women stand above Men. Parts of the page overlap by 1px, so no white hair shows on screens at 125% or 150%.
 
 **Openings.** On wide screens the words hold the left side and the cup the right. With a picture, an opening is min(max(44rem, 7.75rem + 33.4vw), 92svh) high there. On upright screens the words are at the top and the picture starts right under them, however many words there are. Its top 4rem fade in, so there is no seam. On an inner page it is 165vw tall on phones and 150vw from 40rem, so an opening may be taller than the screen. On the home page it is also tall enough to reach the foot of the screen.
 
@@ -337,8 +337,8 @@ Solid, soft and sure: a cup standing on its rim.
 - **Quiet:** no ground, a 1.5px inner line in the colour of the text. For one side action, such as directions or the calendar file. It is used by day only.
 
 ### Navigation
-- **Header:** logo in a round disc (2.9rem), brand name in Newsreader, six links, one small Book button. A link's line draws in under it on hover and stays under the current page.
-- **Below 64rem:** a Menu button opens a night panel with Newsreader links at 1.75rem. The page behind cannot be scrolled or reached. Escape closes it. Without JavaScript the links are simply shown.
+- **Header:** logo in a round disc (2.9rem), brand name in Newsreader, six links, one small Book button. Book leads to the choice between women and men on the home page. On Women, Men and Full body it leads to the last section of the page itself, so nobody is asked twice. A link's line draws in under it on hover and stays under the current page.
+- **Below 64rem:** a Menu button opens a night panel with Newsreader links at 1.75rem. While it is open the button says Close and its two lines make a cross. The page behind cannot be scrolled or reached. Escape closes it. Without JavaScript the links are simply shown.
 - **Phone bar:** Call, WhatsApp, Book, fixed at the foot below 64rem, at least 3rem high. White, with navy words, a thin line on top and a gold Book button.
 
 ### Person rows

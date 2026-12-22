@@ -46,7 +46,7 @@ ${page.film ? `<script src="${asset("assets/js/film.js")}" defer></script>\n` : 
 const header = (page) => `<a class="skip" href="#main">Skip to the page</a>
 <header class="top" data-sky="${page.sky || "night"}" data-tint="${page.theme || "#060817"}">
 <a class="brand" href="/"><span class="disc"><img src="/assets/img/mark.svg" alt="" width="34" height="34"></span><span>Sincerity Cupping</span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="lines" aria-hidden="true"></span>Menu</button>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="lines" aria-hidden="true"></span><span class="word">Menu</span></button>
 <nav class="menu" id="menu" aria-label="Main"><ul>${MENU.map(item(page.route)).join("")}</ul></nav>
 <a class="btn small" href="${page.book || "/#book"}">Book</a>
 </header>`;

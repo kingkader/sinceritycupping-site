@@ -53,7 +53,18 @@ test("home and the dates page open on the first month in the list, with the whol
     assert.ok(box, `${route}: no moons`);
     assert.deepEqual(JSON.parse(box[1].replaceAll("&#39;", "'")), months, `${route}: list for later`);
     assert.deepEqual([...box[2].matchAll(/<time datetime="([^"]+)"/g)].map(([, iso]) => iso), months[0].slice(1), `${route}: first three`);
+    // A program that reads the page without its styles sees hidden words too. site.js writes them once they are true.
+    assert.equal([...box[2].matchAll(/<em data-gone hidden><\/em>/g)].length, 3, `${route}: the place for "This one has passed" must start empty`);
+    assert.doesNotMatch(page(route), /has passed/, `${route}: a coming date may not say it has passed`);
   }
+});
+
+test("where the heading stands above the table of dates, it scrolls away and never lies over them", () => {
+  const css = read("assets/css/style.css");
+  const width = css.match(/@media \(max-width:([\d.]+rem)\)\{\.row:has\(\.dates\)\{grid-template-columns:minmax\(0,1fr\)\}\}/)?.[1];
+  assert.ok(width, "on a laptop the table of dates no longer has the whole width");
+  const follows = css.indexOf(".row h2{position:sticky"), stays = css.indexOf(`@media (max-width:${width}){.row:has(.dates) h2{position:static}}`);
+  assert.ok(follows > 0 && stays > follows, "at the same widths the heading would follow the reader and cover the dates");
 });
 
 test("the calendar file holds the same days, in the form phones and computers accept", () => {

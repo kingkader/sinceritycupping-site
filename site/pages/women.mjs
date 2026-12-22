@@ -4,7 +4,7 @@ import {opening, row, people, soonest, opensFresha, whatHappens, beforeYouBook, 
 
 const ask = (text, message) => ext(wa(message), text);
 export default {
-  route: "/womens-hijama/", file: "womens-hijama/index.html", crumb: "Women", sky: "night", theme: "#1b1a45",
+  route: "/womens-hijama/", file: "womens-hijama/index.html", crumb: "Women", sky: "night", theme: "#1b1a45", book: "/womens-hijama/#book",
   title: `Female Hijama (Wet Cupping) in South London | ${wet.price}, Streatham`,
   description: `Hijama (wet cupping) for women, by women. ${names("Women", "or")} will see you in private in Streatham. Up to ${wet.cups} cups, ${wet.women} minutes, ${wet.price}. Book online.`,
   nodes: () => offers("women-10", "women-full"),
@@ -31,5 +31,5 @@ ${row("Women often ask", qa([
   ]))}
 </div>
 ${next([["/first-visit/", "Your first visit", "Every step, before you come"], ["/aftercare/", "Aftercare", "The first hour, day and week"], ["/full-body-cupping/", "Full body", `Twice the time, ${full.price}`]])}
-${closing({title: "See who is free.", buttons: `<div class="go">${soonest("Women")}</div>`})}`,
+${closing({title: "See who is free.", id: "book", buttons: `<div class="go">${soonest("Women")}</div>`})}`,
 };

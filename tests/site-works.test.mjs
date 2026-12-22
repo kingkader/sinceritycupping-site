@@ -54,10 +54,10 @@ test("both scripts are free of spelling mistakes that would stop them", () => {
 });
 
 test("the phone menu opens, holds the page still behind it, and closes three ways", () => {
-  const button = element({attributes: {"aria-expanded": "false"}}), menu = element(), behind = [element(), element(), element()];
-  const {html, keys} = visit({one: {".menu-btn": button, "#menu": menu}, all: {"main, footer, .mobile-bar": behind}});
-  const state = () => [button.getAttribute("aria-expanded"), menu.classList.contains("open"), html.classList.contains("menu-open"), ...behind.map(({inert}) => inert)];
-  const open = ["true", true, true, true, true, true], closed = ["false", false, false, false, false, false];
+  const button = element({attributes: {"aria-expanded": "false"}}), menu = element(), behind = [element(), element(), element()], word = element({textContent: "Menu"});
+  const {html, keys} = visit({one: {".menu-btn": button, "#menu": menu, ".menu-btn .word": word}, all: {"main, footer, .mobile-bar": behind}});
+  const state = () => [word.textContent, button.getAttribute("aria-expanded"), menu.classList.contains("open"), html.classList.contains("menu-open"), ...behind.map(({inert}) => inert)];
+  const open = ["Close", "true", true, true, true, true, true], closed = ["Menu", "false", false, false, false, false, false];
   button.fire("click");
   assert.deepEqual(state(), open, "a press opens it");
   menu.fire("click", {target: {closest: () => null}});
@@ -118,11 +118,12 @@ test("the sunnah days move on by themselves: passed days fade, the next month ta
     const box = element({dataset: {sunnah: JSON.stringify(months)}, querySelectorAll: (selector) => (selector === "time" ? times : [month])});
     const row = element({dataset: {last: months[0][3]}}), until = element({dataset: {until: months[0][3]}});
     visit({all: {"[data-sunnah]": [box], "tr[data-last]": [row], "[data-until]": [until]}, day});
-    return {hidden: box.hidden, month: month.textContent, dates: times.map(({dateTime}) => dateTime), words: times.map(({textContent}) => textContent), gone: moons.map(({classList}) => classList.contains("gone")), notes: notes.map(({hidden}) => !hidden), old: [row.hidden, until.hidden]};
+    return {hidden: box.hidden, month: month.textContent, dates: times.map(({dateTime}) => dateTime), words: times.map(({textContent}) => textContent), gone: moons.map(({classList}) => classList.contains("gone")), notes: notes.map(({hidden}) => !hidden), said: notes.map(({textContent}) => textContent), old: [row.hidden, until.hidden]};
   };
   for (const [name, a, b, c] of months) {
-    assert.deepEqual(on(a), {hidden: false, month: name, dates: [a, b, c], words: [a, b, c].map(written), gone: [false, false, false], notes: [false, false, false], old: on(a).old}, name);
+    assert.deepEqual(on(a), {hidden: false, month: name, dates: [a, b, c], words: [a, b, c].map(written), gone: [false, false, false], notes: [false, false, false], said: ["", "", ""], old: on(a).old}, name);
     assert.deepEqual([on(after(a)).gone, on(after(a)).notes], [[true, false, false], [true, false, false]], `${name}: the day after the 17th`);
+    assert.deepEqual(on(after(a)).said, ["This one has passed", "", ""], `${name}: only the day that has passed says so`);
     assert.deepEqual([on(c).month, on(c).gone], [name, [true, true, false]], `${name}: the 21st itself still counts`);
   }
   assert.equal(on(after(months[0][3])).month, months[1][0], "the next month takes over the day after the 21st");

@@ -6,12 +6,13 @@
   var top = one(".top"), bar = one(".mobile-bar"), hero = one(".hero"), film = one("[data-film]");
 
   // Phone menu. While it is open, the page behind it cannot be scrolled, tapped or reached with the keyboard.
-  var button = one(".menu-btn"), menu = one("#menu");
+  var button = one(".menu-btn"), menu = one("#menu"), word = one(".menu-btn .word");
   if (button && menu) {
     var behind = all("main, footer, .mobile-bar");
     var isOpen = function () { return button.getAttribute("aria-expanded") === "true"; };
     var setMenu = function (open) {
       button.setAttribute("aria-expanded", String(open)); menu.classList.toggle("open", open); root.classList.toggle("menu-open", open);
+      if (word) word.textContent = open ? "Close" : "Menu";
       behind.forEach(function (part) { part.inert = open; });
     };
     button.addEventListener("click", function () { setMenu(!isOpen()); });
@@ -58,7 +59,9 @@
     Array.prototype.forEach.call(box.querySelectorAll("time"), function (el, i) {
       el.dateTime = next[i + 1]; el.textContent = say(next[i + 1]);
       var moon = el.closest("div"), gone = moon.querySelector("[data-gone]");
-      moon.classList.toggle("gone", next[i + 1] < today); if (gone) gone.hidden = next[i + 1] >= today;
+      moon.classList.toggle("gone", next[i + 1] < today);
+      // Written only once it is true, so a program that reads the page without its styles never hears it too early.
+      if (gone) { gone.hidden = next[i + 1] >= today; gone.textContent = gone.hidden ? "" : "This one has passed"; }
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-month]"), function (el) { el.textContent = next[0]; });
   });

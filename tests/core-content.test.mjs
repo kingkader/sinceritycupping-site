@@ -224,17 +224,23 @@ test("generic booking actions route to a selector", () => {
     const generic = shell.filter(({text}) => /^Book(?: now| an appointment)?$/i.test(text));
     assert.ok(generic.length >= 2, `missing generic booking action in ${file}`);
     for (const {href} of shell) assert.doesNotMatch(href, /oiid=sv%3A\d+/i, `service-specific shell route in ${file}`);
-    // The full body page has its own choice between women and men, with its own price. Every other page uses the one on the home page.
-    const selector = file === "full-body-cupping/index.html" ? "/full-body-cupping/#book" : "/#book";
+    // These three pages are already about one session or one group, so Book stays there and nobody is asked twice. Every other page uses the choice on the home page.
+    const own = ["/full-body-cupping/", "/womens-hijama/", "/mens-hijama/"].find((route) => file === `${route.slice(1)}index.html`);
+    const selector = own ? `${own}#book` : "/#book";
     for (const {href} of generic) assert.equal(href, selector, `unsafe generic booking route in ${file}`);
   }
-  const own = page("/full-body-cupping/").match(/<section class="last" id="book"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(own, "the full body page has no booking section of its own");
   const service = (id) => business.services.find((item) => item.id === id);
-  assert.deepEqual(anchors(own).filter(({href}) => /fresha\.com/.test(href)).map(({text, href}) => [text, href]), [
+  const bookingOn = (route) => {
+    const section = page(route).match(/<section class="last" id="book"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, `${route} has no booking section of its own`);
+    return anchors(section).filter(({href}) => /fresha\.com/.test(href)).map(({text, href}) => [text, href]);
+  };
+  assert.deepEqual(bookingOn("/full-body-cupping/"), [
     ["Book for women £80 · 90 minutes", service("women-full").bookingUrl],
     ["Book for men £80 · 80 minutes", service("men-full").bookingUrl],
   ]);
+  assert.deepEqual(bookingOn("/womens-hijama/"), [["See times for women £45 · up to 10 cups", service("women-10").bookingUrl]]);
+  assert.deepEqual(bookingOn("/mens-hijama/"), [["See times for men £45 · up to 10 cups", service("men-10").bookingUrl]]);
 });
 
 test("guides use the clinic as author, with no unproven review credit", () => {

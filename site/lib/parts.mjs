@@ -44,7 +44,7 @@ const DAYNAMES = ["17th", "19th", "21st"];
 export const moons = ({lazy = true} = {}) => {
   const [name, ...days] = sunnah.months[0];
   return `<div class="moons" data-sunnah='${esc(JSON.stringify(sunnah.months)).replace(/&quot;/g, '"').replace(/'/g, "&#39;")}'>
-${days.map((iso, i) => `<div><img src="/assets/img/phase-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span><em data-gone hidden>This one has passed</em></div>`).join("\n")}
+${days.map((iso, i) => `<div><img src="/assets/img/phase-${DAYNAMES[i].slice(0, 2)}.webp" alt="The moon on the ${DAYNAMES[i]} night" width="560" height="560"${lazy ? ' loading="lazy" decoding="async"' : ""}><b><time datetime="${iso}">${shortDate(iso)}</time></b><span>${DAYNAMES[i]} of <i data-month>${name}</i></span><em data-gone hidden></em></div>`).join("\n")}
 </div>`;
 };
 export const qa = (items) => items.map(([q, a]) => `<details><summary>${q}</summary><div>${a.map((t) => `<p>${t}</p>`).join("")}</div></details>`).join("\n");
