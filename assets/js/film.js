@@ -107,8 +107,7 @@
     film.removeAttribute("data-light"); film.dataset.sky = "night"; keep();
     window.dispatchEvent(new Event("scroll"));
   }
-  /** The film and the still page differ in length. Whoever is at the end of them, or reads further down, keeps their place when one takes the place of the other.
-      Only for changes that this file makes alone. When a phone is turned the browser moves the page too, so there site.js brings the reader back. */
+  /** The film and the still page differ in length. Whoever is at the end of them, or reads further down, keeps their place when one takes the place of the other. */
   function hold(end) { var moved = film.getBoundingClientRect().bottom - end; if (end <= window.innerHeight && moved) window.scrollBy(0, moved); }
   function size() {
     var ratio = Math.min(window.devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect(), W = Math.round(box.width * ratio), H = Math.round(box.height * ratio);
@@ -122,6 +121,8 @@
     var changed = always === true || window.innerWidth !== seen[0] || Math.abs(window.innerHeight - seen[1]) > 150;
     if (changed) {
       seen = [window.innerWidth, window.innerHeight];
+      // Someone may be reading further down already: on a slow line this file comes late, and a phone can be turned anywhere on the page.
+      var end = film.getBoundingClientRect().bottom;
       // To try it may not change the length of the page: where the film does not fit, a reader further down would be moved for nothing.
       if (!playing) { film.style.height = film.getBoundingClientRect().height + "px"; enter(); }
       var fit = fits(); film.style.height = "";
@@ -129,14 +130,15 @@
       // again, once: a browser may say "ready" while one is still on its way, and waiting anew each time would freeze the page.
       if (late === null) { late = !!document.fonts && document.fonts.status === "loading"; if (late) document.fonts.ready.then(function () { late = false; measure(true); }); }
       if (late && past) fit = past === "play";
-      if (!fit) { leave(); return; }
+      if (!fit) leave();
+      hold(end);
+      if (!fit) return;
       if (!frames.length) load();
       keep();
     }
     if (playing) size();
   }
-  // On a slow line someone may already be reading further down when this file comes.
-  var end = film.getBoundingClientRect().bottom; measure(true); hold(end);
+  measure(true);
   window.addEventListener("scroll", ask, {passive: true}); window.addEventListener("resize", measure);
   tallQuery.addEventListener("change", function () { frames = []; measure(true); });
   hero.addEventListener("focusin", function () { if (hero.classList.contains("off")) window.scrollTo(0, start); });

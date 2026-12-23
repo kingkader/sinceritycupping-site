@@ -22,51 +22,6 @@
     window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });
   }
 
-  // Whoever turns the phone, changes the window or makes the letters bigger stays on the line they were reading. Browsers try this themselves, but they hold on to
-  // what stands at the top of the screen, and that is our header. In the film the same moment comes back.
-  // The headings of a .row are no use for this: on a wide screen they stay in view while their texts go by.
-  var lines = all("main h1, main h2, main h3, main p, main li, main dt, main dd, main tr, main summary, footer p, footer li").filter(function (el) { return !(film && film.contains(el)) && !el.matches(".row h2"); });
-  var place = null, at = 0, was = "", rest = 0, turning = false;
-  var size = function () { return root.clientWidth + " " + root.scrollHeight; };
-  var mark = function () {
-    place = null;
-    if (window.scrollY < 40) return;
-    var high = window.innerHeight, head = top.offsetHeight, box = film && film.getBoundingClientRect(), i;
-    at = window.scrollY; was = size();
-    if (box && box.bottom > high / 2) { place = {part: box.top / (box.height - high)}; return; }
-    // The first text that the header does not hide, and the smallest piece of it. Of a long one that runs under the header, the part above counts too.
-    for (i = 0; i < lines.length && (!place || place.line.contains(lines[i])); i++) {
-      box = lines[i].getBoundingClientRect();
-      if (box.height && box.bottom > head + 4) place = {line: lines[i], y: box.top, high: high, part: Math.max(0, (head - box.top) / box.height)};
-    }
-  };
-  var back = function () {
-    turning = false;
-    // Whoever has zoomed in with two fingers looks at one corner of the page. There the browser knows best.
-    if (!place || window.visualViewport && window.visualViewport.scale > 1.01) return;
-    var high = window.innerHeight, line = place.line, box = (line || film).getBoundingClientRect(), want;
-    if (!line) want = place.part * (box.height - high);
-    else if (place.part) want = top.offsetHeight - place.part * box.height;
-    // As far down as before. In a lower window a line from further down would be out of sight, so it moves up with the edge.
-    else want = Math.max(Math.min(place.y, high / 2), place.y * Math.min(1, high / place.high));
-    if (box.height && Math.abs(box.top - want) > (line ? 8 : high / 4)) window.scrollBy(0, box.top - want);
-    at = window.scrollY; was = size();
-  };
-  // In the first frame after the change. An iPhone that is turning takes no notice of what a page asks for later than that.
-  var change = function () { turning = true; requestAnimationFrame(back); };
-  if (top) {
-    window.addEventListener("scroll", function () {
-      if (place && (turning || Math.abs(window.scrollY - at) < 2)) return; // the browser or this script, not the reader
-      place = null; clearTimeout(rest); rest = setTimeout(mark, 150);
-    }, {passive: true});
-    // The toolbar of a phone that folds away changes the window too. Then the page is as wide and as long as before: nothing has moved, so nothing is done.
-    window.addEventListener("resize", function () { if (size() !== was) change(); });
-    // The header grows with the letters, and with nothing that a visitor opens on the page.
-    if (window.ResizeObserver) new ResizeObserver(change).observe(top);
-    // An answer that was opened makes the page longer. That is the reader's own doing.
-    document.addEventListener("toggle", mark, true);
-  }
-
   // The header takes the colour of the sky behind it. Once a page opening starts to slide under it, it gets a plain band, so words never cross words.
   var skies = all("main > :not(.skyline), .skyline > li, .acts, .scene[data-clear], footer"), LINE = 38, waiting = false;
   var look = function () {

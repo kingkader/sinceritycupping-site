@@ -20,7 +20,7 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
     removeAttribute: (name) => { delete attributes[name]; },
     addEventListener: (type, run) => { (heard[type] ??= []).push(run); },
     fire: (type, event = {}) => { for (const run of heard[type] ?? []) run(event); },
-    focus: () => { el.focused += 1; }, matches: () => false,
+    focus: () => { el.focused += 1; },
     getBoundingClientRect: () => { el.measured += 1; return el.box; },
     classList: {
       add: (name) => classes.add(name), remove: (...names) => names.forEach((name) => classes.delete(name)), contains: (name) => classes.has(name),
@@ -32,9 +32,8 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
 };
 
 /** Opens a page with site.js on a chosen day. `one` and `all` answer querySelector and querySelectorAll. */
-const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22", html = element()} = {}) => {
-  const keys = element(), view = element(), frames = [], timers = new Map(), watched = [], win = {addEventListener: view.addEventListener, scrollY: 0, ResizeObserver: true};
-  let timer = 0;
+const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
+  const html = element(), keys = element(), view = element(), frames = [], win = {addEventListener: view.addEventListener, scrollY: 0};
   class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T12:00:00`])); } }
   vm.runInNewContext(read("assets/js/site.js"), {
     document: {
@@ -43,53 +42,8 @@ const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22", html = eleme
       querySelectorAll: (selector) => (selector.startsWith("main >") ? skies : all[selector] ?? []),
     },
     window: win, getComputedStyle: () => ({display: "flex"}), requestAnimationFrame: (run) => frames.push(run), Date: Clock,
-    setTimeout: (run) => { timers.set(timer += 1, run); return timer; }, clearTimeout: (id) => timers.delete(id),
-    ResizeObserver: class { constructor(run) { watched.push(run); } observe() {} },
   });
-  return {
-    html, keys, view, win, frames, draw: () => frames.splice(0).forEach((run) => run()), watch: () => watched.forEach((run) => run()),
-    wait: () => { const due = [...timers.values()]; timers.clear(); due.forEach((run) => run()); },
-  };
-};
-
-/** A page that someone reads: a header, an opening and forty texts, with a picture before every sixth. The narrower the window, the higher the texts and the lower the pictures. With `film`, five screens of film come first. */
-const paper = ({film: playing = false} = {}) => {
-  const now = {wide: 390, high: 844, letters: 1, answer: 0, measured: 0}, moves = [];
-  const text = () => Math.round(now.letters * 40000 / now.wide), opening = () => (playing ? 5 * now.high : 600), start = (n) => opening() + n * text() + Math.floor(n / 6) * Math.round(now.wide / 2) + (n > 14 ? now.answer : 0), long = () => start(40);
-  const box = (from, high) => (now.measured += 1, {top: from - win.scrollY, bottom: from + high - win.scrollY, height: high});
-  const film = element({getBoundingClientRect: () => box(0, 5 * now.high), contains: (part) => part === film, querySelector: () => film});
-  const texts = Array.from({length: 40}, (_, n) => element({getBoundingClientRect: () => box(start(n), text()), contains: (part) => part === texts[n]}));
-  // Texts 10 to 13 stand together in one item of a list, with a picture among them.
-  const item = element({getBoundingClientRect: () => box(start(10), start(13) + text() - start(10)), contains: (part) => part === item || texts.indexOf(part) >= 10 && texts.indexOf(part) <= 13});
-  // On a wide screen the heading of a section stays under the header while its texts go by.
-  const heading = element({getBoundingClientRect: () => ({top: 104, bottom: 140, height: 36}), matches: (selector) => selector === ".row h2", contains: () => false});
-  const live = (values) => Object.defineProperties(element(), Object.fromEntries(Object.entries(values).map(([name, get]) => [name, {get: () => (now.measured += 1, get())}])));
-  const top = live({offsetHeight: () => Math.round(76 * now.letters)}), html = live({clientWidth: () => now.wide, scrollHeight: long});
-  const {win, view, keys, draw, wait, watch} = visit({html, one: {".top": top, ...(playing && {"[data-film]": film})}, all: {"main h1, main h2, main h3, main p, main li, main dt, main dd, main tr, main summary, footer p, footer li": [heading, ...texts.slice(0, 10), item, ...texts.slice(10)]}});
-  const put = (y) => { win.scrollY = Math.max(0, Math.min(long() - now.high, Math.round(y))); };
-  Object.defineProperties(win, {innerWidth: {get: () => now.wide}, innerHeight: {get: () => now.high}});
-  win.scrollBy = (across, down) => { moves.push(down); put(win.scrollY + down); };
-  // A frame of a browser: first it says that the page has moved, then it draws.
-  let said = 0;
-  const frame = () => { if (win.scrollY !== said) { said = win.scrollY; view.fire("scroll"); } draw(); };
-  return {
-    /** What a browser does by itself while a page opens: it reports the size of the header once, and draws. */
-    open() { watch(); frame(); wait(); frame(); return now.measured; },
-    /** The page is loaded again: in its first frame the browser puts the reader back at `y`. */
-    reload(y) { watch(); put(y); frame(); wait(); },
-    zoom(scale) { win.visualViewport = {scale}; },
-    now, moves, y: () => win.scrollY, at: (n) => texts[n].getBoundingClientRect().top, part: () => win.scrollY / (4 * now.high),
-    /** The reader scrolls, and rests or not. */
-    go(y, rest = true) { put(y); frame(); if (rest) wait(); },
-    /** The first text that the header does not hide. */
-    first: () => texts.findIndex((el) => el.getBoundingClientRect().bottom > top.offsetHeight + 4),
-    /** The window gets another size, and the browser pushes the page by `push` of its own accord, right away or a frame later. */
-    turn(wide, high, push = 0, later = 0) { Object.assign(now, {wide, high}); put(win.scrollY + push); view.fire("resize"); frame(); now.early = win.scrollY; if (later) { put(win.scrollY + later); watch(); } frame(); frame(); wait(); },
-    letters(size) { now.letters = size; put(win.scrollY); watch(); frame(); frame(); wait(); },
-    /** A phone's toolbar folds away or comes back. At the end of a scroll that can push the page a little. */
-    toolbar(by, push = 0) { now.high += by; put(win.scrollY + push); view.fire("resize"); frame(); frame(); wait(); },
-    answer(open) { now.answer = open ? 400 : 0; keys.fire("toggle"); frame(); },
-  };
+  return {html, keys, view, win, frames, draw: () => frames.splice(0).forEach((run) => run())};
 };
 
 test("both scripts are free of spelling mistakes that would stop them", () => {
@@ -323,72 +277,24 @@ test("a phone that cannot show the pictures of the film gets the still page, and
   assert.deepEqual([again.plays(), again.asked.length], [false, 0], "the page may not grow and shrink again: that moves its reader each time");
 });
 
-test("whoever has reached the end of the film, or reads below it, keeps their place when its first picture fails or its script comes late; higher up nobody is moved", () => {
+test("whoever has reached the end of the film, or reads below it, keeps their place when the film stops or starts; higher up nobody is moved", () => {
   for (const below of [2500, 80, 0, -844]) {
+    const early = cinema({y: 1234 + below});
+    assert.deepEqual([early.plays(), early.below()], [true, below], `${below}px below the still opening when the script comes and the film starts`);
     const reader = cinema({later: true});
     assert.equal(reader.plays(), true, "it starts, and its first picture is still on the way");
     reader.read(below); reader.fail();
     assert.deepEqual([reader.plays(), reader.below()], [false, below], `${below}px below the film when its first picture fails`);
-    const early = cinema({y: 1234 + below});
-    assert.deepEqual([early.plays(), early.below()], [true, below], `${below}px below the still opening when the script comes and the film starts`);
+    const grown = cinema();
+    grown.watch(); grown.read(below); grown.hero.offsetHeight = 800; grown.watch();
+    assert.deepEqual([grown.plays(), grown.below()], [false, below], `${below}px below the film when bigger letters stop it`);
+    grown.hero.offsetHeight = 300; grown.watch();
+    assert.deepEqual([grown.plays(), grown.below()], [true, below], `${below}px below, and when it starts again`);
   }
+  assert.equal(cinema({y: 60}).y(), 60, "on the first screen when the script comes");
   const higher = cinema({later: true});
   higher.read(-2000); const y = higher.y(); higher.fail();
   assert.deepEqual([higher.plays(), higher.y()], [false, y], "in the middle of the film");
-  assert.equal(cinema({y: 60}).y(), 60, "and on the first screen when the script comes");
-});
-
-test("whoever turns the phone, changes the window or makes the letters bigger stays on the line they were reading", () => {
-  const high = (wide) => Math.round(40000 / wide);
-  // Where a text belongs once the phone is on its side: as far down as before, or nearer if the screen is too low for that. One that has begun to slide under the
-  // header keeps the same part hidden. Anything within 8px is left as it is.
-  const aside = (y) => (y < 76 ? 76 - (76 - y) / high(390) * high(844) : Math.max(Math.min(y, 195), y * 390 / 844)), near = (phone, n, y, tell) => assert.ok(Math.abs(phone.at(n) - y) <= 8, `${tell}: text ${n} belongs at ${Math.round(y)} and is at ${phone.at(n)}`);
-  // Browsers push the page too when its shape changes, each in its own way: not at all, too far down, too far up, or once more a moment later.
-  for (const [push, later] of [[0, 0], [1900, 0], [-1700, 0], [0, 600], [900, -400]]) {
-    for (const from of [60, 200, 640, 1178, 1945, 2600, 3400]) {
-      const phone = paper(), tell = `scrolled ${from}px, the browser adds ${push} and ${later}`;
-      phone.go(from);
-      const n = phone.first(), y = phone.at(n);
-      for (let turns = 1; turns <= 3; turns += 1) {
-        phone.turn(844, 390, push, later); near(phone, n, aside(y), `${tell}, turned`);
-        // An iPhone that is turning takes no notice of what a page asks for later.
-        if (!later) assert.equal(phone.y(), phone.now.early, `${tell}: it is done in the first frame`);
-        phone.turn(390, 844, -push, later); near(phone, n, y, `${tell}, turned back`);
-      }
-      const eyes = paper(); eyes.go(from);
-      for (const size of [1.25, 1.5, 2, 1]) eyes.letters(size);
-      near(eyes, n, y, `${tell}, letters bigger and back`);
-    }
-  }
-  const again = paper();
-  again.reload(2222); const n = again.first(), y = again.at(n);
-  again.turn(844, 390); near(again, n, aside(y), "the page was loaded again, then the phone is turned");
-  const viewer = paper({film: true});
-  viewer.go(.5 * 4 * 844); viewer.turn(844, 390); assert.ok(Math.abs(viewer.part() - .5) < .01, `half way through the film, turned: ${viewer.part()}`);
-  viewer.turn(390, 844); assert.ok(Math.abs(viewer.part() - .5) < .01, `half way through the film, turned back: ${viewer.part()}`);
-  // Whatever stays in view while the page goes by can never be the line that someone reads. Is there something new in this list? Then site.js has to leave it out too.
-  const sticks = [...read("assets/css/style.css").matchAll(/([^{}]+)\{[^{}]*position:(?:sticky|fixed)/g)].map((match) => match[1].trim());
-  assert.deepEqual(sticks, [".js .top", ".run .stage", ".mobile-bar", ".row h2"]);
-  // A page that glides would show its reader the whole way back.
-  assert.doesNotMatch(read("assets/css/style.css"), /[{;]scroll-behavior:(?!auto)/);
-});
-
-test("nobody is moved by anything else: a folding toolbar, an opened answer, a scroll of their own, or a jump to the top", () => {
-  const phone = paper(), still = (what) => assert.deepEqual(phone.moves, [], what);
-  assert.equal(phone.open(), 0, "the page was measured while it was still opening");
-  phone.go(1500);
-  for (const [by, push] of [[86, 0], [-86, 0], [130, 40], [-130, -25]]) phone.toolbar(by, push);
-  still("the toolbar of the phone folds away and comes back: the page is as wide and as long as before");
-  phone.answer(true); phone.toolbar(86, 40);
-  still("an answer is opened, and the scroll after it folds the toolbar");
-  phone.answer(false); phone.toolbar(-86, -40);
-  still("an answer is closed, and the toolbar comes back");
-  phone.go(1900, false); phone.turn(844, 390); still("the phone is turned while the page still moves: then the browser is left alone");
-  phone.go(2600); phone.zoom(2); phone.turn(390, 844); phone.go(2400); still("the reader has zoomed in with two fingers");
-  phone.zoom(1); phone.turn(844, 390); assert.equal(phone.moves.length, 1, "once the reader rests again, the new line counts");
-  const top = paper();
-  top.go(2000); top.go(0); top.turn(844, 390); top.turn(390, 844);
-  assert.deepEqual([top.moves, top.y()], [[], 0], "whoever jumped to the top stays there");
 });
 
 test("the film shows its words one step at a time, and on a phone the Book bar comes once the first two buttons have gone", () => {

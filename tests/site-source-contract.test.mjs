@@ -49,25 +49,15 @@ test("brand home links derive their accessible names from their visible text", (
   }
 });
 
-// Two jobs of this script need to measure the page. look() finds what lies behind the header. mark() and back() keep the reader on their line when the window changes, and
-// size() tells them whether it has. They may do so in a browser frame, or once the reader has scrolled, opened an answer or changed the window. Never straight away while
-// the page opens (tests/site-works.test.mjs runs the script and counts). The menu may ask for one style, and only while it is open and the window changes size.
+// The header has to know what lies behind it, so look() measures that. It may only do so from a browser frame, never straight away while the page opens
+// (tests/site-works.test.mjs runs the script and counts). The menu may ask for one style, and only while it is open and the window changes size.
 test("the script every page runs never forces the browser to measure the page while it opens", () => {
-  let script = read("assets/js/site.js").replace(/^\s*\/\/.*$/gm, "");
-  // Who may measure, and every way to get there.
-  const may = {
-    look: ["requestAnimationFrame(look)"], back: ["requestAnimationFrame(back)"], mark: ["rest = setTimeout(mark, 150)", 'document.addEventListener("toggle", mark, true)'],
-    size: ["if (size() !== was) change()"],
-  };
-  for (const name of Object.keys(may)) {
-    const body = script.match(new RegExp(`\\n {2}var ${name} = function \\(\\) \\{(?:[^\\n]*\\};\\n|[\\s\\S]*?\\n {2}\\};)`))?.[0] ?? "";
-    assert.match(body, /getBoundingClientRect|scrollHeight/, name);
-    script = script.replace(body, "\n");
-  }
-  assert.doesNotMatch(script, /\b(?:offsetTop|offsetHeight|clientHeight|clientWidth|scrollHeight|innerHeight|getBoundingClientRect)\b/, "measuring outside those four");
-  for (const [name, uses] of Object.entries(may)) assert.deepEqual(script.match(new RegExp(`[^;{]*\\b${name}\\b[^;}]*`, "g")).map((use) => use.trim()), uses, `${name}() may only run from here`);
-  assert.match(script, /window\.addEventListener\("resize", function \(\) \{ if \(size\(\) !== was\) change\(\); \}\);/, "the window has changed");
-  assert.match(script, /window\.addEventListener\("scroll", function \(\) \{[^}]*rest = setTimeout\(mark, 150\);\s*\}, \{passive: true\}\);/, "the reader has scrolled");
+  const script = read("assets/js/site.js").replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(script, /\b(?:offsetTop|offsetHeight|clientHeight|scrollHeight|innerHeight)\b/);
+  const look = script.match(/var look = function \(\) \{[\s\S]*?\n {2}\};/)?.[0] ?? "";
+  assert.ok(look.includes("getBoundingClientRect"));
+  assert.doesNotMatch(script.replace(look, ""), /getBoundingClientRect/, "measuring outside look()");
+  assert.deepEqual(script.replace(look, "").match(/[^;{]*\blook\b[^;}]*/g).map((use) => use.trim()), ["requestAnimationFrame(look)"], "look() may only run from a browser frame");
   assert.deepEqual(script.match(/.*getComputedStyle.*/g).map((use) => use.trim()), ['window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });']);
 });
 
@@ -78,5 +68,27 @@ test("each page keeps one inline script, and it only tells the styles that JavaS
     const inline = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
     assert.deepEqual(inline, file === "index.html" ? [js, long] : [js], file);
     assert.doesNotMatch(source, /\son[a-z]+="|href="javascript:/i, `${file}: inline handler`);
+  }
+});
+
+test("a turning Android phone looks through the header to the page, and the header still catches every finger beside one narrow slot", () => {
+  const rule = css.match(/@supports not \(-webkit-touch-callout:none\)\{@media \(pointer:coarse\)\{([\s\S]*?)\n\}\}/)?.[1];
+  assert.ok(rule, "only for touch screens, and not on an iPhone, which keeps the middle of the screen by itself");
+  assert.equal(css.replace(rule, "").match(/\.top[^{},]*\{[^}]*pointer-events/), null, "nowhere else does the header let a finger through");
+  const who = (value) => [...rule.matchAll(/([^{}]+)\{pointer-events:(none|auto)\}/g)].filter((match) => match[2] === value).flatMap((match) => match[1].trim().split(",")).sort();
+  assert.deepEqual(who("none"), [".js .top", ".run .stage"], "Chrome looks through the header, and through the picture of the film to the film as a whole");
+  assert.deepEqual(who("auto"), [".js .top::after", ".js .top>*", ".run .hero:not(.off)"], "buttons and links keep working, and the rest of the header catches a finger");
+  assert.match(rule, /\.js \.top::after\{content:"";position:absolute;inset:0;z-index:-1;clip-path/, "what catches the finger lies behind the buttons");
+  const length = (text, whole) => [...text.replace(/^calc\(|\)$/g, "").matchAll(/(-)?\s*([\d.]+)(%?)/g)].reduce((sum, [, minus, number, share]) => sum + (minus ? -1 : 1) * number * (share ? whole / 100 : 1), 0);
+  const corners = rule.match(/clip-path:polygon\((.*)\)\}/)[1].split(",").map((corner) => corner.match(/calc\([^)]*\)|\S+/g));
+  /** Does the header stand at this point? */
+  const caught = (x, y, width, height) => corners.map(([across, down]) => [length(across, width), length(down, height)])
+    .reduce((inside, [ax, ay], n, all) => { const [bx, by] = all[(n || all.length) - 1]; return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !inside : inside; }, false);
+  for (const width of [320, 344, 353, 360, 375, 390, 393, 412, 430, 600, 667, 740, 768, 800, 844, 851, 915, 932, 1024, 1280]) {
+    const middle = Math.floor(width * .5), further = middle + Math.floor(width * .1);
+    assert.equal(caught(middle, 0, width, 76), false, `${width}px wide: the middle of the top edge`);
+    for (let y = 30; y < 76; y++) assert.equal(caught(further, y, width, 76), false, `${width}px wide: a tenth further right, and ${y}px down`);
+    for (const x of [1, .2 * width, .4 * width, middle, .59 * width - 1, .61 * width + 1, .8 * width, width - 1]) for (const y of [1.5, 20, 40, 60, 75]) assert.equal(caught(x, y, width, 76), true, `${width}px wide: a finger at ${x}, ${y}`);
+    for (const y of [1.5, 20, 27]) assert.equal(caught(further, y, width, 76), true, `${width}px wide: a finger above the slot, ${y}px down`);
   }
 });
