@@ -9,6 +9,8 @@
   var keep = function () { try { history.replaceState({film: still ? "still" : "play"}, ""); } catch (error) { /* the page works without it */ } };
   keep(); window.addEventListener("hashchange", keep);
   if (still) return;
+  // A browser puts a reloaded page back in its place before the film makes the page longer, and would then move along with it. Hold it until that is done.
+  if (past) { root.style.overflowAnchor = "none"; window.addEventListener("load", function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ""; }); }); }); }
 
   var canvas = film.querySelector("canvas"), ctx = canvas.getContext("2d", {alpha: false}), stage = film.querySelector(".stage"), list = film.querySelector(".acts");
   var hero = film.querySelector(".hero"), scrim = film.querySelector(".scrim"), acts = [].slice.call(film.querySelectorAll(".act")), header = document.querySelector(".top"), bar = document.querySelector(".mobile-bar");

@@ -32,9 +32,9 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
 };
 
 /** Opens a page with site.js on a chosen day. `one` and `all` answer querySelector and querySelectorAll. */
-const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
+const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22", time = "12:00"} = {}) => {
   const html = element(), keys = element(), view = element(), frames = [], win = {addEventListener: view.addEventListener, scrollY: 0};
-  class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T12:00:00`])); } }
+  class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T${time}:00`])); } }
   vm.runInNewContext(read("assets/js/site.js"), {
     document: {
       documentElement: html, addEventListener: keys.addEventListener,
@@ -54,10 +54,10 @@ test("both scripts are free of spelling mistakes that would stop them", () => {
 });
 
 test("the phone menu opens, holds the page still behind it, and closes three ways", () => {
-  const button = element({attributes: {"aria-expanded": "false"}}), menu = element(), behind = [element(), element(), element()], word = element({textContent: "Menu"});
-  const {html, keys} = visit({one: {".menu-btn": button, "#menu": menu, ".menu-btn .word": word}, all: {"main, footer, .mobile-bar": behind}});
+  const button = element({attributes: {"aria-expanded": "false"}}), menu = element(), behind = [element(), element(), element(), element()], word = element({textContent: "Menu"});
+  const {html, keys} = visit({one: {".menu-btn": button, "#menu": menu, ".menu-btn .word": word}, all: {".skip, main, footer, .mobile-bar": behind}});
   const state = () => [word.textContent, button.getAttribute("aria-expanded"), menu.classList.contains("open"), html.classList.contains("menu-open"), ...behind.map(({inert}) => inert)];
-  const open = ["Close", "true", true, true, true, true, true], closed = ["Menu", "false", false, false, false, false, false];
+  const open = ["Close", "true", true, true, true, true, true, true], closed = ["Menu", "false", false, false, false, false, false, false];
   button.fire("click");
   assert.deepEqual(state(), open, "a press opens it");
   menu.fire("click", {target: {closest: () => null}});
@@ -98,13 +98,24 @@ test("the header follows the sky behind it, and only measures the page inside a 
 });
 
 test("a first free day shows for three days after it was read, never earlier, later or once it has passed", () => {
-  const shown = (free, checked, day) => { const el = element({dataset: {free, checked}, hidden: true}); visit({all: {"[data-free]": [el]}, day}); return !el.hidden; };
+  /** What the visitor reads. An empty place may never show, and a hidden place may never hold words. */
+  const said = (free, checked, day, time) => {
+    const el = element({dataset: {free, checked, by: "18:00"}, hidden: true});
+    visit({all: {"[data-free]": [el]}, day, time});
+    assert.equal(el.hidden, el.textContent === "", `${day} ${time}: hidden and empty go together`);
+    return el.textContent.replaceAll("\u00a0", " ");
+  };
+  const shown = (...given) => said(...given) !== "";
   assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-22"), true, "the day it was read");
   assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-24"), true, "two days later");
   assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-25"), false, "three days later");
   assert.equal(shown("2026-12-24", "2026-12-22", "2026-12-24"), true, "on the free day itself");
   assert.equal(shown("2026-12-23", "2026-12-22", "2026-12-24"), false, "the day has passed");
   assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-21"), false, "a clock that runs behind");
+  assert.equal(said("2026-12-26", "2026-12-22", "2026-12-22"), "Next available: Sat 26 Dec");
+  assert.equal(said("2027-01-02", "2026-12-31", "2026-12-31"), "Next available: Sat 2 Jan");
+  assert.deepEqual(["09:05", "17:59", "18:00", "23:30"].map((time) => shown("2026-12-24", "2026-12-22", "2026-12-24", time)), [true, true, false, false], "today is no longer named once nobody can come today");
+  assert.equal(shown("2026-12-24", "2026-12-22", "2026-12-23", "23:30"), true, "but tomorrow is, also late in the evening");
 });
 
 test("the sunnah days move on by themselves: passed days fade, the next month takes over, and old lists disappear", () => {
@@ -147,6 +158,21 @@ test("the film never starts, and loads nothing, for people who asked for less mo
   assert.deepEqual(open({hash: "#book"}), [false, 0], "straight to the booking section");
   assert.deepEqual(open({state: {film: "still"}}), [false, 0], "coming back to a page that was still");
   assert.throws(() => open({}), {message: "the film went on"}, "for everyone else it does start");
+});
+
+test("a page that is reloaded, or reached again from Fresha, stays where it was: the browser may not move along while the film makes the page longer", () => {
+  const open = (state) => {
+    const html = element(), heard = {}, frames = [], film = element({querySelector: () => { throw new Error("the film went on"); }});
+    assert.throws(() => vm.runInNewContext(read("assets/js/film.js"), {
+      document: {documentElement: html, querySelector: () => film}, window: {matchMedia: true, addEventListener: (type, run) => { heard[type] = run; }},
+      matchMedia: () => ({matches: false}), navigator: {}, location: {hash: ""}, history: {state, replaceState() {}}, requestAnimationFrame: (run) => frames.push(run),
+    }), {message: "the film went on"});
+    const held = [html.style.overflowAnchor];
+    for (const step of [() => heard.load?.(), () => frames.shift()?.(), () => frames.shift()?.()]) { step(); held.push(html.style.overflowAnchor); }
+    return held;
+  };
+  assert.deepEqual(open({film: "play"}), ["none", "none", "none", ""], "held until two frames after the page is complete, then let go");
+  assert.deepEqual(open(null), [undefined, undefined, undefined, undefined], "a first visit has no place to go back to");
 });
 
 test("an opened folding phone gets the still page, where the whole cup can be seen; phones, tablets and computers keep the film", () => {

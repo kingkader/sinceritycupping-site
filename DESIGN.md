@@ -259,7 +259,7 @@ Aftercare and How to prepare pass from night to morning in bands. The night half
 
 **The One Thin Weight Rule.** The Newsreader file holds one weight, 340. It cannot be made bolder. Emphasis comes from size, or from Atkinson at 650.
 
-**The Whole Words Rule.** Prices, phone numbers, postcodes, hours and "40 minutes" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead. At twice the size on a phone, the clinic's name, the Menu button and the big phone number stop at the width of the screen, and the two prices stand under each other.
+**The Whole Words Rule.** Prices, phone numbers, postcodes, hours and "40 minutes" never break over two lines. Headings are balanced. When a reader makes letters bigger, big headings stop growing on small phones (22.4rem and below) and the sky grows instead. At 19.9rem the two prices stand under each other. At 15.9rem (letters about one and a half times the size on a small phone) the clinic's name, the Menu button and the big phone number stop at the width of the screen, and the hours stand whole under their day. Only at 11.9rem, twice the size on the narrowest phones, may a date or a postcode break at its space, so that no page ever slides sideways.
 
 ## Layout
 
@@ -273,6 +273,8 @@ The common pattern is a heading on the left and words on the right, 5 parts to 7
 
 | Condition | What changes |
 |---|---|
+| up to 11.9rem | twice the size on the narrowest phones: links and dates may break at a space, lists and the foot of the page stand in one column |
+| up to 15.9rem | the name, the Menu button and the big phone number stop at the width of the screen, hours stand under their day |
 | up to 19.9rem | very large letters on a small phone: one column, small icons go |
 | up to 22.4rem | headings stop growing with the letters |
 | up to 24rem | tighter header and buttons |
@@ -342,7 +344,7 @@ Solid, soft and sure: a cup standing on its rim.
 - **Phone bar:** Call, WhatsApp, Book, fixed at the foot below 64rem, at least 3rem high. White, with navy words, a thin line on top and a gold Book button.
 
 ### Person rows
-Name large in Newsreader, then years, reviews and the next free day in small Atkinson, and an arrow. The whole row is the link. From 40.01rem the names stand two by two. The free day shows only while it is true: not in the past, and checked less than 3 days ago.
+Name large in Newsreader, then years, reviews and the next free day in small Atkinson, and an arrow. The whole row is the link. From 40.01rem the names stand two by two. The free day shows only while it is true: not in the past, checked less than 3 days ago, and on the day itself until an hour before closing. The script writes its words, so the plain page never holds an old day.
 
 ### Price rows
 A large price, then what it is and how many minutes, then "See times". The whole row is the link.

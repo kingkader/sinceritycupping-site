@@ -78,7 +78,7 @@ export const plainText = (html) => {
     .replace(/<figcaption>(?=Map data)[\s\S]*?<\/figcaption>/g, "").replace(/<figcaption>/g, "— ")
     .replace(/<p><a\b[^>]*href="(\/[^"]*\.ics)"[^>]*>[\s\S]*?<\/a><\/p>/g, (_, href) => `<p>Calendar file with every date: ${ORIGIN}${href}</p>`)
     // What a page keeps hidden until its day comes is not said here either.
-    .replace(/<span class="free"[\s\S]*?<\/span><\/span>/g, "").replace(/<(\w+)\b[^>]*\shidden(?=[\s>])[^>]*>[\s\S]*?<\/\1>/g, "")
+    .replace(/<(\w+)\b[^>]*\shidden(?=[\s>])[^>]*>[\s\S]*?<\/\1>/g, "")
     .replace(/<a\b[^>]*class="btn[^"]*"[^>]*>[\s\S]*?<\/a>/g, "")
     .replace(/<i class="btn[^"]*">[\s\S]*?<\/i>/g, "").replace(/<div class="go">[\s\S]*?<\/div>/g, "")
     // Rows made of a short bold name and small facts: people, prices, moons, ways to reach us.

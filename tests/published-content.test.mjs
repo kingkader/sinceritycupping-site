@@ -130,18 +130,17 @@ test("the text for AI assistants carries every page's own words, in full", () =>
 
 test("the text for AI assistants never says what a page keeps hidden, and its tables and lists stay whole", () => {
   const full = readFrom(builtRoot, "llms-full.txt");
-  let hidden = 0, compared = 0;
+  let hidden = 0;
   for (const route of routes) for (const [, , words] of mainOf(page(route)).matchAll(/<(em|p|div|li|a|span)\b[^>]*\shidden(?=[\s>])[^>]*>([\s\S]*?)<\/\1>/g)) {
-    const said = visibleText(words);
     hidden += 1;
-    // The moons keep an empty place for "This one has passed". site.js writes it once it is true.
-    if (!said) continue;
-    compared += 1;
-    assert.ok(!full.includes(said), `${route}: hidden on the page but said in llms-full.txt: ${said}`);
+    // A hidden place is empty. site.js writes its words once they are true, so a program that reads the page without styles or scripts never meets them too early or too late.
+    assert.equal(visibleText(words), "", `${route}: words that may not be true stand hidden in the page`);
   }
-  assert.ok(!full.includes("This one has passed"), "a coming date may not say it has passed");
-  assert.ok(hidden >= 9, "the moons and the first free days keep something hidden");
-  assert.ok(compared >= 9, "the first free days have words to compare");
+  assert.ok(hidden >= 21, `only ${hidden} hidden places were found: three moons on two pages and fifteen first free days`);
+  for (const words of ["This one has passed", "Next available"]) {
+    assert.ok(read("assets/js/site.js").includes(words), `site.js no longer writes: ${words}`);
+    for (const [name, text] of [["llms-full.txt", full], ["llms.txt", readFrom(builtRoot, "llms.txt")], ...routes.map((route) => [route, page(route)])]) assert.ok(!text.includes(words), `${name} says too early: ${words}`);
+  }
   const lines = full.split("\n");
   // A table is one block: name row, divider, rows. A blank line inside cuts it in half for the reader.
   const tables = lines.flatMap((line, i) => (/^\|(?:---\|)+$/.test(line) ? [i] : []));

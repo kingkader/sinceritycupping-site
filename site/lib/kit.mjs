@@ -61,9 +61,11 @@ export const shortDate = (iso) => { const p = parts(iso); return `${DAYS[p.w]} $
 export const fullDate = (iso) => { const p = parts(iso); return `${LONG_DAYS[p.w]} ${p.d} ${MONTHS[p.m - 1]} ${p.y}`; };
 export const plainDate = (iso) => { const p = parts(iso); return `${p.d} ${MONTHS[p.m - 1]} ${p.y}`; };
 
-/** Hidden until the script confirms the date is still ahead and the check is fresh. */
+/** An hour before we close on that day. On Fresha the last visit of a day starts 45 minutes before closing. */
+const lastCall = (iso) => { const [hour, minute] = biz.openingHours.find(({day}) => day === LONG_DAYS[parts(iso).w]).closes.split(":").map(Number); return [hour - 1, minute].map((n) => String(n).padStart(2, "0")).join(":"); };
+/** An empty place. site.js writes "Next available: ..." in it while the day is ahead and the check is fresh, so nobody ever reads an old day, with or without styles. */
 export const freeFrom = (id) => (free.firstFree[id]
-  ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" hidden>Next available: <span class="nb">${shortDate(free.firstFree[id])}</span></span>`
+  ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" data-by="${lastCall(free.firstFree[id])}" hidden></span>`
   : "");
 
 const PATHS = {
