@@ -53,6 +53,14 @@ main:focus{outline:0}
 .menu-btn{display:none;align-items:center;gap:.6rem;min-height:2.75rem;padding:.4rem .2rem;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .lines{width:1.35rem;height:.6rem;border-block:1.5px solid currentColor;transition:height .3s var(--ease)}[aria-expanded=true] .lines{position:relative;border-block:0}[aria-expanded=true] .lines::before,[aria-expanded=true] .lines::after{content:"";position:absolute;inset:50% 0 auto;border-top:1.5px solid currentColor;transform:rotate(45deg)}[aria-expanded=true] .lines::after{transform:rotate(-45deg)}
 .top.solid[data-sky]{background:var(--tint,var(--day))}.top.solid[data-sky=night]{background:var(--tint,var(--night))}
+/* When an Android phone is turned, Chrome keeps one thing in its place: what stands in the middle of the top edge, or, if that is a big thing, what stands a tenth of the
+   screen further right and down. That was always this header, so the reader lost their line. The header still catches every finger, except in its highest row of
+   pixels and in a slot of three pixels. There Chrome sees the page. In the film it sees the film as a whole, and the same moment comes back. An iPhone looks at the
+   middle of the screen and needs none of this. */
+@supports not (-webkit-touch-callout:none){@media (pointer:coarse){
+  .js .top,.run .stage{pointer-events:none}.js .top>*,.js .top::after,.run .hero:not(.off){pointer-events:auto}
+  .js .top::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 1px,100% 1px,100% 100%,calc(60% + 1px) 100%,calc(60% + 1px) 28px,calc(60% - 2px) 28px,calc(60% - 2px) 100%,0 100%)}
+}}
 
 /* The film: one clear cup, from night to morning. */
 /* Browsers remember a reader's place by an element near it. In the film everything stands still on the screen, so there only the scroll itself may count. This never

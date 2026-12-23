@@ -70,3 +70,25 @@ test("each page keeps one inline script, and it only tells the styles that JavaS
     assert.doesNotMatch(source, /\son[a-z]+="|href="javascript:/i, `${file}: inline handler`);
   }
 });
+
+test("a turning Android phone looks through the header to the page, and the header still catches every finger beside one narrow slot", () => {
+  const rule = css.match(/@supports not \(-webkit-touch-callout:none\)\{@media \(pointer:coarse\)\{([\s\S]*?)\n\}\}/)?.[1];
+  assert.ok(rule, "only for touch screens, and not on an iPhone, which keeps the middle of the screen by itself");
+  assert.equal(css.replace(rule, "").match(/\.top[^{},]*\{[^}]*pointer-events/), null, "nowhere else does the header let a finger through");
+  const who = (value) => [...rule.matchAll(/([^{}]+)\{pointer-events:(none|auto)\}/g)].filter((match) => match[2] === value).flatMap((match) => match[1].trim().split(",")).sort();
+  assert.deepEqual(who("none"), [".js .top", ".run .stage"], "Chrome looks through the header, and through the picture of the film to the film as a whole");
+  assert.deepEqual(who("auto"), [".js .top::after", ".js .top>*", ".run .hero:not(.off)"], "buttons and links keep working, and the rest of the header catches a finger");
+  assert.match(rule, /\.js \.top::after\{content:"";position:absolute;inset:0;z-index:-1;clip-path/, "what catches the finger lies behind the buttons");
+  const length = (text, whole) => [...text.replace(/^calc\(|\)$/g, "").matchAll(/(-)?\s*([\d.]+)(%?)/g)].reduce((sum, [, minus, number, share]) => sum + (minus ? -1 : 1) * number * (share ? whole / 100 : 1), 0);
+  const corners = rule.match(/clip-path:polygon\((.*)\)\}/)[1].split(",").map((corner) => corner.match(/calc\([^)]*\)|\S+/g));
+  /** Does the header stand at this point? */
+  const caught = (x, y, width, height) => corners.map(([across, down]) => [length(across, width), length(down, height)])
+    .reduce((inside, [ax, ay], n, all) => { const [bx, by] = all[(n || all.length) - 1]; return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !inside : inside; }, false);
+  for (const width of [320, 344, 353, 360, 375, 390, 393, 412, 430, 600, 667, 740, 768, 800, 844, 851, 915, 932, 1024, 1280]) {
+    const middle = Math.floor(width * .5), further = middle + Math.floor(width * .1);
+    assert.equal(caught(middle, 0, width, 76), false, `${width}px wide: the middle of the top edge`);
+    for (let y = 30; y < 76; y++) assert.equal(caught(further, y, width, 76), false, `${width}px wide: a tenth further right, and ${y}px down`);
+    for (const x of [1, .2 * width, .4 * width, middle, .59 * width - 1, .61 * width + 1, .8 * width, width - 1]) for (const y of [1.5, 20, 40, 60, 75]) assert.equal(caught(x, y, width, 76), true, `${width}px wide: a finger at ${x}, ${y}`);
+    for (const y of [1.5, 20, 27]) assert.equal(caught(further, y, width, 76), true, `${width}px wide: a finger above the slot, ${y}px down`);
+  }
+});

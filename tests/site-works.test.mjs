@@ -237,22 +237,25 @@ test("an opened folding phone gets the still page, where the whole cup can be se
   }
 });
 
-/** The home page and its film on one screen. `state` and `hash` are what the browser's history holds. The pictures arrive at once, or never when `broken`. */
-const cinema = ({state = null, hash = "", width = 390, height = 844, broken = false} = {}) => {
-  const heard = {}, asked = [], turned = [], watched = [], sized = (more) => element({offsetTop: 90, offsetHeight: 300, clientHeight: height, ...more});
+/** The home page and its film on one screen. `state` and `hash` are what the browser's history holds, `y` is how far someone had scrolled before the script came. The pictures arrive at once, or never when `broken`. With `later` the first one waits until `fail` is called. */
+const cinema = ({state = null, hash = "", width = 390, height = 844, y = 0, broken = false, later = false} = {}) => {
+  const heard = {}, asked = [], turned = [], watched = [], waiting = [], sized = (more) => element({offsetTop: 90, offsetHeight: 300, clientHeight: height, ...more});
   const hero = sized(), acts = [1, 2, 3, 4].map(() => sized()), bar = sized({offsetHeight: 70}), top = sized({offsetHeight: 76});
   const parts = {canvas: sized({getContext: () => ({drawImage() {}}), offsetHeight: height, box: {top: 0, width, height}}), ".stage": sized({offsetHeight: height}), ".acts": sized(), ".hero": hero, ".scrim": sized()};
-  const win = {matchMedia: true, ResizeObserver: true, innerWidth: width, innerHeight: height, scrollY: 0, addEventListener: (type, run) => { heard[type] = run; }, dispatchEvent() {}};
+  const win = {matchMedia: true, ResizeObserver: true, innerWidth: width, innerHeight: height, scrollY: y, addEventListener: (type, run) => { heard[type] = run; }, dispatchEvent() {}};
   const film = sized({offsetHeight: 5 * height, querySelector: (name) => parts[name], querySelectorAll: () => acts});
-  film.getBoundingClientRect = () => ({top: -win.scrollY, height: 1234});
+  // The film is five screens long, the still page 1234px.
+  film.getBoundingClientRect = () => { const long = film.classList.contains("run") ? 5 * height : 1234; return {top: -win.scrollY, height: long, bottom: long - win.scrollY}; };
+  win.scrollBy = (across, down) => { win.scrollY += down; };
   const history = {state, replaceState(next) { this.state = next; }}, location = {hash};
   vm.runInNewContext(read("assets/js/film.js"), {
     document: {documentElement: element(), querySelector: (name) => ({"[data-film]": film, ".mobile-bar": bar, ".top": top})[name] ?? null}, window: win, history, location,
     matchMedia: (query) => ({get matches() { return query.includes("aspect-ratio") && win.innerWidth <= win.innerHeight; }, addEventListener: (type, run) => turned.push(run)}), getComputedStyle: () => ({display: "flex"}),
     navigator: {}, performance: {now: () => 0}, requestAnimationFrame() {}, Event: class {}, ResizeObserver: class { constructor(run) { watched.push(run); } observe() {} },
-    Image: class { set src(address) { asked.push(address); if (broken) this.onerror(); else this.onload(); } },
+    Image: class { set src(address) { asked.push(address); if (later) waiting.push(this); else if (broken) this.onerror(); else this.onload(); } },
   });
   return {
+    fail: () => waiting.shift().onerror(), read: (below) => { win.scrollY = film.getBoundingClientRect().bottom + win.scrollY + below; }, below: () => 0 - film.getBoundingClientRect().bottom, y: () => win.scrollY,
     asked, history, location, hero, heard, plays: () => film.classList.contains("run"), watch: () => watched.forEach((run) => run()),
     turn(wide, tall) { win.innerWidth = wide; win.innerHeight = tall; turned.forEach((run) => run()); },
     at(p) { win.scrollY = p * 4 * height; heard.scroll(); return {hero: !hero.classList.contains("off"), step: acts.flatMap((act, n) => (act.classList.contains("on") ? [n + 1] : [])), bar: !bar.classList.contains("away")}; },
@@ -272,6 +275,26 @@ test("a phone that cannot show the pictures of the film gets the still page, and
   assert.deepEqual([old.plays(), old.asked.length, old.history.state?.film], [false, 1, "still"]);
   const again = cinema({state: old.history.state, broken: true});
   assert.deepEqual([again.plays(), again.asked.length], [false, 0], "the page may not grow and shrink again: that moves its reader each time");
+});
+
+test("whoever has reached the end of the film, or reads below it, keeps their place when the film stops or starts; higher up nobody is moved", () => {
+  for (const below of [2500, 80, 0, -844]) {
+    const early = cinema({y: 1234 + below});
+    assert.deepEqual([early.plays(), early.below()], [true, below], `${below}px below the still opening when the script comes and the film starts`);
+    const reader = cinema({later: true});
+    assert.equal(reader.plays(), true, "it starts, and its first picture is still on the way");
+    reader.read(below); reader.fail();
+    assert.deepEqual([reader.plays(), reader.below()], [false, below], `${below}px below the film when its first picture fails`);
+    const grown = cinema();
+    grown.watch(); grown.read(below); grown.hero.offsetHeight = 800; grown.watch();
+    assert.deepEqual([grown.plays(), grown.below()], [false, below], `${below}px below the film when bigger letters stop it`);
+    grown.hero.offsetHeight = 300; grown.watch();
+    assert.deepEqual([grown.plays(), grown.below()], [true, below], `${below}px below, and when it starts again`);
+  }
+  assert.equal(cinema({y: 60}).y(), 60, "on the first screen when the script comes");
+  const higher = cinema({later: true});
+  higher.read(-2000); const y = higher.y(); higher.fail();
+  assert.deepEqual([higher.plays(), higher.y()], [false, y], "in the middle of the film");
 });
 
 test("the film shows its words one step at a time, and on a phone the Book bar comes once the first two buttons have gone", () => {
