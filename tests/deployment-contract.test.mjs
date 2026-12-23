@@ -184,7 +184,7 @@ function served(headers, address) {
   return got;
 }
 
-test("an old style or script file never stays under a new address for more than five minutes", () => {
+test("an old style or script file under a new address is asked for again after five minutes, not after seven days", () => {
   const headers = read("_headers"), life = (address) => served(headers, address).get("cache-control");
   for (const folder of ["css", "js"]) for (const name of fs.readdirSync(path.join(root, "assets", folder))) {
     assert.equal(life(`/assets/${folder}/${name}`), "public, max-age=300, stale-while-revalidate=86400", name);

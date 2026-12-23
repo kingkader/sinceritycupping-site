@@ -87,7 +87,7 @@
       var n = order.shift(), image = new Image(); sent++; image.n = n; image.decoding = "async";
       image.onload = function () { image.ok = true; mine[n] = image; drawn = -1; if (mine !== frames) return; wake(); next(); if (n === 0) { next(); next(); next(); } };
       // Older phones cannot show these pictures. The next reload does not try again: the page would grow and shrink, and move its reader, every time.
-      image.onerror = function () { if (n === 0) { broken = still = true; leave(); } else next(); };
+      image.onerror = function () { if (n === 0) { var edge = film.getBoundingClientRect().bottom; broken = still = true; leave(); hold(edge); } else next(); };
       image.src = "/assets/img/reel/" + kind + "-" + (n < 10 ? "0" : "") + n + ".avif";
     };
     release = function () { var waiting = parked; parked = 0; while (waiting-- > 0) next(); };
@@ -107,6 +107,12 @@
     film.removeAttribute("data-light"); film.dataset.sky = "night"; keep();
     window.dispatchEvent(new Event("scroll"));
   }
+  /** The film and the still page differ in length. Whoever is at the end of them, or reads further down, keeps their place when one takes the place of the other. */
+  function hold(edge) {
+    var moved = film.getBoundingClientRect().bottom - edge;
+    if (edge > window.innerHeight || !moved) return;
+    try { window.scrollBy({top: moved, behavior: "instant"}); } catch (error) { window.scrollBy(0, moved); } // an old browser wants two numbers
+  }
   function size() {
     var ratio = Math.min(window.devicePixelRatio || 1, 2), box = canvas.getBoundingClientRect(), W = Math.round(box.width * ratio), H = Math.round(box.height * ratio);
     if (canvas.width !== W) canvas.width = W; if (canvas.height !== H) canvas.height = H;
@@ -119,6 +125,7 @@
     var changed = always === true || window.innerWidth !== seen[0] || Math.abs(window.innerHeight - seen[1]) > 150;
     if (changed) {
       seen = [window.innerWidth, window.innerHeight];
+      var edge = film.getBoundingClientRect().bottom;
       // To try it may not change the length of the page: where the film does not fit, a reader further down would be moved for nothing.
       if (!playing) { film.style.height = film.getBoundingClientRect().height + "px"; enter(); }
       var fit = fits(); film.style.height = "";
@@ -126,7 +133,9 @@
       // again, once: a browser may say "ready" while one is still on its way, and waiting anew each time would freeze the page.
       if (late === null) { late = !!document.fonts && document.fonts.status === "loading"; if (late) document.fonts.ready.then(function () { late = false; measure(true); }); }
       if (late && past) fit = past === "play";
-      if (!fit) { leave(); return; }
+      if (!fit) leave();
+      hold(edge);
+      if (!fit) return;
       if (!frames.length) load();
       keep();
     }
