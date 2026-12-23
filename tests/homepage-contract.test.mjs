@@ -163,17 +163,12 @@ test("the film respects people who want less motion or less data, and everyone e
   for (const frame of ["00", "11", "14", "27"]) assert.ok(steps.includes(`/assets/img/act-${frame}.webp`), `no still picture for step ${frame}`);
 });
 
-test("first free days stay hidden until the visitor's own date proves them true", () => {
-  const script = read("assets/js/site.js");
-  const {firstFree, checked} = data("availability");
-  const shown = [...home.matchAll(/<span class="free" data-free="([^"]+)" data-checked="([^"]+)" data-by="([^"]+)" hidden><\/span>/g)].map(([, date, on, by]) => [date, on, by]);
-  assert.equal((home.match(/class="free"/g) ?? []).length, shown.length, "a free day is visible without a check");
-  assert.deepEqual(new Set(shown.map(([date]) => date)), new Set(Object.values(firstFree)));
-  assert.ok(shown.every(([, on]) => on === checked));
-  // On the day itself it goes an hour before the clinic closes. The weekend closes later than the week.
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], closes = Object.fromEntries(data("business").openingHours.map((row) => [row.day, row.closes]));
-  const minutes = (time) => time.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
-  for (const [date, , by] of shown) assert.equal(minutes(by), minutes(closes[days[new Date(`${date}T12:00:00Z`).getUTCDay()]]) - 60, date);
-  assert.match(script, /el\.dataset\.free >= today && age >= 0 && age < 3/, "a free day may be shown for three days after it was read, no longer");
-  assert.match(script, /if \(!next\) \{ box\.hidden = true; return; \}/, "when the list of sunnah days runs out, old dates must go");
+test("no page names a free day: these days change from hour to hour, so only Fresha shows them", () => {
+  assert.ok(!fs.existsSync(path.join(root, "data/availability.json")), "a list of free days is back in the data");
+  const others = ["assets/js/site.js", "assets/js/film.js", "assets/css/style.css", "llms.txt", "llms-full.txt"].map((file) => ({file, source: read(file)}));
+  for (const {file, source} of [...everyPage(), ...others]) assert.doesNotMatch(source, /Next available|data-free|data-checked|dataset\.free|class="free"|\.free\b/i, file);
+});
+
+test("when the list of sunnah days runs out, no old date stays", () => {
+  assert.match(read("assets/js/site.js"), /if \(!next\) \{ box\.hidden = true; return; \}/, "when the list of sunnah days runs out, old dates must go");
 });

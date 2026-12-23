@@ -32,9 +32,9 @@ const element = ({attributes = {}, dataset = {}, ...more} = {}) => {
 };
 
 /** Opens a page with site.js on a chosen day. `one` and `all` answer querySelector and querySelectorAll. */
-const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22", time = "12:00"} = {}) => {
+const visit = ({one = {}, all = {}, skies = [], day = "2026-12-22"} = {}) => {
   const html = element(), keys = element(), view = element(), frames = [], win = {addEventListener: view.addEventListener, scrollY: 0};
-  class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T${time}:00`])); } }
+  class Clock extends Date { constructor(...given) { super(...(given.length ? given : [`${day}T12:00:00`])); } }
   vm.runInNewContext(read("assets/js/site.js"), {
     document: {
       documentElement: html, addEventListener: keys.addEventListener,
@@ -123,28 +123,6 @@ test("over the sunrise at the foot of the still opening the header is light, als
   for (const edge of [140, 600]) assert.deepEqual(header(edge), ["night", true, "#060817"], `${edge}px down: here the sky behind it is still dark`);
   film.classList.add("run"); film.dataset.light = "night";
   assert.deepEqual(header(1200).slice(0, 2), ["night", false], "while the film plays, there is no band over it");
-});
-
-test("a first free day shows for three days after it was read, never earlier, later or once it has passed", () => {
-  /** What the visitor reads. An empty place may never show, and a hidden place may never hold words. */
-  const said = (free, checked, day, time) => {
-    const el = element({dataset: {free, checked, by: "18:00"}, hidden: true});
-    visit({all: {"[data-free]": [el]}, day, time});
-    assert.equal(el.hidden, el.textContent === "", `${day} ${time}: hidden and empty go together`);
-    assert.match(el.textContent, /^(?:Next available: \w{3}\u00a0\d{1,2}\u00a0\w{3})?$/, "a date may not break over two lines, so its spaces are fixed ones");
-    return el.textContent.replaceAll("\u00a0", " ");
-  };
-  const shown = (...given) => said(...given) !== "";
-  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-22"), true, "the day it was read");
-  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-24"), true, "two days later");
-  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-25"), false, "three days later");
-  assert.equal(shown("2026-12-24", "2026-12-22", "2026-12-24"), true, "on the free day itself");
-  assert.equal(shown("2026-12-23", "2026-12-22", "2026-12-24"), false, "the day has passed");
-  assert.equal(shown("2026-12-26", "2026-12-22", "2026-12-21"), false, "a clock that runs behind");
-  assert.equal(said("2026-12-26", "2026-12-22", "2026-12-22"), "Next available: Sat 26 Dec");
-  assert.equal(said("2027-01-02", "2026-12-31", "2026-12-31"), "Next available: Sat 2 Jan");
-  assert.deepEqual(["09:05", "17:59", "18:00", "23:30"].map((time) => shown("2026-12-24", "2026-12-22", "2026-12-24", time)), [true, true, false, false], "today is no longer named once nobody can come today");
-  assert.equal(shown("2026-12-24", "2026-12-22", "2026-12-23", "23:30"), true, "but tomorrow is, also late in the evening");
 });
 
 test("the sunnah days move on by themselves: passed days fade, the next month takes over, and old lists disappear", () => {
@@ -381,17 +359,6 @@ test("every date in data/ is a real day", () => {
   };
   for (const name of fs.readdirSync(path.join(root, "data")).filter((file) => file.endsWith(".json"))) walk(JSON.parse(read(`data/${name}`)), name);
   assert.ok(checked >= 60, `only ${checked} dates were found`);
-});
-
-test("a first free day is never before the day it was read, and never a day on which the clinic is shut", () => {
-  const {checked, firstFree} = data("availability"), {closedDates, openingHours, practitioners} = data("business");
-  for (const [id, day] of Object.entries(firstFree)) {
-    const weekday = new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", {weekday: "long", timeZone: "UTC"});
-    assert.ok(practitioners.some((person) => person.id === id), `${id} is not in the team`);
-    assert.ok(day >= checked, `${id}: ${day} was already over when it was read on ${checked}`);
-    assert.ok(!closedDates.includes(day), `${id}: we are shut on ${day}`);
-    assert.ok(openingHours.some((hours) => hours.day === weekday), `${id}: we are shut on ${weekday}s`);
-  }
 });
 
 test("nobody can pay without reading that skin is cut, that blood is drawn and that they may not eat", () => {

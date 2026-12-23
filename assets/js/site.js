@@ -1,4 +1,4 @@
-// The menu, the header, the first free days and the coming sunnah days, on every page. Caches ask for this file again after five minutes, see _headers.
+// The menu, the header and the coming sunnah days, on every page. Caches ask for this file again after five minutes, see _headers.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -48,18 +48,12 @@
   // "sky" comes from film.js, when its picture turns from night to day or back.
   if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); window.addEventListener("sky", soon); soon(); }
 
-  // Dates: show a first free day only while it is true, and move the sunnah days forward by themselves.
+  // The sunnah days move forward by themselves.
   var now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()), clock = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
   // Written by hand, so a date looks the same here as in the printed page. (Browsers disagree about "Sep" and "Sept".)
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var say = function (iso) { var day = new Date(iso + "T12:00:00Z"); return DAYS[day.getUTCDay()] + " " + day.getUTCDate() + " " + MONTHS[day.getUTCMonth()]; };
-  // These words too are written only while they are true. "Today" goes an hour before we close, when the last visit of the day is about to start.
-  all("[data-free]").forEach(function (el) {
-    var age = (new Date(today) - new Date(el.dataset.checked)) / 864e5;
-    if (el.dataset.free === today && clock >= el.dataset.by) return;
-    if (el.dataset.free >= today && age >= 0 && age < 3) { el.textContent = "Next available: " + say(el.dataset.free).replace(/ /g, "\u00a0"); el.hidden = false; }
-  });
   all("[data-sunnah]").forEach(function (box) {
     var next = JSON.parse(box.dataset.sunnah).filter(function (row) { return row[3] >= today; })[0];
     if (!next) { box.hidden = true; return; }

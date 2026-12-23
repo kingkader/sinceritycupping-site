@@ -1,5 +1,5 @@
 import {companyLine} from "../lib/layout.mjs";
-import {biz, reviews, names, book, ext, link, freeFrom} from "../lib/kit.mjs";
+import {biz, reviews, names, book, ext, link} from "../lib/kit.mjs";
 import {opening, row, list, reviewsRead, closing, next} from "../lib/parts.mjs";
 
 const words = {
@@ -12,7 +12,7 @@ const words = {
 const one = (p) => `<section class="one" id="${p.id}"><h2>${p.name.replace(/^(Sister|Brother) /, "").replace(" ", " <wbr>")}</h2><div>
 <p class="years"><b>${p.years}</b> years’ experience. For ${p.servesAudience.toLowerCase()}.</p>
 ${words[p.id].map((t) => `<p>${t}</p>`).join("")}
-<p>${ext(book(p.servesAudience === "Women" ? "women-10" : "men-10", p.id), `See times with ${p.short}`, "btn")}${freeFrom(p.id)}</p></div></section>`;
+<p>${ext(book(p.servesAudience === "Women" ? "women-10" : "men-10", p.id), `See times with ${p.short}`, "btn")}</p></div></section>`;
 export default {
   route: "/about/", file: "about/index.html", crumb: "Our team", sky: "night", theme: "#2f2b6b", schemaType: "AboutPage",
   title: "Our Hijama Practitioners in Streatham | Women and men",

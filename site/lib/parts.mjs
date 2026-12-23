@@ -1,7 +1,7 @@
 // Building blocks shared by several pages.
 import fs from "node:fs";
 import path from "node:path";
-import {biz, wet, full, reviews, sunnah, person, service_, book, freeFrom, shortDate, fullDate, plainDate, esc, icon, ext, link, wa, root} from "./kit.mjs";
+import {biz, wet, full, reviews, sunnah, person, service_, book, shortDate, fullDate, plainDate, esc, icon, ext, link, wa, root} from "./kit.mjs";
 
 export const picture = ({name, tall, alt = "", w, h, tw, th, lazy = true, cls = "", sizes = "100vw"}) => `<picture${cls ? ` class="${cls}"` : ""}>
 ${tall ? `<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/${tall}.avif" width="${tw}" height="${th}">
@@ -20,7 +20,7 @@ export const opensFresha = `<p class="opens">Opens Fresha, our booking page. It 
 export const stars = (id) => (reviews[id] ? `${reviews[id].score} from ${reviews[id].count} reviews` : "");
 const who = (id, serviceId) => {
   const p = person(id);
-  return `<li><a href="${book(serviceId, id)}" rel="noopener"><b><span class="sr">See times with </span>${p.short}</b><span class="bits"><span>${p.years} years’ experience</span>${stars(id) ? `<span>${stars(id)}</span>` : ""}${freeFrom(id)}</span>${icon("arrow")}</a></li>`;
+  return `<li><a href="${book(serviceId, id)}" rel="noopener"><b><span class="sr">See times with </span>${p.short}</b><span class="bits"><span>${p.years} years’ experience</span>${stars(id) ? `<span>${stars(id)}</span>` : ""}</span>${icon("arrow")}</a></li>`;
 };
 const team = (audience) => biz.practitioners.filter((p) => p.servesAudience === audience).map((p) => p.id);
 export const people = (audience) => `<ul class="who">${team(audience).map((id) => who(id, `${audience === "Women" ? "women" : "men"}-10`)).join("")}</ul>`;

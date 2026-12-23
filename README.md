@@ -30,7 +30,7 @@ npm run check:dist
 | The day we are closed | `data/business.json`: `closedDates` | It feeds the footer, Find us, the schema and the text files. A test allows 25 December and no other day: that is the owner's rule. After each 25 December, take out the date that has passed and add 25 December of the year after next |
 | A review count | `data/reviews.json` | Read all three on Google and Fresha first. Then change the numbers and the one `checked` date together. Exact numbers only. Keep the quote marks round a score: `"5.0"` |
 | A picture or a font | `assets/img/`, `assets/fonts/` | It needs a new file name. See "Changing a picture or a font" below |
-| "Next available" days | `data/availability.json` | Change `checked` too. They show on that day and the next two days, then they hide themselves |
+| Free days of a person | Nowhere on this site | Only Fresha shows them. They change from hour to hour, so the owner took them off the pages (23 December 2026). A test keeps them away |
 | Sunnah days | `data/sunnah-days.json` | Each December, not earlier, add the next year and take out the months that have passed. Keep at least 12 months. The page title takes its year from the last date, and the line about Ramadan takes the first Ramadan in the list. A test compares every date with the Umm al-Qura calendar |
 | Buses, trains, journey times | `data/journeys.json` | From the Transport for London journey planner. The day and time we asked for is typed in `site/pages/areas.mjs` |
 | Words on a page | `site/pages/` | Then set the date of that page |

@@ -136,9 +136,9 @@ test("the text for AI assistants never says what a page keeps hidden, and its ta
     // A hidden place is empty. site.js writes its words once they are true, so a program that reads the page without styles or scripts never meets them too early or too late.
     assert.equal(visibleText(words), "", `${route}: words that may not be true stand hidden in the page`);
   }
-  assert.ok(hidden >= 21, `only ${hidden} hidden places were found: three moons on two pages and fifteen first free days`);
+  assert.ok(hidden >= 6, `only ${hidden} hidden places were found: three moons on two pages`);
+  assert.ok(read("assets/js/site.js").includes("This one has passed"), "site.js no longer says that a day has passed");
   for (const words of ["This one has passed", "Next available"]) {
-    assert.ok(read("assets/js/site.js").includes(words), `site.js no longer writes: ${words}`);
     for (const [name, text] of [["llms-full.txt", full], ["llms.txt", readFrom(builtRoot, "llms.txt")], ...routes.map((route) => [route, page(route)])]) assert.ok(!text.includes(words), `${name} says too early: ${words}`);
   }
   const lines = full.split("\n");

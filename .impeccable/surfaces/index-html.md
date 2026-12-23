@@ -15,7 +15,7 @@ THESIS: The page is one full day. It opens at night with the moon seen through o
 
 OWN-WORLD: A real sky, from night (#060817) through cobalt, violet and rose to a pale blue-white morning (#ffffff to #f1f5ff), then dusk and night again. One object: a clear, bell-shaped cup in the shape of the clinic's own logo. One circle everywhere: moon, cup mouth, map pin. Newsreader at display size for the voice, Atkinson Hyperlegible Next for everything you read. Night buttons are moon-cream, day buttons are navy, and both have the cup's dome.
 
-STORY: Price, reviews and two Book buttons on the first screen. Then what happens, one step at a time, including the blood. Then "Women see women. Men see men.": the soonest time, or a person by name with their years, reviews and first free day. Then what others say, new cups every time, the questions people ask, full body, the sunnah days as real moon shapes, where we are, and a last chance to book.
+STORY: Price, reviews and two Book buttons on the first screen. Then what happens, one step at a time, including the blood. Then "Women see women. Men see men.": the soonest time, or a person by name with their years and reviews. Then what others say, new cups every time, the questions people ask, full body, the sunnah days as real moon shapes, where we are, and a last chance to book.
 
 FIRST VIEWPORT: 390x844: H1 over the night sky, the plain line "Hijama (wet cupping) in Streatham, South London", one dated review number, Book for women and Book for men side by side with price and minutes, then the cup and the moon.
 

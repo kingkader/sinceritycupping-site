@@ -43,7 +43,7 @@ const LIMITED = [[".brand", "font-size"], [".menu-btn", "font-size"], [".lines",
 const NARROWEST = [
   ...[".nb", ".menu a", ".proof a", ".moons time", 'a[href^="tel:"]'].map((selector) => [selector, "white-space", "normal"]),
   ...[".foot-in", ".list.two", ".prose ul"].map((selector) => [selector, "grid-template-columns", "minmax(0,1fr)"]),
-  [".list li", "padding-left", "0"], [".list li::before", "display", "none"], [".one .btn", "margin-right", "0"], [".reach .ico", "width", "1rem"], [".reach .ico", "height", "1rem"], ["summary", "gap", ".6rem"],
+  [".list li", "padding-left", "0"], [".list li::before", "display", "none"], [".reach .ico", "width", "1rem"], [".reach .ico", "height", "1rem"], ["summary", "gap", ".6rem"],
 ];
 const HOURS = [[".hours td", "white-space"], [".hours td", "display"], [".hours th", "display"], [".hours thead", "position"]];
 
@@ -80,6 +80,8 @@ test("at twice the size they stop at the width of the screen, so nothing slides 
     assert.equal(styled(selector, property, rem(pixels, 200)), value, `${selector} on a ${pixels}px phone at 200%: a word or a line that cannot break is cut, or wider than the screen`);
     assert.notEqual(styled(selector, property, rem(390, 125)), value, `${selector}: only then`);
   }
+  // On the narrowest of these phones a name fills the button of its person, and the button fills the screen.
+  assert.deepEqual(rules.filter(({selectors, body}) => selectors.some((one) => /^(?:\.one )?\.btn$/.test(one)) && /(?:^|;)\s*margin/.test(body)), [], "a margin beside the button on the team page would push it past the edge");
 });
 
 test("opening hours are never cut in two: they stand beside their day, or whole under it", () => {

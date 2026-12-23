@@ -198,7 +198,7 @@ A night-to-morning sky with two voices: moon-cream on the dark and navy on the l
 - **Night Navy** (#0e1538): body text, headings and heavy lines by day, and the words on every button.
 
 ### Secondary
-- **Cobalt Link** (#2338a6): links, arrows, icons, the next free day, the street number, list marks and the focus ring on light grounds.
+- **Cobalt Link** (#2338a6): links, arrows, icons, the street number, list marks and the focus ring on light grounds.
 
 ### Tertiary
 - **First Sun** (#ffb454): the ground of every button, the focus ring on night, and the ground behind selected text. Nothing else. A button under the pointer turns **Lit Sun** (#ffc87f).
@@ -344,7 +344,7 @@ Solid, soft and sure: a cup standing on its rim.
 - **Phone bar:** Call, WhatsApp, Book, fixed at the foot below 64rem, at least 3rem high. White, with navy words, a thin line on top and a gold Book button.
 
 ### Person rows
-Name large in Newsreader, then years, reviews and the next free day in small Atkinson, and an arrow. The whole row is the link. From 40.01rem the names stand two by two. The free day shows only while it is true: not in the past, checked less than 3 days ago, and on the day itself until an hour before closing. The script writes its words, so the plain page never holds an old day.
+Name large in Newsreader, then years and reviews in small Atkinson, and an arrow. The whole row is the link. From 40.01rem the names stand two by two. Free days are not named here: they change from hour to hour, and only Fresha knows them.
 
 ### Price rows
 A large price, then what it is and how many minutes, then "See times". The whole row is the link.

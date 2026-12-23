@@ -7,7 +7,6 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const json = (name) => JSON.parse(fs.readFileSync(path.join(root, "data", name), "utf8"));
 export const biz = json("business.json");
 export const reviews = json("reviews.json");
-export const free = json("availability.json");
 export const sunnah = json("sunnah-days.json");
 /** Buses, trains and journey times, read from Transport for London. */
 export const travel = json("journeys.json");
@@ -60,18 +59,6 @@ const parts = (iso) => { const [y, m, d] = iso.split("-").map(Number); return {y
 export const shortDate = (iso) => { const p = parts(iso); return `${DAYS[p.w]} ${p.d} ${MONTHS[p.m - 1].slice(0, 3)}`; };
 export const fullDate = (iso) => { const p = parts(iso); return `${LONG_DAYS[p.w]} ${p.d} ${MONTHS[p.m - 1]} ${p.y}`; };
 export const plainDate = (iso) => { const p = parts(iso); return `${p.d} ${MONTHS[p.m - 1]} ${p.y}`; };
-
-/** An hour before we close on that day. On Fresha the last visit of a day starts 45 minutes before closing. */
-const lastCall = (iso) => {
-  const weekday = LONG_DAYS[parts(iso).w], open = biz.openingHours.find(({day}) => day === weekday);
-  if (!open) throw new Error(`data/availability.json gives ${iso} as a first free day. That is a ${weekday}, and data/business.json has no opening hours for it.`);
-  const [hour, minute] = open.closes.split(":").map(Number);
-  return [hour - 1, minute].map((n) => String(n).padStart(2, "0")).join(":");
-};
-/** An empty place. site.js writes "Next available: ..." in it while the day is ahead and the check is fresh, so nobody ever reads an old day, with or without styles. */
-export const freeFrom = (id) => (free.firstFree[id]
-  ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" data-by="${lastCall(free.firstFree[id])}" hidden></span>`
-  : "");
 
 const PATHS = {
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
