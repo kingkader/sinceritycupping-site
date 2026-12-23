@@ -71,7 +71,7 @@ Names of the practitioners, the address, the phone number and the email are type
 
 ## Changing a picture or a font
 
-Browsers keep pictures and fonts for 7 days (see `_headers`). They have no version in their address. So **a changed picture needs a new file name**. Under the old name, people who came before can still see the old picture for days. `style.css`, `site.js` and `film.js` get a new version by themselves when you run `render`, and are asked for again after 5 minutes.
+Browsers keep pictures and fonts for 7 days (see `_headers`). They have no version in their address. So **a changed picture needs a new file name**. Under the old name, people who came before can still see the old picture for days. `style.css`, `site.js` and `film.js` get a new version by themselves when you run `render`. Cloudflare asks for them again after 5 minutes, browsers after at most 4 hours (a setting at Cloudflare raises it).
 
 **After a push to `main`, wait three minutes before you open the site.** In the first seconds a new page can still be given an old style or script file, and Cloudflare keeps what it gave.
 
