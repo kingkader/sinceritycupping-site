@@ -49,15 +49,25 @@ test("brand home links derive their accessible names from their visible text", (
   }
 });
 
-// The header has to know what lies behind it, so look() measures that. It may only do so from a browser frame, never straight away while the page opens
-// (tests/site-works.test.mjs runs the script and counts). The menu may ask for one style, and only while it is open and the window changes size.
+// Two jobs of this script need to measure the page. look() finds what lies behind the header. mark() and back() keep the reader on their line when the window changes, and
+// size() tells them whether it has. They may do so in a browser frame, or once the reader has scrolled, opened an answer or changed the window. Never straight away while
+// the page opens (tests/site-works.test.mjs runs the script and counts). The menu may ask for one style, and only while it is open and the window changes size.
 test("the script every page runs never forces the browser to measure the page while it opens", () => {
-  const script = read("assets/js/site.js").replace(/^\s*\/\/.*$/gm, "");
-  assert.doesNotMatch(script, /\b(?:offsetTop|offsetHeight|clientHeight|scrollHeight|innerHeight)\b/);
-  const look = script.match(/var look = function \(\) \{[\s\S]*?\n {2}\};/)?.[0] ?? "";
-  assert.ok(look.includes("getBoundingClientRect"));
-  assert.doesNotMatch(script.replace(look, ""), /getBoundingClientRect/, "measuring outside look()");
-  assert.deepEqual(script.replace(look, "").match(/[^;{]*\blook\b[^;}]*/g).map((use) => use.trim()), ["requestAnimationFrame(look)"], "look() may only run from a browser frame");
+  let script = read("assets/js/site.js").replace(/^\s*\/\/.*$/gm, "");
+  // Who may measure, and every way to get there.
+  const may = {
+    look: ["requestAnimationFrame(look)"], back: ["requestAnimationFrame(back)"], mark: ["rest = setTimeout(mark, 150)", 'document.addEventListener("toggle", mark, true)'],
+    size: ["if (size() !== was) change()"],
+  };
+  for (const name of Object.keys(may)) {
+    const body = script.match(new RegExp(`\\n {2}var ${name} = function \\(\\) \\{(?:[^\\n]*\\};\\n|[\\s\\S]*?\\n {2}\\};)`))?.[0] ?? "";
+    assert.match(body, /getBoundingClientRect|scrollHeight/, name);
+    script = script.replace(body, "\n");
+  }
+  assert.doesNotMatch(script, /\b(?:offsetTop|offsetHeight|clientHeight|clientWidth|scrollHeight|innerHeight|getBoundingClientRect)\b/, "measuring outside those four");
+  for (const [name, uses] of Object.entries(may)) assert.deepEqual(script.match(new RegExp(`[^;{]*\\b${name}\\b[^;}]*`, "g")).map((use) => use.trim()), uses, `${name}() may only run from here`);
+  assert.match(script, /window\.addEventListener\("resize", function \(\) \{ if \(size\(\) !== was\) change\(\); \}\);/, "the window has changed");
+  assert.match(script, /window\.addEventListener\("scroll", function \(\) \{[^}]*rest = setTimeout\(mark, 150\);\s*\}, \{passive: true\}\);/, "the reader has scrolled");
   assert.deepEqual(script.match(/.*getComputedStyle.*/g).map((use) => use.trim()), ['window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });']);
 });
 

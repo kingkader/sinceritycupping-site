@@ -61,7 +61,7 @@
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# In the first seconds of a release a new page can be given an old style or script file. Caches then keep it under the new address. With these rules Cloudflare asks again after five minutes, not after seven days: the next visitor still gets the old copy, everyone after that the new one.
+# In the first seconds of a release a new page can be given an old style or script file. Caches then keep it under the new address. With these rules Cloudflare asks again after five minutes, not after seven days. Within a day of that the next visitor still gets the old copy, and everyone after that the new one.
 /assets/css/*
   ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
