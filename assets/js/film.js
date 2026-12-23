@@ -85,7 +85,8 @@
       if (!begun && sent >= FIRST) { parked++; return; }
       var n = order.shift(), image = new Image(); sent++; image.n = n; image.decoding = "async";
       image.onload = function () { image.ok = true; mine[n] = image; drawn = -1; if (mine !== frames) return; wake(); next(); if (n === 0) { next(); next(); next(); } };
-      image.onerror = function () { if (n === 0) { broken = true; leave(); } else next(); };
+      // Older phones cannot show these pictures. The next reload does not try again: the page would grow and shrink, and move its reader, every time.
+      image.onerror = function () { if (n === 0) { broken = still = true; leave(); } else next(); };
       image.src = "/assets/img/reel/" + kind + "-" + (n < 10 ? "0" : "") + n + ".avif";
     };
     release = function () { var waiting = parked; parked = 0; while (waiting-- > 0) next(); };

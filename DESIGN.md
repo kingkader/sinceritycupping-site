@@ -304,7 +304,7 @@ The common pattern is a heading on the left and words on the right, 5 parts to 7
 
 There are no drop shadows. Depth comes from the sky, from light in the pictures and from what stands in front of what: words, then a soft veil, then the picture. On wide screens the veil comes from the left and is gone by about two thirds of the width. On upright screens it comes from the top.
 
-The header has only a soft veil while it floats on an open sky. When an opening starts to slide under it, it takes a solid band in the colour of that sky, so words never cross words. One press on Book ends with a light header: the booking part stops behind the middle of the header, and the film tells the header when its night turns to day.
+The header has only a soft veil while it floats on an open sky. When an opening starts to slide under it, it takes a solid band in the colour of that sky, so words never cross words. One press on Book ends with a light header: the booking part stops behind the middle of the header, and the film tells the header when its night turns to day. The still opening ends in a sunrise; over its last light strip the header is light too.
 
 ### Shadow Vocabulary
 - **Outline** (`box-shadow: inset 0 0 0 1.5px currentColor`): the edge of the quiet button. It is a line, not a shadow.

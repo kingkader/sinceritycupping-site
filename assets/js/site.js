@@ -31,8 +31,11 @@
     var playing = !!film && film.classList.contains("run"), open = sky.hasAttribute("data-clear"), tint = sky.dataset.tint || "";
     if (playing && film.contains(sky)) { sky = film; open = true; box = film.querySelector(".stage").getBoundingClientRect(); tint = film.dataset.light === "day" ? film.dataset.end : ""; }
     else if (open && !tint) tint = top.dataset.tint || "";
+    // The still opening ends in a sunrise. Its last strip is light, so the header is light there too, for instance right after Book was pressed on another page.
+    var dawn = !!film && !playing && sky === film && box.bottom - LINE < 64;
+    if (dawn) tint = film.dataset.end;
     var clear = open && (box.top > -8 || sky.classList.contains("scene"));
-    top.dataset.sky = sky.dataset.sky || "day";
+    top.dataset.sky = dawn ? "day" : sky.dataset.sky || "day";
     top.classList.toggle("solid", !clear);
     if (!clear && tint) top.style.setProperty("--tint", tint); else top.style.removeProperty("--tint");
     // The colour behind the page shows when a thumb pulls past its end: night above the first screen, morning below the last one.

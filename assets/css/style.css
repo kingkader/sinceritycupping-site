@@ -55,7 +55,9 @@ main:focus{outline:0}
 .top.solid[data-sky]{background:var(--tint,var(--day))}.top.solid[data-sky=night]{background:var(--tint,var(--night))}
 
 /* The film: one clear cup, from night to morning. */
-.film{position:relative;margin-top:calc(-1*var(--top));background:linear-gradient(#060817,#0d1436 42%,#33479a 66%,#141b45 73%,#0d1335);color:#e9ecff}
+/* Browsers remember a reader's place by an element near it. In the film everything stands still on the screen, so there only the scroll itself may count. This never
+   changes, also not when the film starts or stops: a browser that notices a change forgets the place. */
+.film{position:relative;overflow-anchor:none;margin-top:calc(-1*var(--top));background:linear-gradient(#060817,#0d1436 42%,#33479a 66%,#141b45 73%,#0d1335);color:#e9ecff}
 .view{position:relative;display:grid;align-items:center;min-height:100vh;min-height:100svh;padding:calc(var(--top) + 1rem) max(var(--gut),(100% - 82rem)/2) 5rem;overflow:hidden}
 .still,.still img,.film canvas{position:absolute;inset:0;width:100%;height:100%}.still img{object-fit:cover;object-position:50% 50%}
 .film canvas{display:none}
@@ -71,8 +73,7 @@ main:focus{outline:0}
 .act h2{color:var(--moon);font-size:clamp(2.2rem,1.2rem + 3.4vw,4.4rem)}.act p{margin-top:1rem;max-width:34ch;font-size:clamp(1.1rem,1rem + .35vw,1.3rem)}
 .film:not(.run) .act h2{font-size:clamp(1.75rem,1.1rem + 1vw,2rem)}.act img{width:100%;height:auto;margin-bottom:1.25rem;border-radius:7rem 7rem .6rem .6rem}
 .film:not(.run)::after{content:"";display:block;height:clamp(10rem,24vw,22rem);background:linear-gradient(var(--night),#171c58 20%,#54439a 44%,#a97cb0 64%,#e6c4c6 80%,var(--floor))}
-/* Browsers remember a reader's place by an element near it. In the film everything stands still on the screen, so there only the scroll itself may count. */
-.film.run,.long .film{height:480vh;height:480svh;overflow-anchor:none}.long .film{overflow:hidden}
+.film.run,.long .film{height:480vh;height:480svh}.long .film{overflow:hidden}
 .run .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .run .view{position:absolute;inset:0;min-height:0;padding-bottom:2rem}.run canvas{display:block}
 .run .acts{position:absolute;inset:0;display:block;padding:0;background:none;pointer-events:none}.run .act img{display:none}
@@ -263,7 +264,7 @@ th,td{padding:.95rem 1.25rem .95rem 0;text-align:left;vertical-align:top;border-
 /* From about one and a half times the size: the name, the Menu button, the big phone number, the names of the team and the headings stop at the width of the screen,
    so no word is cut in two, and the hours stand whole under their day. */
 @media (max-width:15.9rem){.brand{font-size:min(1.2rem,6.2vw)}.menu-btn{font-size:min(1.125rem,5.7vw)}.lines{width:min(1.35rem,7vw)}.disc{width:min(2.4rem,12vw);height:min(2.4rem,12vw)}.reach b{font-size:min(1.6rem,8vw)}
-  .one h2{font-size:min(4.5rem,24vw)}.row h2{font-size:min(1.95rem,14vw)}.prose h2,.guides h2{font-size:min(1.8rem,14vw)}.skyline h2{font-size:min(2.3rem,14vw)}.who b{font-size:min(1.9rem,14vw)}
+  .one h2{font-size:min(4.5rem,24vw)}.row h2{font-size:min(1.95rem,14vw)}.prose h2,.guides h2{font-size:min(1.8rem,14vw)}.skyline h2{font-size:min(2.3rem,14vw)}.who b{font-size:min(1.9rem,14vw)}.sign{font-size:46vw}.sign+h2{font-size:min(1.9rem,14vw)}
   .hours thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hours,.hours caption,.hours tbody,.hours tr,.hours th,.hours td{display:block}.hours th{padding-bottom:0;border-bottom:0}}
 /* Twice the size on the narrowest phones: a link, a date or a phone number may break at its space, so the page never slides sideways. */
 @media (max-width:11.9rem){.nb,.moons time,.menu a,.proof a,a[href^="tel:"]{white-space:normal}.foot-in,.list.two,.prose ul{grid-template-columns:minmax(0,1fr)}.list li{padding-left:0}.list li::before{display:none}.one .btn{margin-right:0}.reach .ico{width:1rem;height:1rem}summary{gap:.6rem}}

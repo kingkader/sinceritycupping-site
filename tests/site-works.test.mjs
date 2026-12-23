@@ -112,6 +112,19 @@ test("one press on Book ends with a light header: the booking part stops behind 
   for (const route of ["/", "/womens-hijama/", "/mens-hijama/"]) assert.match(page(route), /<section class="[^"]*" id="book" data-sky="day">/, route);
 });
 
+test("over the sunrise at the foot of the still opening the header is light, also in bigger letters and after a small scroll up; over the film it stays clear", () => {
+  // Book on every other page opens the home page with the still opening. In bigger letters the booking part stops lower than the line the header looks at.
+  const top = element({dataset: {sky: "night", tint: "#060817"}}), stage = element(), book = element({dataset: {sky: "day"}});
+  const film = element({attributes: {"data-clear": ""}, dataset: {sky: "night", end: "#e4e7ec"}, contains: (part) => part === film, querySelector: () => stage});
+  const {view, draw} = visit({one: {".top": top, "[data-film]": film}, skies: [film, book]});
+  const header = (edge) => { film.box = {top: edge - 3000, bottom: edge}; book.box = {top: edge, bottom: edge + 4000}; view.fire("scroll"); draw(); return [top.dataset.sky, top.classList.contains("solid"), top.style["--tint"]]; };
+  assert.deepEqual(header(36), ["day", true, undefined], "over the booking part itself");
+  for (const edge of [39, 45, 54, 72, 100]) assert.deepEqual(header(edge), ["day", true, "#e4e7ec"], `the booking part starts ${edge}px down`);
+  for (const edge of [140, 600]) assert.deepEqual(header(edge), ["night", true, "#060817"], `${edge}px down: here the sky behind it is still dark`);
+  film.classList.add("run"); film.dataset.light = "night";
+  assert.deepEqual(header(1200).slice(0, 2), ["night", false], "while the film plays, there is no band over it");
+});
+
 test("a first free day shows for three days after it was read, never earlier, later or once it has passed", () => {
   /** What the visitor reads. An empty place may never show, and a hidden place may never hold words. */
   const said = (free, checked, day, time) => {
@@ -188,7 +201,10 @@ test("whoever reloads the home page, or comes back to it from Fresha, gets its f
   };
   assert.deepEqual(open({film: "play"}), [true, false], "long at once, but not for good if film.js never arrives");
   for (const state of [null, {}, {film: "still"}, {film: "wait"}]) assert.deepEqual(open(state), [false, false], JSON.stringify(state));
-  assert.match(read("assets/css/style.css"), /\.film\.run,\.long \.film\{height:480vh;height:480svh;overflow-anchor:none\}/, "both have the same length, or the page would still move; and nothing in the film may be used to remember a place, because it stands still on the screen");
+  const css = read("assets/css/style.css");
+  assert.match(css, /\.film\.run,\.long \.film\{height:480vh;height:480svh\}/, "both have the same length, or the page would still move");
+  assert.match(css, /\n\.film\{position:relative;overflow-anchor:none;/, "nothing in the film may be used to remember a place, because it stands still on the screen");
+  assert.equal(css.match(/overflow-anchor/g).length, 1, "and that never changes: a browser that notices a change forgets the reader's place");
   assert.deepEqual(pageFiles.filter((file) => again.test(read(file))), ["index.html"], "only the home page has a film");
 });
 
@@ -241,6 +257,70 @@ test("an opened folding phone gets the still page, where the whole cup can be se
     // Also when the same visit began on a screen where it did play: a folding phone that is opened, a phone that is turned.
     for (const state of [null, {film: "play"}, {film: "wait"}]) assert.deepEqual(start(width, height, state), {plays: false, asked: [], kept: "wait"}, `${width} by ${height}: the foot of the cup would be under the edge of the screen, and a reload may not start with an empty long page`);
   }
+});
+
+/** The home page and its film on one screen. `state` and `hash` are what the browser's history holds. The pictures arrive at once, or never when `broken`. */
+const cinema = ({state = null, hash = "", width = 390, height = 844, broken = false} = {}) => {
+  const heard = {}, asked = [], turned = [], watched = [], sized = (more) => element({offsetTop: 90, offsetHeight: 300, clientHeight: height, ...more});
+  const hero = sized(), acts = [1, 2, 3, 4].map(() => sized()), bar = sized({offsetHeight: 70}), top = sized({offsetHeight: 76});
+  const parts = {canvas: sized({getContext: () => ({drawImage() {}}), offsetHeight: height, box: {top: 0, width, height}}), ".stage": sized({offsetHeight: height}), ".acts": sized(), ".hero": hero, ".scrim": sized()};
+  const win = {matchMedia: true, ResizeObserver: true, innerWidth: width, innerHeight: height, scrollY: 0, addEventListener: (type, run) => { heard[type] = run; }, dispatchEvent() {}};
+  const film = sized({offsetHeight: 5 * height, querySelector: (name) => parts[name], querySelectorAll: () => acts});
+  film.getBoundingClientRect = () => ({top: -win.scrollY, height: 1234});
+  const history = {state, replaceState(next) { this.state = next; }}, location = {hash};
+  vm.runInNewContext(read("assets/js/film.js"), {
+    document: {documentElement: element(), querySelector: (name) => ({"[data-film]": film, ".mobile-bar": bar, ".top": top})[name] ?? null}, window: win, history, location,
+    matchMedia: (query) => ({get matches() { return query.includes("aspect-ratio") && win.innerWidth <= win.innerHeight; }, addEventListener: (type, run) => turned.push(run)}), getComputedStyle: () => ({display: "flex"}),
+    navigator: {}, performance: {now: () => 0}, requestAnimationFrame() {}, Event: class {}, ResizeObserver: class { constructor(run) { watched.push(run); } observe() {} },
+    Image: class { set src(address) { asked.push(address); if (broken) this.onerror(); else this.onload(); } },
+  });
+  return {
+    asked, history, location, hero, heard, plays: () => film.classList.contains("run"), watch: () => watched.forEach((run) => run()),
+    turn(wide, tall) { win.innerWidth = wide; win.innerHeight = tall; turned.forEach((run) => run()); },
+    at(p) { win.scrollY = p * 4 * height; heard.scroll(); return {hero: !hero.classList.contains("off"), step: acts.flatMap((act, n) => (act.classList.contains("on") ? [n + 1] : [])), bar: !bar.classList.contains("away")}; },
+  };
+};
+
+test("whoever presses Book, goes to Fresha and comes back finds the same page: the new address remembers that the film played", () => {
+  const visitor = cinema();
+  visitor.location.hash = "#book"; visitor.history.state = null; visitor.heard.hashchange(); // what a browser does after a press on Book
+  assert.equal(visitor.history.state?.film, "play");
+  assert.equal(cinema({state: {film: "play"}, hash: "#book"}).plays(), true, "what was stored counts, not the address");
+  assert.equal(cinema({hash: "#book"}).plays(), false, "whoever comes straight to the booking part keeps the still page");
+});
+
+test("a phone that cannot show the pictures of the film gets the still page, and a reload does not try again", () => {
+  const old = cinema({broken: true});
+  assert.deepEqual([old.plays(), old.asked.length, old.history.state?.film], [false, 1, "still"]);
+  const again = cinema({state: old.history.state, broken: true});
+  assert.deepEqual([again.plays(), again.asked.length], [false, 0], "the page may not grow and shrink again: that moves its reader each time");
+});
+
+test("the film shows its words one step at a time, and on a phone the Book bar comes once the first two buttons have gone", () => {
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const {at} = cinema({width, height});
+    assert.deepEqual(at(0), {hero: true, step: [], bar: false}, "the first screen has its own Book buttons");
+    for (const [p, step] of [[.13, []], [.2, [1]], [.33, []], [.4, [2]], [.6, [3]], [.8, []], [.9, [4]], [1, [4]]]) assert.deepEqual(at(p), {hero: false, step, bar: true}, `${width} by ${height} at ${p}`);
+    assert.deepEqual(at(0), {hero: true, step: [], bar: false}, "and back at the top");
+  }
+});
+
+test("seven pictures come first and all the others with the first scroll; a tablet that is turned gets the pictures of its new shape", () => {
+  const {asked, at, turn} = cinema({width: 820, height: 1180}), of = (kind) => new Set(asked.filter((address) => address.includes(`/${kind}-`))).size;
+  assert.deepEqual([asked.length, of("tall")], [7, 7]);
+  at(.02);
+  assert.deepEqual([asked.length, of("tall")], [47, 47], "each of them once");
+  turn(1180, 820);
+  assert.deepEqual([asked.length, of("wide")], [47 + 55, 55]);
+});
+
+test("letters that a reader makes bigger while the page is open bring the still page once the words no longer fit, and the film again when they do", () => {
+  const visitor = cinema();
+  visitor.watch(); assert.equal(visitor.plays(), true);
+  visitor.hero.offsetHeight = 800; visitor.watch();
+  assert.deepEqual([visitor.plays(), visitor.history.state.film], [false, "wait"]);
+  visitor.hero.offsetHeight = 300; visitor.watch();
+  assert.deepEqual([visitor.plays(), visitor.history.state.film], [true, "play"]);
 });
 
 test("on a phone the first picture starts under the words and rises once they have gone, with sky all the way up; on a computer it stays where it is", () => {

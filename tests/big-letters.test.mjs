@@ -38,7 +38,7 @@ const styled = (selector, property, width) => rules
 const PHONES = [320, 360, 375, 390, 412, 430];
 const rem = (pixels, percent) => pixels / (16 * percent / 100);
 const LIMITED = [[".brand", "font-size"], [".menu-btn", "font-size"], [".lines", "width"], [".disc", "width"], [".disc", "height"], [".reach b", "font-size"],
-  [".one h2", "font-size"], [".row h2", "font-size"], [".prose h2", "font-size"], [".guides h2", "font-size"], [".skyline h2", "font-size"], [".who b", "font-size"]];
+  [".one h2", "font-size"], [".row h2", "font-size"], [".prose h2", "font-size"], [".guides h2", "font-size"], [".skyline h2", "font-size"], [".who b", "font-size"], [".sign+h2", "font-size"]];
 /** What gives way at twice the size on the narrowest phones, so that long words and dates still fit. */
 const NARROWEST = [
   ...[".nb", ".menu a", ".proof a", ".moons time", 'a[href^="tel:"]'].map((selector) => [selector, "white-space", "normal"]),
