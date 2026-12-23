@@ -168,6 +168,32 @@ test("Cloudflare headers enforce security and safe cache policy", () => {
   assert.doesNotMatch(headers, /immutable/);
 });
 
+// What Cloudflare makes of _headers for one address: rules work from top to bottom, "! Name" takes away what came before it, and a second value is joined to the first.
+function served(headers, address) {
+  const got = new Map();
+  let on = false;
+  for (const line of headers.split("\n")) {
+    const text = line.trim();
+    if (!text || text.startsWith("#")) continue;
+    if (!/^\s/.test(line)) { on = text.endsWith("*") ? address.startsWith(text.slice(0, -1)) : address === text; continue; }
+    if (!on) continue;
+    if (text.startsWith("! ")) { got.delete(text.slice(2).toLowerCase()); continue; }
+    const name = text.slice(0, text.indexOf(":")).toLowerCase(), value = text.slice(text.indexOf(":") + 1).trim();
+    got.set(name, got.has(name) ? `${got.get(name)}, ${value}` : value);
+  }
+  return got;
+}
+
+test("an old style or script file never stays under a new address for more than five minutes", () => {
+  const headers = read("_headers"), life = (address) => served(headers, address).get("cache-control");
+  for (const folder of ["css", "js"]) for (const name of fs.readdirSync(path.join(root, "assets", folder))) {
+    assert.equal(life(`/assets/${folder}/${name}`), "public, max-age=300, stale-while-revalidate=86400", name);
+  }
+  for (const folder of ["img", "fonts"]) assert.equal(life(`/assets/${folder}/any`), "public, max-age=604800, stale-while-revalidate=86400", folder);
+  for (const file of pageFiles) assert.equal(life(`/${file.replace(/index\.html$/, "")}`), "public, max-age=0, must-revalidate", file);
+  assert.ok(served(headers, "/assets/css/style.css").get("content-security-policy"), "the safety rules still hold for these files");
+});
+
 test("CSP allows each intentional inline executable script by exact hash", () => {
   const headers = read("_headers");
   for (const file of pageFiles) {

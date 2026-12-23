@@ -61,6 +61,15 @@
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# In the first seconds of a release a new page can be given an old style or script file. Caches then keep it under the new address: for five minutes, not for seven days.
+/assets/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/assets/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
 /sitemap.xml
   Cache-Control: public, max-age=3600, stale-while-revalidate=3600
 

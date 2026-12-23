@@ -1,5 +1,6 @@
 // The home page film: scrolling moves one clear cup from night to morning. The still page is used when motion or data should be saved, when the words
 // or the cup do not fit on one screen (a phone held sideways, a zoomed page, an opened folding phone), and when someone comes straight to the booking section.
+// Caches ask for this file again after five minutes, see _headers.
 (function () {
   "use strict";
   var film = document.querySelector("[data-film]"), root = document.documentElement, net = navigator.connection || {};

@@ -1,4 +1,4 @@
-/* First Light: the page is one day. Night at the top, morning in the middle, and at the end the sun comes up. */
+/* First Light: the page is one day. Night at the top, morning in the middle, and at the end the sun comes up. Caches ask for this file again after five minutes, see _headers. */
 @font-face{font-family:"Newsreader Display";src:url("/assets/fonts/newsreader-display.woff2") format("woff2");font-weight:300 400;font-display:swap}
 @font-face{font-family:"Atkinson Next";src:url("/assets/fonts/atkinson-next.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Display Backup";src:local("Georgia");size-adjust:88%;ascent-override:84%;descent-override:30%}

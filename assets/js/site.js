@@ -1,3 +1,4 @@
+// The menu, the header, the first free days and the coming sunnah days, on every page. Caches ask for this file again after five minutes, see _headers.
 (function () {
   "use strict";
   var root = document.documentElement;

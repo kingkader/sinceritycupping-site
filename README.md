@@ -71,7 +71,9 @@ Names of the practitioners, the address, the phone number and the email are type
 
 ## Changing a picture or a font
 
-Browsers keep everything in `/assets/` for 7 days (see `_headers`). Pictures and fonts have no version in their address. So **a changed picture needs a new file name**. Under the old name, people who came before can still see the old picture for days. `style.css`, `site.js` and `film.js` get a new version by themselves when you run `render`.
+Browsers keep pictures and fonts for 7 days (see `_headers`). They have no version in their address. So **a changed picture needs a new file name**. Under the old name, people who came before can still see the old picture for days. `style.css`, `site.js` and `film.js` get a new version by themselves when you run `render`, and are asked for again after 5 minutes.
+
+**After a push to `main`, wait three minutes before you open the site.** In the first seconds a new page can still be given an old style or script file, and Cloudflare keeps what it gave.
 
 1. Save the new file in `assets/img/` under a new name, for example `cups-wide-2.webp`. A font goes in `assets/fonts/`. Keep the same size in pixels. Make an `.avif` too if the old picture has one. No JPG or PNG (only `share.jpg` is one). Our own drawings only, and no photo of a person.
 2. Search for the old name and write the new one in every place you find:
