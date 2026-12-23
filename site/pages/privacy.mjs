@@ -86,7 +86,7 @@ ${plainOpening({h1: "Privacy notice", lead: "What happens to your information wh
 <li><strong>Brevo</strong> sends emails and texts. Read <a href="https://www.brevo.com/legal/privacypolicy/">Brevo's privacy policy</a>.</li>
 <li><strong>Hosting and backup providers</strong> store our office records and their backups.</li>
 <li><strong>Google/Gmail</strong> provides the clinic email account. Google Maps is an external directions service; Google Maps receives technical information only when you choose a directions link. Read <a href="https://policies.google.com/privacy?hl=en-GB">Google's UK privacy policy</a> and <a href="https://policies.google.com/privacy/frameworks?hl=en-GB">international data-transfer frameworks</a>.</li>
-<li><strong>WhatsApp/Meta</strong> carries messages you choose to send. Do not send health information there. Read the <a href="https://www.whatsapp.com/legal/privacy-policy-uk">WhatsApp privacy policy for the UK</a>.</li>
+<li><strong>WhatsApp/<wbr>Meta</strong> carries messages you choose to send. Do not send health information there. Read the <a href="https://www.whatsapp.com/legal/privacy-policy-uk">WhatsApp privacy policy for the UK</a>.</li>
 <li><strong>Cloudflare</strong> provides website delivery and security services and may handle the technical logs described above. Read <a href="https://www.cloudflare.com/policies/privacy/">Cloudflare's privacy policy</a> and its <a href="https://www.cloudflare.com/en-gb/cloudflare-customer-dpa/">published customer data-processing terms</a>.</li>
 <li><strong>Telephone or telecom provider</strong> connects calls and handles call-routing data under its own privacy information. The particular provider may depend on the caller and network.</li>
 </ul>
@@ -112,7 +112,7 @@ ${plainOpening({h1: "Privacy notice", lead: "What happens to your information wh
 <h2>Your data protection rights</h2>
 <p>Depending on the circumstances, you may have rights of <strong>access</strong>, <strong>rectification</strong>, <strong>erasure</strong>, <strong>restriction</strong>, <strong>portability</strong>, and the right to <strong>object</strong>. Where processing relies on consent, you can <strong>withdraw consent</strong>. A right may be limited by an exemption or by the lawful basis being used. We may need enough information to confirm your identity and understand the request.</p>
 <h2>Questions and complaints</h2>
-<p>Contact ${biz.name} at <a href="mailto:sincerityruqyah@gmail.com">sincerityruqyah@gmail.com</a>, call <a href="tel:+447552540000">07552 540000</a>, write to 330 Streatham High Rd, London SW16 6HH, or see <a href="/contact/">Find us</a>.</p>
+<p>Contact ${biz.name} at <a href="mailto:sincerityruqyah@gmail.com">sincerityruqyah@<wbr>gmail.com</a>, call <a href="tel:+447552540000">07552 540000</a>, write to 330 Streatham High Rd, London SW16 6HH, or see <a href="/contact/">Find us</a>.</p>
 <p>You can also complain to the Information Commissioner's Office. See the ICO's guide to <a href="https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/">making a data protection complaint</a>.</p>
 </div>`,
 };

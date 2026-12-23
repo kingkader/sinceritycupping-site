@@ -18,7 +18,7 @@ ${map}
 <div class="go">${ext(biz.googleMapsUrl, "Open directions in Google Maps", "btn")}</div></div>
 <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a></p>
 </section>
-<div class="wrap reach"><a href="tel:${biz.telephone}">${icon("phone")}<b>${biz.phone}</b><span>Call us</span></a><a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">${icon("chat")}<b>WhatsApp</b><span>Send a message</span></a><a href="mailto:${mail}">${icon("mail")}<b>Email</b><span>${mail}</span></a></div>
+<div class="wrap reach"><a href="tel:${biz.telephone}">${icon("phone")}<b>${biz.phone}</b><span>Call us</span></a><a href="${wa("Hello, I have a question about cupping.")}" rel="noopener">${icon("chat")}<b>WhatsApp</b><span>Send a message</span></a><a href="mailto:${mail}">${icon("mail")}<b>Email</b><span>${mail.replace("@", "@<wbr>")}</span></a></div>
 <div class="wrap rows">
 ${row("When we are open", `${table({caption: "Opening hours", cls: "hours", head: ["Day", "Open"], rows: hours.map((g) => [g.label, g.time])})}<p><strong>We close on one day a year, ${closedDay}.</strong> Bank holidays and New Year are normal days.</p><p>Not everyone works every day. The live times on Fresha show who is here. ${link("/#book", "See times")}.</p>`)}
 ${row("By train", `<p><strong>Streatham station</strong> is about ${walk} minutes’ walk from our door. Southern and Thameslink trains stop there.</p><p>Leave by the main entrance onto Streatham High Road and turn left. We are on the same side of the road, about ${travel.stationWalk.metres} metres along.</p>`)}

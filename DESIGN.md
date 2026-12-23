@@ -187,7 +187,7 @@ The rest is small: buttons rise 3px and press down 1px, names in the person list
 - the cup does not fit: an upright window wider than 480px where the picture is more than 1.15 times the screen height, such as an opened folding phone;
 - there is no JavaScript, or the first film frame cannot load.
 
-The choice is kept in the browser history, so coming back from the booking page lands on a page of the same length. With reduced motion, all CSS transitions stop too.
+The choice is kept in the browser history, so coming back from the booking page, or reloading, lands on a page of the same length. A line in the head of the home page reads it and makes the page long (`.long`) before anything is on the screen. Only then can the browser put the reader back in the right place. `.long` goes once `.run` gives the page the same length, never a moment before, and until the last letters have arrived a returning reader keeps the choice of last time. With reduced motion, all CSS transitions stop too.
 
 ## Colors
 
@@ -304,7 +304,7 @@ The common pattern is a heading on the left and words on the right, 5 parts to 7
 
 There are no drop shadows. Depth comes from the sky, from light in the pictures and from what stands in front of what: words, then a soft veil, then the picture. On wide screens the veil comes from the left and is gone by about two thirds of the width. On upright screens it comes from the top.
 
-The header has only a soft veil while it floats on an open sky. When an opening starts to slide under it, it takes a solid band in the colour of that sky, so words never cross words.
+The header has only a soft veil while it floats on an open sky. When an opening starts to slide under it, it takes a solid band in the colour of that sky, so words never cross words. One press on Book ends with a light header: the booking part stops behind the middle of the header, and the film tells the header when its night turns to day.
 
 ### Shadow Vocabulary
 - **Outline** (`box-shadow: inset 0 0 0 1.5px currentColor`): the edge of the quiet button. It is a line, not a shadow.
@@ -378,6 +378,7 @@ There are none. Booking happens on Fresha, questions on WhatsApp, by phone or by
 ### Do:
 - **Do** open a new page at its own hour of the same day, and end it with the sunrise.
 - **Do** keep every word off the moon and the cup, at every screen shape, also with bigger letters.
+- **Do** keep every name and heading whole. From about one and a half times the normal letters on a phone they stop at the width of the screen, so "Mona" is never cut into "Mon" and "a".
 - **Do** measure contrast on the real picture and keep at least 4.5 to 1, or 3 to 1 for words from 24px up.
 - **Do** make the still page complete before anything moves.
 - **Do** use the gold button everywhere, never a dark one.

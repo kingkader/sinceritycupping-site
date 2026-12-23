@@ -62,7 +62,12 @@ export const fullDate = (iso) => { const p = parts(iso); return `${LONG_DAYS[p.w
 export const plainDate = (iso) => { const p = parts(iso); return `${p.d} ${MONTHS[p.m - 1]} ${p.y}`; };
 
 /** An hour before we close on that day. On Fresha the last visit of a day starts 45 minutes before closing. */
-const lastCall = (iso) => { const [hour, minute] = biz.openingHours.find(({day}) => day === LONG_DAYS[parts(iso).w]).closes.split(":").map(Number); return [hour - 1, minute].map((n) => String(n).padStart(2, "0")).join(":"); };
+const lastCall = (iso) => {
+  const weekday = LONG_DAYS[parts(iso).w], open = biz.openingHours.find(({day}) => day === weekday);
+  if (!open) throw new Error(`data/availability.json gives ${iso} as a first free day. That is a ${weekday}, and data/business.json has no opening hours for it.`);
+  const [hour, minute] = open.closes.split(":").map(Number);
+  return [hour - 1, minute].map((n) => String(n).padStart(2, "0")).join(":");
+};
 /** An empty place. site.js writes "Next available: ..." in it while the day is ahead and the check is fresh, so nobody ever reads an old day, with or without styles. */
 export const freeFrom = (id) => (free.firstFree[id]
   ? `<span class="free" data-free="${free.firstFree[id]}" data-checked="${free.checked}" data-by="${lastCall(free.firstFree[id])}" hidden></span>`

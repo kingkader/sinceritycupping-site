@@ -3,20 +3,23 @@
 (function () {
   "use strict";
   var film = document.querySelector("[data-film]"), root = document.documentElement, net = navigator.connection || {};
-  if (!film || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g/.test(net.effectiveType || "")) return;
-  // The choice is kept with the browser's history, so coming back from Fresha lands on a page of the same length and in the same place.
-  var past = history.state && history.state.film, still = past ? past === "still" : location.hash.length > 1;
-  var keep = function () { try { history.replaceState({film: still ? "still" : "play"}, ""); } catch (error) { /* the page works without it */ } };
-  keep(); window.addEventListener("hashchange", keep);
-  if (still) return;
-  // A browser puts a reloaded page back in its place before the film makes the page longer, and would then move along with it. Hold it until that is done.
-  if (past) { root.style.overflowAnchor = "none"; window.addEventListener("load", function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ""; }); }); }); }
+  // Someone who comes back gets a long page from its first moment on: a line in the head of the page adds "long". It goes when the film stays still, or once
+  // "run" gives the page the same length, and never before that: a page that is short for one moment loses the reader's place.
+  if (!film || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g/.test(net.effectiveType || "")) { root.classList.remove("long"); return; }
+  // The choice is kept with the browser's history, so coming back from Fresha, or reloading, lands on a page of the same length and in the same place.
+  var past = history.state && history.state.film, still = past ? past === "still" : location.hash.length > 1, playing = false, late = null;
+  var keep = function () {
+    var now = still ? "still" : playing ? "play" : "wait";
+    if (!history.state || history.state.film !== now) try { history.replaceState({film: now}, ""); } catch (error) { /* the page works without it */ }
+  };
+  window.addEventListener("hashchange", keep);
+  if (still) { root.classList.remove("long"); keep(); return; }
 
   var canvas = film.querySelector("canvas"), ctx = canvas.getContext("2d", {alpha: false}), stage = film.querySelector(".stage"), list = film.querySelector(".acts");
   var hero = film.querySelector(".hero"), scrim = film.querySelector(".scrim"), acts = [].slice.call(film.querySelectorAll(".act")), header = document.querySelector(".top"), bar = document.querySelector(".mobile-bar");
   var tallQuery = matchMedia("(max-aspect-ratio: 1/1)");
   var sets = {wide: {n: 55, w: 1600, h: 900, dawn: .8}, tall: {n: 47, w: 960, h: 1440, dawn: .85}}, FIRST = 7;
-  var set, frames = [], release = null, begun = false, playing = false, broken = false, seen = [0, 0];
+  var set, frames = [], release = null, begun = false, broken = false, seen = [0, 0];
   var start = 0, length = 1, drawn = -1, shown = -1, target = 0, moved = 0, before = 0, running = false;
   // On an upright screen the first picture starts lower, just under the words (the style sheet puts it there). It rises to its own place once they have gone.
   var first = film.querySelector(".still") || canvas, from = null, low = false, lift = 1, rise = 1, risen = -1;
@@ -48,9 +51,9 @@
     var i = Math.floor(f), part = f - i, a = nearest(i), b = part > .01 ? nearest(Math.min(i + 1, set.n - 1)) : a;
     if (!a) return;
     paint(a, 1); if (b && b !== a) paint(b, part); ctx.globalAlpha = 1; canvas.style.visibility = "visible";
-    // The words turn dark only when a morning picture is really on the screen.
+    // The words turn dark only when a morning picture is really on the screen. The page may have stopped moving by then, so the header is told to look again.
     var light = a.n / (set.n - 1) > set.dawn ? "day" : "night";
-    if (film.dataset.light !== light) { film.dataset.light = film.dataset.sky = light; if (header && !header.classList.contains("solid")) header.dataset.sky = light; }
+    if (film.dataset.light !== light) { film.dataset.light = film.dataset.sky = light; window.dispatchEvent(new Event("sky")); }
   }
   function tick(now) {
     if (!playing) { running = false; return; }
@@ -73,8 +76,8 @@
   }
   // The night picture comes first and alone. A few more follow, and the rest wait for the first scroll.
   function load() {
-    var kind = tallQuery.matches ? "tall" : "wide", mine = frames = [], order = [], sent = 0, parked = 0, i, step;
-    set = sets[kind]; drawn = shown = -1; canvas.style.visibility = "hidden";
+    var kind = tallQuery.matches ? "tall" : "wide", mine, order = [], sent = 0, parked = 0, i, step;
+    set = sets[kind]; mine = frames = new Array(set.n); drawn = shown = -1; canvas.style.visibility = "hidden";
     for (step = 16; step >= 1; step = step / 2) for (i = 0; i < set.n; i += step) if (order.indexOf(i) < 0) order.push(i);
     if (order.indexOf(set.n - 1) > 1) { order.splice(order.indexOf(set.n - 1), 1); order.splice(1, 0, set.n - 1); }
     var next = function () {
@@ -95,11 +98,11 @@
     if (tallQuery.matches && window.innerWidth > 480 && canvas.offsetHeight > room * 1.15) return false;
     return acts.every(function (act) { return tallQuery.matches ? act.offsetTop + act.offsetHeight <= room - foot : act.offsetHeight <= room - 2 * Math.max(head, foot); });
   }
-  function enter() { playing = true; film.classList.add("run"); list.classList.add("on"); }
+  function enter() { playing = true; film.classList.add("run"); root.classList.remove("long"); list.classList.add("on"); }
   function leave() {
     playing = false; frames = []; film.classList.remove("run"); list.classList.remove("on"); root.classList.remove("moved");
     [hero, scrim].concat(acts).forEach(function (part) { part.classList.remove("on", "off"); });
-    film.removeAttribute("data-light"); film.dataset.sky = "night";
+    film.removeAttribute("data-light"); film.dataset.sky = "night"; keep();
     window.dispatchEvent(new Event("scroll"));
   }
   function size() {
@@ -114,9 +117,16 @@
     var changed = always === true || window.innerWidth !== seen[0] || Math.abs(window.innerHeight - seen[1]) > 150;
     if (changed) {
       seen = [window.innerWidth, window.innerHeight];
-      if (!playing) enter();
-      if (!fits()) { leave(); return; }
+      // To try it may not change the length of the page: where the film does not fit, a reader further down would be moved for nothing.
+      if (!playing) { film.style.height = film.getBoundingClientRect().height + "px"; enter(); }
+      var fit = fits(); film.style.height = "";
+      // The letters that stand in for late ones are a little taller or shorter. Until all have come, whoever comes back keeps what they had. Then it is measured
+      // again, once: a browser may say "ready" while one is still on its way, and waiting anew each time would freeze the page.
+      if (late === null) { late = !!document.fonts && document.fonts.status === "loading"; if (late) document.fonts.ready.then(function () { late = false; measure(true); }); }
+      if (late && past) fit = past === "play";
+      if (!fit) { leave(); return; }
       if (!frames.length) load();
+      keep();
     }
     if (playing) size();
   }

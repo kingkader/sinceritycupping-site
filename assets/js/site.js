@@ -41,7 +41,8 @@
     if (bar && hero && !playing) bar.classList.toggle("away", hero.getBoundingClientRect().bottom > 76);
   };
   var soon = function () { if (!waiting) { waiting = true; requestAnimationFrame(look); } };
-  if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); soon(); }
+  // "sky" comes from film.js, when its picture turns from night to day or back.
+  if (top && skies.length) { window.addEventListener("scroll", soon, {passive: true}); window.addEventListener("resize", soon); window.addEventListener("sky", soon); soon(); }
 
   // Dates: show a first free day only while it is true, and move the sunnah days forward by themselves.
   var now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };

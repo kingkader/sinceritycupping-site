@@ -61,10 +61,12 @@ test("the script every page runs never forces the browser to measure the page wh
   assert.deepEqual(script.match(/.*getComputedStyle.*/g).map((use) => use.trim()), ['window.addEventListener("resize", function () { if (isOpen() && getComputedStyle(button).display === "none") setMenu(false); });']);
 });
 
-test("each page keeps one inline script, and it only tells the styles that JavaScript works", () => {
+test("each page keeps one inline script, and it only tells the styles that JavaScript works; the home page has one more, which gives a returning reader the long page at once", () => {
+  const js = 'document.documentElement.classList.add("js")';
+  const long = 'try{if(history.state.film==="play")document.documentElement.classList.add("long")}catch(e){}addEventListener("load",function(){document.documentElement.classList.remove("long")})';
   for (const {file, source} of everyPage()) {
     const inline = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
-    assert.deepEqual(inline, ['document.documentElement.classList.add("js")'], file);
+    assert.deepEqual(inline, file === "index.html" ? [js, long] : [js], file);
     assert.doesNotMatch(source, /\son[a-z]+="|href="javascript:/i, `${file}: inline handler`);
   }
 });

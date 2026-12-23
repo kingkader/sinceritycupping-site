@@ -6,6 +6,8 @@ import {biz, root, hoursLines, closedDay, ORIGIN, esc, wa, icon} from "./kit.mjs
 import {graph} from "./schema.mjs";
 
 export const INLINE = 'document.documentElement.classList.add("js")';
+/** Home page only. The film makes this page much longer. Whoever reloads it, or comes back from Fresha, gets that length before anything is on the screen, so the browser can put them back in their place. film.js takes "long" away again, and so does the end of loading should film.js never arrive. */
+export const AGAIN = 'try{if(history.state.film==="play")document.documentElement.classList.add("long")}catch(e){}addEventListener("load",function(){document.documentElement.classList.remove("long")})';
 const key = (file) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
 export const asset = (file) => `/${file}?v=${key(file)}`;
 
@@ -40,7 +42,7 @@ ${page.noindex ? "" : `<link rel="canonical" href="${ORIGIN}${page.route}">\n`}<
 <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("assets/css/style.css")}">
 <script>${INLINE}</script>
-<script src="${asset("assets/js/site.js")}" defer></script>
+${page.film ? `<script>${AGAIN}</script>\n` : ""}<script src="${asset("assets/js/site.js")}" defer></script>
 ${page.film ? `<script src="${asset("assets/js/film.js")}" defer></script>\n` : ""}${page.noindex ? "" : `<script type="application/ld+json">${JSON.stringify(graph(page)).replace(/</g, "\\u003c")}</script>\n`}</head>`;
 
 const header = (page) => `<a class="skip" href="#main">Skip to the page</a>

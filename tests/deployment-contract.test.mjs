@@ -170,8 +170,8 @@ test("Cloudflare headers enforce security and safe cache policy", () => {
 
 test("CSP allows each intentional inline executable script by exact hash", () => {
   const headers = read("_headers");
-  let executableScriptCount = 0;
   for (const file of pageFiles) {
+    let executableScriptCount = 0;
     const html = read(file);
     for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
       const [, attributes, source] = match;
@@ -183,9 +183,11 @@ test("CSP allows each intentional inline executable script by exact hash", () =>
         `CSP does not allow inline script in ${file}`,
       );
     }
+    // One on every page ("js"), and on the home page one more, for whoever comes back to the film.
+    assert.equal(executableScriptCount, file === "index.html" ? 2 : 1, file);
   }
-
-  assert.equal(executableScriptCount, 17);
+  assert.equal(pageFiles.length, 17);
+  assert.equal(headers.match(/'sha256-/g).length, 2, "no permission is left over for a script that is gone");
 });
 
 // Every address the old site had, so that no saved link or Google result ends on an error page.

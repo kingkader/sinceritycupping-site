@@ -36,6 +36,7 @@ export function visibleText(markup) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<wbr>/gi, "") // a place where a long word may break: nobody sees or hears it
     .replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
